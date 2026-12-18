@@ -1,0 +1,821 @@
+﻿<home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+https://modal.com/apps/<redacted>
+✓ Created objects.
+├── ✓ Uploaded 
+│   <repo>\scripts\eka_dtype_audit.py
+├── ✓ Created Function _bake.
+├── ✓ Created Function audit.
+└── ✓ Created Function kernel_dtypes.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+vllm 0.31.0 at /usr/local/lib/python3.11/site-packages/vllm/__init__.py
+1. registry.py
+  PASS  EkaV1ForCausalLM is a supported architecture
+  PASS  vllm.model_executor.models.eka_v1 imports
+  PASS  EkaV1ForCausalLM is a hybrid (Mamba) model
+  PASS  EkaV1ForCausalLM supports pipeline parallel
+2. config.py
+  PASS  MODELS_CONFIG_MAP['EkaV1ForCausalLM'] is EkaV1ForCausalLMConfig
+  PASS  missing mamba_chunk_size defaults to 128
+  PASS  an explicit mamba_chunk_size is kept
+3. model_arch_config_convertor.py
+  PASS  eka_v1 has its own arch config convertor
+  PASS  eka_v1 with kv_lora_rank uses MLA
+  PASS  eka_v1 without kv_lora_rank does not
+  PASS  unrelated models are unchanged
+4. kernel fixes (vllm-v0.31.0-eka-kernels.patch)
+  PASS  FusedMoEConfig has apply_router_weight_on_activation
+  PASS  only the Triton experts claim router-weight-on-activation
+  PASS  causal_conv1d uses the Megatron fp32 FMA / fast-math SiLU
+  PASS  SSD chunk-cumsum autotune has no BLOCK_SIZE_H=2 (got [4, 8, 16, 32, 64])
+
+ALL PASSED
+(MainProcess pid=28) INFO 12-17 05:05:24 [api_utils.py:286] non-default args: {'trust_remote_code': True, 'dtype': 'bfloat16', 'max_model_len': 4096, 'gpu_memory_utilization': 0.85, 'max_num_seqs': 8, 'disable_log_stats': True, 'enforce_eager': True, 'compilation_config': {'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': [], 'ir_enable_torch_wrap': None, 'splitting_ops': None, 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': None, 'compile_ranges_endpoints': None, 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': None, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': None, 'pass_config': {}, 'max_cudagraph_capture_size': None, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': None, 'static_all_moe_layers': []}, 'model': '/vol/repo'}
+(MainProcess pid=28) WARNING 12-17 05:05:24 [arg_utils.py:1910] The global random seed is set to 0. Since VLLM_ENABLE_V1_MULTIPROCESSING is set to False, this may affect the random state of the Python process that launched vLLM.
+(MainProcess pid=28) INFO 12-17 05:05:38 [model.py:699] Resolved architecture: EkaV1ForCausalLM
+(MainProcess pid=28) INFO 12-17 05:05:38 [model.py:2109] Using max model len 4096
+(MainProcess pid=28) INFO 12-17 05:05:38 [scheduler.py:308] Chunked prefill is enabled with max_num_batched_tokens=16384.
+(MainProcess pid=28) INFO 12-17 05:05:38 [config.py:643] Mamba cache mode is set to 'align' for EkaV1ForCausalLM by default when prefix caching is enabled
+(MainProcess pid=28) WARNING 12-17 05:05:38 [vllm.py:1706] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False
+(MainProcess pid=28) WARNING 12-17 05:05:38 [vllm.py:1750] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.
+(MainProcess pid=28) INFO 12-17 05:05:38 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'])
+(MainProcess pid=28) INFO 12-17 05:05:38 [vllm.py:1968] Cudagraph is disabled under eager mode
+(MainProcess pid=28) INFO 12-17 05:05:38 [compilation.py:331] Enabled custom fusions: norm_quant, act_quant
+(MainProcess pid=28) INFO 12-17 05:05:44 [core.py:129] Initializing a V1 LLM engine (v0.31.0) with config: model='/vol/repo', speculative_config=None, tokenizer='/vol/repo', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=True, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/vol/repo, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.NONE: 0>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['all'], 'ir_enable_torch_wrap': False, 'splitting_ops': [], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.NONE: 0>, 'cudagraph_num_of_warmups': 0, 'cudagraph_capture_sizes': [], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': True, 'fuse_act_quant': True, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 0, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(MainProcess pid=28) INFO 12-17 05:05:45 [parallel_state.py:1825] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_194caeaab979417787c92e3b8f31030a backend=nccl
+(MainProcess pid=28) INFO 12-17 05:05:45 [parallel_state.py:2269] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+(MainProcess pid=28) INFO 12-17 05:05:45 [gpu_worker.py:479] Using V2 Model Runner
+(MainProcess pid=28) INFO 12-17 05:05:47 [model_runner.py:375] Loading model from scratch...
+(MainProcess pid=28) INFO 12-17 05:05:47 [unquantized.py:364] Using TRITON Unquantized MoE backend out of potential backends: ['TRITON', 'BATCHED_TRITON', 'FlashInfer TRTLLM', 'FlashInfer CUTLASS'].
+(MainProcess pid=28) INFO 12-17 05:05:49 [cuda.py:526] Using FLASH_ATTN_MLA attention backend out of potential backends: ['FLASH_ATTN_MLA', 'FLASHMLA', 'TRITON_MLA'].
+(MainProcess pid=28) INFO 12-17 05:05:49 [selector.py:207] Using FLASH_ATTN MLA prefill backend.
+(MainProcess pid=28) INFO 12-17 05:05:49 [deep_gemm.py:197] deep_gemm not found in site-packages, trying vendored vllm.third_party.deep_gemm
+(MainProcess pid=28) INFO 12-17 05:05:49 [deep_gemm.py:224] DeepGEMM PDL enabled on vllm.third_party.deep_gemm.
+(MainProcess pid=28) INFO 12-17 05:05:49 [deep_gemm.py:136] DeepGEMM E8M0 enabled on current platform.
+(MainProcess pid=28) INFO 12-17 05:05:50 [weight_utils.py:1063] Filesystem type for checkpoints: 9P. Checkpoint size: 48.99 GiB. Available RAM: 1270.90 GiB.
+(MainProcess pid=28) INFO 12-17 05:05:50 [weight_utils.py:1086] Auto-prefetch is disabled because the filesystem (9P) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:23<00:00, 23.43s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:23<00:00, 23.43s/it]
+
+(MainProcess pid=28) INFO 12-17 05:06:15 [default_loader.py:484] Loading weights took 25.11 seconds
+(MainProcess pid=28) INFO 12-17 05:06:15 [unquantized.py:504] Using MoEPrepareAndFinalizeNoDPEPModular
+(MainProcess pid=28) INFO 12-17 05:06:15 [unquantized.py:505] Using TritonExperts MoE backend
+(MainProcess pid=28) INFO 12-17 05:06:16 [model_runner.py:407] Model loading took 47.29 GiB memory and 29.567156 seconds
+(MainProcess pid=28) INFO 12-17 05:06:16 [topk_topp_sampler.py:96] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.
+(MainProcess pid=28) INFO 12-17 05:06:16 [interface.py:989] Setting attention block size to 1792 tokens to ensure that attention page size is >= mamba page size.
+(MainProcess pid=28) INFO 12-17 05:06:16 [interface.py:1013] Padding mamba page size by 5.66% to ensure that mamba page size and attention page size are exactly equal.
+(MainProcess pid=28) INFO 12-17 05:06:16 [utils.py:343] Using LBNHC KV cache layout.
+(MainProcess pid=28) INFO 12-17 05:06:16 [mamba_mixer2.py:613] Warming up Mamba2 SSD Triton kernels...
+(MainProcess pid=28) INFO 12-17 05:07:13 [fused_moe.py:1150] Using configuration from /usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/fused_moe/configs/E=128,N=1856,device_name=NVIDIA_H100_80GB_HBM3.json for MoE layer.
+(MainProcess pid=28) INFO 12-17 05:07:17 [gpu_worker.py:692] Available KV cache memory: 16.84 GiB
+(MainProcess pid=28) WARNING 12-17 05:07:17 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+(MainProcess pid=28) INFO 12-17 05:07:17 [kv_cache_utils.py:2464] GPU KV cache size: 978,199 tokens, Maximum concurrency for 4,096 tokens per request: 238.82x
+(MainProcess pid=28) INFO 12-17 05:07:17 [ssu_dispatch.py:504] Using triton Mamba SSU backend.
+<frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+<frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.nvrtc module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.nvrtc module instead.
+(MainProcess pid=28) INFO 12-17 05:07:18 [mamba_triton_warmup.py:42] Warmed Mamba batch_memcpy_kernel.
+(MainProcess pid=28) INFO 12-17 05:07:18 [kernel_warmup.py:437] Using FlashInfer autotune cache file: /root/.cache/vllm/flashinfer_autotune_cache/0.7.0.post1/90a/e49f9ea948cf6af42e1cb44223f8c196b5737414b7dbe1c6f2a8fab9809de147/autotune_configs.json
+2026-12-17 05:07:18,059 - INFO - autotuner.py:1046 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(MainProcess pid=28) INFO 12-17 05:07:18 [kernel_warmup.py:359] Running FlashInfer autotune with 16384 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192, 16384).
+2026-12-17 05:07:18,217 - INFO - autotuner.py:1069 - flashinfer.jit: [Autotuner]: Autotuning process ends
+2026-12-17 05:07:18,319 - INFO - autotuner.py:3554 - flashinfer.jit: [Autotuner]: Saved 0 configs to /root/.cache/vllm/flashinfer_autotune_cache/0.7.0.post1/90a/e49f9ea948cf6af42e1cb44223f8c196b5737414b7dbe1c6f2a8fab9809de147/autotune_configs.json (0 new, 0 from previous config)
+(MainProcess pid=28) INFO 12-17 05:07:18 [gpu_worker.py:955] Free memory on device (78.68/79.19 GiB) on startup. Desired GPU memory utilization is (0.85, 67.31 GiB). Actual usage is 48.62 GiB for consumed memory (weights + non-torch), 1.86 GiB for peak activation, and 0.0 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=17921275597` (16.69 GiB) to fit into requested memory, or `--kv-cache-memory=30123551232` (28.05 GiB) to fully utilize gpu memory. Current kv cache memory in use is 16.84 GiB.
+(MainProcess pid=28) INFO 12-17 05:07:18 [core.py:380] init engine (profile, create kv cache, warmup model) took 62.56 s
+(MainProcess pid=28) INFO 12-17 05:07:18 [kv_cache_utils.py:772] kv cache group sizes [1792, 1792, 1792, 1792, 1792]
+(MainProcess pid=28) INFO 12-17 05:07:18 [kv_cache_utils.py:773] kv lcm block sizes 1792
+(MainProcess pid=28) INFO 12-17 05:07:20 [hf.py:646] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+
+==== B. CONFIG
+model_config.dtype: torch.bfloat16
+cache_config: CacheConfig(block_size=1792, user_specified_block_size=False, user_specified_mamba_block_size=False, kv_cache_layout='LBNHC', prefix_match_unit=None, gpu_memory_utilization=0.85, cache_dtype='auto', is_attention_free=False, num_gpu_blocks_override=None, sliding_window=None, enable_prefix_caching=True, prefix_caching_hash_algo='sha256', prefix_cache_retention_interval=0, kv_cache_dtype_skip_layers=[], mamba_page_size_padded=1146880, skip_page_size_padded=None, mamba_block_size=1792, mamba_cache_dtype='auto', mamba_ssm_cache_dtype='auto', mamba_cache_mode='align', enable_mamba_shared_prefix_checkpoint=False, replayssm_buffer_len=16, use_replayssm=False, use_kda_recoverssm=False, num_gpu_blocks=2627, num_cpu_blocks=None, effective_attention_block_size=1792, kv_cache_size_tokens=978199, kv_cache_max_concurrency=238.8181818181818, kv_sharing_fast_prefill=False, swa_bounded_replay=True, kv_cache_memory_bytes=None, kv_offloading_size=None, kv_offloading_backend='native', _block_size_resolved=True)
+  cache_config.cache_dtype = 'auto'
+  cache_config.kv_cache_dtype_skip_layers = []
+  cache_config.mamba_cache_dtype = 'auto'
+  cache_config.mamba_ssm_cache_dtype = 'auto'
+  hf_config.dict_dtype_to_str = <bound method PreTrainedConfig.dict_dtype_to_str of EkaV1Config {
+  "architectures": [
+    "EkaV1ForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "auto_map": {
+    "AutoConfig": "configuration_eka.EkaV1Config",
+    "AutoModel": "modeling_eka.EkaV1Model",
+    "AutoModelForCausalLM": "modeling_eka.EkaV1ForCausalLM"
+  },
+  "aux_loss_alpha": 0.001,
+  "bos_token_id": 1,
+  "dsa_indexer_head_dim": null,
+  "dsa_indexer_loss_coeff": null,
+  "dsa_indexer_n_heads": null,
+  "dsa_indexer_topk": null,
+  "dsa_indexer_use_sparse_loss": false,
+  "dtype": "bfloat16",
+  "enable_hyper_connections": false,
+  "enable_mamba": true,
+  "eos_token_id": 2,
+  "ep_size": 1,
+  "first_k_dense_replace": 0,
+  "hidden_act": "silu",
+  "hidden_size": 2688,
+  "hybrid_override_pattern": "MEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEMEM*EMEMEMEME",
+  "initializer_range": 0.006,
+  "intermediate_size": 1856,
+  "is_hybrid_model": true,
+  "kv_lora_rank": 256,
+  "layer_types": [
+    "linear_attention",
+    "moe",
+    "linear_attention",
+    "moe",
+    "linear_attention",
+    "full_attention",
+    "moe",
+    "linear_attention",
+    "moe",
+    "linear_attention",
+    "moe",
+    "linear_attention",
+    "full_attention",
+    "moe",
+    "linear_attention",
+    "moe",
+    "linear_attention",
+    "moe",
+    "linear_attention",
+    "full_attention",
+    "moe",
+    "linear_attention",
+    "moe",
+    "linear_attention",
+    "moe",
+    "linear_attention",
+    "full_attention",
+    "moe",
+    "linear_attention",
+    "moe",
+    "linear_attention",
+    "moe",
+    "linear_attention",
+    "full_attention",
+    "moe",
+    "linear_attention",
+    "moe",
+    "linear_attention",
+    "moe",
+    "linear_attention",
+    "moe",
+    "linear_attention",
+    "full_attention",
+    "moe",
+    "linear_attention",
+    "moe",
+    "linear_attention",
+    "moe",
+    "linear_attention",
+    "moe",
+    "linear_attention",
+    "moe"
+  ],
+  "mamba_chunk_size": 128,
+  "mamba_head_dim": 64,
+  "mamba_num_groups": 8,
+  "mamba_num_heads": 64,
+  "mamba_state_dim": 128,
+  "max_position_embeddings": 65536,
+  "mhc_init_gating_factor": null,
+  "mhc_sinkhorn_iterations": null,
+  "model_type": "eka_v1",
+  "moe_intermediate_size": 1856,
+  "moe_latent_size": 1344,
+  "moe_layer_freq": [
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+  ],
+  "mtp_loss_scaling_factor": 0.1,
+  "mtp_num_layers": 1,
+  "multi_latent_attention": true,
+  "n_group": 1,
+  "n_routed_experts": 128,
+  "n_shared_experts": 2,
+  "norm_topk_prob": true,
+  "num_attention_heads": 32,
+  "num_experts_per_tok": 6,
+  "num_hidden_layers": 52,
+  "num_key_value_heads": 32,
+  "num_nextn_predict_layers": 1,
+  "num_residual_streams": null,
+  "pad_token_id": null,
+  "q_lora_rank": 512,
+  "qk_layernorm": true,
+  "qk_nope_head_dim": 128,
+  "qk_rope_head_dim": 64,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "beta_fast": 32,
+    "beta_slow": 1,
+    "factor": 16,
+    "mscale": 1.0,
+    "mscale_all_dim": 1.0,
+    "original_max_position_embeddings": 4096,
+    "rope_theta": 10000.0,
+    "rope_type": "yarn",
+    "type": "yarn"
+  },
+  "rope_theta": 10000.0,
+  "rotary_interleaved": false,
+  "routed_scaling_factor": 2.5,
+  "scoring_func": "sigmoid",
+  "tie_word_embeddings": false,
+  "topk_group": 1,
+  "topk_method": "noaux_tc",
+  "transformers_version": "5.17.0",
+  "tst_bag_size": null,
+  "tst_enabled": false,
+  "tst_superposition_iters": null,
+  "use_cache": true,
+  "v_head_dim": 128,
+  "value_residual_subtraction": false,
+  "vocab_size": 256000
+}
+>
+  hf_config.dtype = torch.bfloat16
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+  hf_config.torch_dtype = torch.bfloat16
+
+==== A. PARAMETERS AND BUFFERS (layer index folded to #, expert index to E)
+  kind    name                                                                           dtype      count        MiB  shape(s)
+  param   model.layers.#.mixer.gate.weight                                               float32       23      30.19  [(128, 2688)]
+  param   model.layers.#.mixer.gate.e_score_correction_bias                              float32       23       0.01  [(128,)]
+  param   model.layers.#.mixer.A                                                         float32       23       0.01  [(64,)]
+  buffer  model.layers.#.mixer.mla_attn.mla_attn._k_scale                                float32        6       0.00  [()]
+  buffer  model.layers.#.mixer.mla_attn.mla_attn._v_scale                                float32        6       0.00  [()]
+  buffer  model.layers.#.mixer.mla_attn.mla_attn._q_scale                                float32        6       0.00  [()]
+  buffer  model.layers.#.mixer.mla_attn.mla_attn._prob_scale                             float32        6       0.00  [()]
+  param   model.layers.#.mixer.experts.routed_experts.w13_weight                         bfloat16      23   28014.00  [(128, 3712, 1344)]
+  param   model.layers.#.mixer.experts.routed_experts.w2_weight                          bfloat16      23   14007.00  [(128, 1344, 1856)]
+  param   model.embed_tokens.weight                                                      bfloat16       1    1312.50  [(256000, 2688)]
+  param   lm_head.weight                                                                 bfloat16       1    1312.50  [(256000, 2688)]
+  param   model.layers.#.mixer.in_proj.weight                                            bfloat16      23    1215.05  [(10304, 2688)]
+  param   model.layers.#.mixer.shared_experts.gate_up_proj.weight                        bfloat16      23     875.44  [(7424, 2688)]
+  param   model.layers.#.mixer.out_proj.weight                                           bfloat16      23     483.00  [(2688, 4096)]
+  param   model.layers.#.mixer.shared_experts.down_proj.weight                           bfloat16      23     437.72  [(2688, 3712)]
+  param   model.layers.#.mixer.fc1_latent_proj.weight                                    bfloat16      23     158.48  [(1344, 2688)]
+  param   model.layers.#.mixer.fc2_latent_proj.weight                                    bfloat16      23     158.48  [(2688, 1344)]
+  param   model.layers.#.mixer.o_proj.weight                                             bfloat16       6     126.00  [(2688, 4096)]
+  buffer  model.layers.#.mixer.rotary_emb.cos_sin_cache                                  bfloat16       6      48.00  [(65536, 64)]
+  param   model.layers.#.mixer.q_b_proj.weight                                           bfloat16       6      36.00  [(6144, 512)]
+  param   model.layers.#.mixer.fused_qkv_a_proj.weight                                   bfloat16       6      25.59  [(832, 2688)]
+  param   model.layers.#.mixer.kv_b_proj.weight                                          bfloat16       6      24.00  [(8192, 256)]
+  param   model.layers.#.mixer.mla_attn.mla_attn.W_UV                                    bfloat16       6      12.00  [(32, 256, 128)]
+  param   model.layers.#.mixer.mla_attn.mla_attn.W_UK_T                                  bfloat16       6      12.00  [(32, 128, 256)]
+  param   model.layers.#.mixer.conv1d.weight                                             bfloat16      23       1.08  [(6144, 1, 4)]
+  buffer  model.layers.#.mixer.conv_weights                                              bfloat16      23       1.08  [(6144, 4)]
+  param   model.layers.#.mixer.conv1d.bias                                               bfloat16      23       0.27  [(6144,)]
+  param   model.layers.#.norm.weight                                                     bfloat16      52       0.27  [(2688,)]
+  param   model.layers.#.mixer.norm.weight                                               bfloat16      23       0.18  [(4096,)]
+  param   model.layers.#.mixer.fc1_latent_norm.weight                                    bfloat16      23       0.06  [(1344,)]
+  param   model.layers.#.mixer.fc2_latent_norm.weight                                    bfloat16      23       0.06  [(1344,)]
+  param   model.layers.#.mixer.q_a_layernorm.weight                                      bfloat16       6       0.01  [(512,)]
+  param   model.norm_f.weight                                                            bfloat16       1       0.01  [(2688,)]
+  param   model.layers.#.mixer.kv_a_layernorm.weight                                     bfloat16       6       0.00  [(256,)]
+  param   model.layers.#.mixer.D                                                         bfloat16      23       0.00  [(64,)]
+  param   model.layers.#.mixer.dt_bias                                                   bfloat16      23       0.00  [(64,)]
+  TOTAL by dtype: {'bfloat16': '47.13 GiB', 'float32': '0.03 GiB'}
+
+==== B. CACHE TENSORS ALLOCATED BY THE RUNNER
+  kv_caches[i]                                                 x23  int8      (2627, 1, 1, 1085440)
+  kv_caches[i]                                                 x6   bfloat16  (2627, 1, 1792, 320)
+  module:MLAAttention                                          x6   bfloat16  (2627, 1792, 320)
+  module:MambaMixer2[0]                                        x23  bfloat16  (2627, 3, 6144)
+  module:MambaMixer2[1]                                        x23  bfloat16  (2627, 64, 64, 128)
+  cache bytes by dtype (may double-count views): {'int8': '61.08 GiB', 'bfloat16': '94.75 GiB'}
+
+==== C. OP CENSUS (one prefill step of 4 x ~300 tokens, then decode steps at batch 4)
+
+[1ARendering prompts:   0%|          | 0/1 [00:00<?, ?it/s]Rendering prompts: 100%|██████████| 1/1 [00:00<00:00, 387.32it/s]
+
+(MainProcess pid=28) INFO 12-17 05:07:23 [mamba_ssm.py:96] Using SSM config from /usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/mamba/ops/configs/selective_state_update/headdim=64,dstate=128,device_name=NVIDIA_H100_80GB_HBM3,cache_dtype=float16.json for selective_state_update.
+[1AProcessed prompts:   0%|          | 0/1 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]
+[1AProcessed prompts: 100%|██████████| 1/1 [00:04<00:00,  4.23s/it, est. speed input: 45.68 toks/s, output: 0.47 toks/s]
+[1AProcessed prompts: 100%|██████████| 1/1 [00:04<00:00,  4.23s/it, est. speed input: 45.68 toks/s, output: 0.47 toks/s]Processed prompts: 100%|██████████| 1/1 [00:04<00:00,  4.23s/it, est. speed input: 45.68 toks/s, output: 0.47 toks/s]
+
+[1ARendering prompts:   0%|          | 0/4 [00:00<?, ?it/s]Rendering prompts: 100%|██████████| 4/4 [00:00<00:00, 941.17it/s]
+
+[1AProcessed prompts:   0%|          | 0/4 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]
+[1AProcessed prompts:  25%|██▌       | 1/4 [00:04<00:14,  4.70s/it, est. speed input: 61.68 toks/s, output: 0.21 toks/s]
+[1AProcessed prompts:  50%|█████     | 2/4 [00:05<00:04,  2.45s/it, est. speed input: 86.54 toks/s, output: 1.07 toks/s]
+[1AProcessed prompts: 100%|██████████| 4/4 [00:05<00:00,  2.45s/it, est. speed input: 173.24 toks/s, output: 2.87 toks/s]Processed prompts: 100%|██████████| 4/4 [00:05<00:00,  1.40s/it, est. speed input: 173.24 toks/s, output: 2.87 toks/s]
+  forward steps seen: {'prefill': 1, 'decode': 4} | sample: '.\n\nThe history of Indian'
+
+  ---- prefill (1 forward steps; counts are per step)
+  module                         op                                 in dtypes                  -> out dtypes            n/step
+  <runner/sampler glue>          __and__                            bool                       -> bool                     2.0
+  <runner/sampler glue>          __ior__                            bool                       -> bool                     1.0
+  <runner/sampler glue>          add                                int32                      -> int32                    4.0
+  <runner/sampler glue>          alias                              int32                      -> int32                    5.0
+  <runner/sampler glue>          any                                bool                       -> bool                     2.0
+  <runner/sampler glue>          arange                                                        -> int32                    5.0
+  <runner/sampler glue>          argmax                             float32                    -> int64                    1.0 <-- fp32
+  <runner/sampler glue>          clamp_                             int32                      -> int32                    4.0
+  <runner/sampler glue>          copy_                              bfloat16,float32           -> float32                  1.0 <-- fp32
+  <runner/sampler glue>          copy_                              int32                      -> int32                    3.0
+  <runner/sampler glue>          copy_                              int32,int64                -> int32                    1.0
+  <runner/sampler glue>          copy_                              bool                       -> bool                     1.0
+  <runner/sampler glue>          detach                             int32                      -> int32                    2.0
+  <runner/sampler glue>          detach                             int64                      -> int64                    1.0
+  <runner/sampler glue>          diff                               int32                      -> int32                    1.0
+  <runner/sampler glue>          empty                                                         -> int32                    2.0
+  <runner/sampler glue>          empty                                                         -> int64                    1.0
+  <runner/sampler glue>          empty_like                         bfloat16                   -> float32                  1.0 <-- fp32
+  <runner/sampler glue>          empty_like                         int32                      -> int32                    1.0
+  <runner/sampler glue>          eq                                 int32                      -> bool                     1.0
+  <runner/sampler glue>          fill_                              bool                       -> bool                     2.0
+  <runner/sampler glue>          floor_divide                       int32                      -> int32                    4.0
+  <runner/sampler glue>          gather                             int64                      -> int64                    1.0
+  <runner/sampler glue>          gather                             int32,int64                -> int32                    4.0
+  <runner/sampler glue>          get_scheduler_metadata             int32                      -> int32                    1.0
+  <runner/sampler glue>          gt                                 int32                      -> bool                     2.0
+  <runner/sampler glue>          index                              bfloat16,int64             -> bfloat16                 1.0
+  <runner/sampler glue>          index                              int64                      -> int64                    1.0
+  <runner/sampler glue>          index                              int32,int64                -> int32                    1.0
+  <runner/sampler glue>          index                              float32,int32              -> float32                  1.0 <-- fp32
+  <runner/sampler glue>          is_nonzero                         bool                       ->                          1.0
+  <runner/sampler glue>          is_pinned                          int64                      ->                          1.0
+  <runner/sampler glue>          is_pinned                          int32                      ->                          1.0
+  <runner/sampler glue>          item                               int32                      ->                          3.0
+  <runner/sampler glue>          item                               bool                       ->                          1.0
+  <runner/sampler glue>          lift_fresh                         int64                      -> int64                    1.0
+  <runner/sampler glue>          lift_fresh                         int32                      -> int32                    3.0
+  <runner/sampler glue>          lift_fresh                         bool                       -> bool                     1.0
+  <runner/sampler glue>          max                                int32                      -> int32                    2.0
+  <runner/sampler glue>          new_empty                          float32                    -> float32                  3.0 <-- fp32
+  <runner/sampler glue>          new_empty                          float32                    -> int64                    1.0 <-- fp32
+  <runner/sampler glue>          new_ones                           int32                      -> int32                    1.0
+  <runner/sampler glue>          resolve_conj                       int32                      -> int32                    2.0
+  <runner/sampler glue>          resolve_conj                       int64                      -> int64                    1.0
+  <runner/sampler glue>          resolve_neg                        int32                      -> int32                    2.0
+  <runner/sampler glue>          resolve_neg                        int64                      -> int64                    1.0
+  <runner/sampler glue>          select                             int64                      -> int64                    5.0
+  <runner/sampler glue>          select                             int32                      -> int32                    5.0
+  <runner/sampler glue>          slice                              float32                    -> float32                  6.0 <-- fp32
+  <runner/sampler glue>          slice                              int32                      -> int32                   27.0
+  <runner/sampler glue>          slice                              int64                      -> int64                    3.0
+  <runner/sampler glue>          slice                              bool                       -> bool                     8.0
+  <runner/sampler glue>          split_with_sizes                   int32                      -> int32                    4.0
+  <runner/sampler glue>          sub                                int32                      -> int32                    6.0
+  <runner/sampler glue>          to                                 int32                      -> int32                    4.0
+  <runner/sampler glue>          to                                 float32                    -> float32                  1.0 <-- fp32
+  <runner/sampler glue>          to                                 int64                      -> int64                    2.0
+  <runner/sampler glue>          to                                 int32                      -> int64                    4.0
+  <runner/sampler glue>          unbind                             int64                      -> int64                    1.0
+  <runner/sampler glue>          unsqueeze                          int32                      -> int32                    4.0
+  <runner/sampler glue>          view                               int64                      -> int64                    2.0
+  <runner/sampler glue>          zeros                                                         -> int32                    1.0
+  <runner/sampler glue>          zeros                                                         -> bool                     1.0
+  ColumnParallelLinear           linear                             bfloat16                   -> bfloat16                 6.0
+  EkaMixer2RMSNormGated          empty                                                         -> float32                 23.0 <-- fp32
+  EkaMixer2RMSNormGated          empty_like                         bfloat16                   -> bfloat16                23.0
+  EkaMixer2RMSNormGated          reshape                            bfloat16                   -> bfloat16                69.0
+  EkaRMSNorm                     add                                float32                    -> float32                111.0 <-- fp32
+  EkaRMSNorm                     add                                bfloat16                   -> bfloat16                52.0
+  EkaRMSNorm                     mean                               float32                    -> float32                111.0 <-- fp32
+  EkaRMSNorm                     mul                                float32                    -> float32                222.0 <-- fp32
+  EkaRMSNorm                     pow                                float32                    -> float32                111.0 <-- fp32
+  EkaRMSNorm                     rsqrt                              float32                    -> float32                111.0 <-- fp32
+  EkaRMSNorm                     to                                 bfloat16                   -> float32                222.0 <-- fp32
+  EkaRMSNorm                     to                                 float32                    -> bfloat16               111.0 <-- fp32
+  EkaV1FusedQkvAProjLinear       linear                             bfloat16                   -> bfloat16                 6.0
+  EkaV1MoE                       to                                 bfloat16                   -> float32                 23.0 <-- fp32
+  EkaV1YarnRotaryEmbedding       add                                bfloat16                   -> bfloat16                12.0
+  EkaV1YarnRotaryEmbedding       alias                              bfloat16                   -> bfloat16                12.0
+  EkaV1YarnRotaryEmbedding       chunk                              bfloat16                   -> bfloat16                 6.0
+  EkaV1YarnRotaryEmbedding       flatten                            bfloat16                   -> bfloat16                12.0
+  EkaV1YarnRotaryEmbedding       index                              bfloat16,int64             -> bfloat16                 6.0
+  EkaV1YarnRotaryEmbedding       mul                                bfloat16                   -> bfloat16                24.0
+  EkaV1YarnRotaryEmbedding       neg                                bfloat16                   -> bfloat16                12.0
+  EkaV1YarnRotaryEmbedding       repeat_interleave                  bfloat16                   -> bfloat16                12.0
+  EkaV1YarnRotaryEmbedding       slice                              bfloat16                   -> bfloat16                24.0
+  EkaV1YarnRotaryEmbedding       stack                              bfloat16                   -> bfloat16                12.0
+  EkaV1YarnRotaryEmbedding       unsqueeze                          bfloat16                   -> bfloat16                12.0
+  LogitsProcessor                alias                              bfloat16                   -> bfloat16                 1.0
+  LogitsProcessor                linear                             bfloat16                   -> bfloat16                 1.0
+  MLAAttention                   empty                                                         -> bfloat16                 6.0
+  MLAAttention                   unified_mla_attention_with_output  bfloat16                   ->                          6.0
+  MLAAttention                   unified_mla_kv_cache_update        bfloat16,float32           -> bfloat16                 6.0 <-- fp32
+  MambaMixer2                    empty                                                         -> bfloat16                23.0
+  MambaMixer2                    mamba_mixer2                       bfloat16                   ->                         23.0
+  MambaMixer2                    slice                              bfloat16                   -> bfloat16                23.0
+  MergedColumnParallelLinear     linear                             bfloat16                   -> bfloat16                23.0
+  MoERunner                      add                                bfloat16                   -> bfloat16                23.0
+  MoERunner                      alias                              bfloat16                   -> bfloat16                23.0
+  MoERunner                      moe_forward_shared                 bfloat16,float32           -> bfloat16                23.0 <-- fp32
+  MultiHeadLatentAttentionWrappe copy_                              bfloat16                   -> bfloat16                 6.0
+  MultiHeadLatentAttentionWrappe slice                              bfloat16                   -> bfloat16                12.0
+  MultiHeadLatentAttentionWrappe split_with_sizes                   bfloat16                   -> bfloat16                12.0
+  MultiHeadLatentAttentionWrappe unsqueeze                          bfloat16                   -> bfloat16                 6.0
+  MultiHeadLatentAttentionWrappe view                               bfloat16                   -> bfloat16                 6.0
+  ReplicatedLinear               linear                             float32                    -> float32                 23.0 <-- fp32
+  ReplicatedLinear               linear                             bfloat16                   -> bfloat16                46.0
+  RowParallelLinear              linear                             bfloat16                   -> bfloat16                29.0
+  VocabParallelEmbedding         embedding                          bfloat16,int64             -> bfloat16                 1.0
+  VocabParallelEmbedding         to                                 int32                      -> int64                    1.0
+  ops touching fp32: 1112 of 1835 per step
+
+  ---- decode (4 forward steps; counts are per step)
+  module                         op                                 in dtypes                  -> out dtypes            n/step
+  <outside model: sampler/glue>  __and__                            bool                       -> bool                     2.0
+  <outside model: sampler/glue>  __ior__                            bool                       -> bool                     0.8
+  <outside model: sampler/glue>  add                                int32                      -> int32                    4.0
+  <outside model: sampler/glue>  alias                              int32                      -> int32                    5.0
+  <outside model: sampler/glue>  any                                bool                       -> bool                     2.0
+  <outside model: sampler/glue>  arange                                                        -> int32                    5.0
+  <outside model: sampler/glue>  argmax                             float32                    -> int64                    1.0 <-- fp32
+  <outside model: sampler/glue>  clamp_                             int32                      -> int32                    4.0
+  <outside model: sampler/glue>  copy_                              int32,int64                -> int32                    1.2
+  <outside model: sampler/glue>  copy_                              int32                      -> int32                    3.2
+  <outside model: sampler/glue>  copy_                              bool                       -> bool                     1.0
+  <outside model: sampler/glue>  copy_                              bfloat16,float32           -> float32                  1.0 <-- fp32
+  <outside model: sampler/glue>  detach                             int32                      -> int32                    2.5
+  <outside model: sampler/glue>  detach                             int64                      -> int64                    1.0
+  <outside model: sampler/glue>  detach_                            int32                      -> int32                    1.8
+  <outside model: sampler/glue>  detach_                            int64                      -> int64                    0.2
+  <outside model: sampler/glue>  diff                               int32                      -> int32                    1.2
+  <outside model: sampler/glue>  empty                                                         -> int32                    2.0
+  <outside model: sampler/glue>  empty                                                         -> int64                    1.0
+  <outside model: sampler/glue>  empty_like                         bfloat16                   -> float32                  1.0 <-- fp32
+  <outside model: sampler/glue>  empty_like                         int32                      -> int32                    1.0
+  <outside model: sampler/glue>  eq                                 int32                      -> bool                     1.0
+  <outside model: sampler/glue>  fill_                              int32                      -> int32                    2.0
+  <outside model: sampler/glue>  fill_                              bool                       -> bool                     2.0
+  <outside model: sampler/glue>  floor_divide                       int32                      -> int32                    4.2
+  <outside model: sampler/glue>  full                                                          -> int32                    0.5
+  <outside model: sampler/glue>  gather                             int32,int64                -> int32                    4.0
+  <outside model: sampler/glue>  gather                             int64                      -> int64                    1.0
+  <outside model: sampler/glue>  get_cuda_view_from_cpu_tensor      int32                      -> int32                    0.2
+  <outside model: sampler/glue>  get_scheduler_metadata             int32                      -> int32                    1.0
+  <outside model: sampler/glue>  gt                                 int32                      -> bool                     2.2
+  <outside model: sampler/glue>  index                              bfloat16,int64             -> bfloat16                 1.0
+  <outside model: sampler/glue>  index                              int64                      -> int64                    1.0
+  <outside model: sampler/glue>  index                              int32,int64                -> int32                    1.0
+  <outside model: sampler/glue>  index                              float32,int32              -> float32                  1.0 <-- fp32
+  <outside model: sampler/glue>  is_nonzero                         bool                       ->                          1.0
+  <outside model: sampler/glue>  is_pinned                          int64                      ->                          1.0
+  <outside model: sampler/glue>  is_pinned                          int32                      ->                          1.0
+  <outside model: sampler/glue>  item                               int32                      ->                          7.0
+  <outside model: sampler/glue>  item                               bool                       ->                          1.0
+  <outside model: sampler/glue>  item                               int64                      ->                          0.2
+  <outside model: sampler/glue>  lift_fresh                         int32                      -> int32                    4.8
+  <outside model: sampler/glue>  lift_fresh                         int64                      -> int64                    1.5
+  <outside model: sampler/glue>  lift_fresh                         bool                       -> bool                     1.0
+  <outside model: sampler/glue>  max                                int32                      -> int32                    2.0
+  <outside model: sampler/glue>  neg                                int32                      -> int32                    0.5
+  <outside model: sampler/glue>  new_empty                          float32                    -> int64                    1.0 <-- fp32
+  <outside model: sampler/glue>  new_empty                          float32                    -> float32                  1.0 <-- fp32
+  <outside model: sampler/glue>  new_ones                           int32                      -> int32                    1.0
+  <outside model: sampler/glue>  pin_memory                         int64                      -> int64                    0.2
+  <outside model: sampler/glue>  resolve_conj                       int32                      -> int32                    2.5
+  <outside model: sampler/glue>  resolve_conj                       int64                      -> int64                    1.0
+  <outside model: sampler/glue>  resolve_neg                        int32                      -> int32                    2.5
+  <outside model: sampler/glue>  resolve_neg                        int64                      -> int64                    1.0
+  <outside model: sampler/glue>  select                             int64                      -> int64                    6.0
+  <outside model: sampler/glue>  select                             int32                      -> int32                   10.0
+  <outside model: sampler/glue>  slice                              int32                      -> int32                   37.0
+  <outside model: sampler/glue>  slice                              float32                    -> float32                  7.5 <-- fp32
+  <outside model: sampler/glue>  slice                              int64                      -> int64                    3.2
+  <outside model: sampler/glue>  slice                              bool                       -> bool                     8.0
+  <outside model: sampler/glue>  split_with_sizes                   int32                      -> int32                    4.0
+  <outside model: sampler/glue>  sub                                int32                      -> int32                    8.5
+  <outside model: sampler/glue>  sum                                int32                      -> int64                    0.2
+  <outside model: sampler/glue>  to                                 int32                      -> int32                    6.0
+  <outside model: sampler/glue>  to                                 int64                      -> int64                    2.2
+  <outside model: sampler/glue>  to                                 int32                      -> int64                    4.0
+  <outside model: sampler/glue>  to                                 float32                    -> float32                  1.0 <-- fp32
+  <outside model: sampler/glue>  unbind                             int64                      -> int64                    1.0
+  <outside model: sampler/glue>  unbind                             int32                      -> int32                    0.2
+  <outside model: sampler/glue>  unsqueeze                          int32                      -> int32                    4.0
+  <outside model: sampler/glue>  view                               int64                      -> int64                    2.0
+  <outside model: sampler/glue>  zero_                              int64                      -> int64                    1.0
+  <outside model: sampler/glue>  zeros                                                         -> int32                    1.2
+  <outside model: sampler/glue>  zeros                                                         -> bool                     1.0
+  ColumnParallelLinear           linear                             bfloat16                   -> bfloat16                 6.0
+  EkaMixer2RMSNormGated          empty                                                         -> float32                 23.0 <-- fp32
+  EkaMixer2RMSNormGated          empty_like                         bfloat16                   -> bfloat16                23.0
+  EkaMixer2RMSNormGated          reshape                            bfloat16                   -> bfloat16                69.0
+  EkaRMSNorm                     add                                float32                    -> float32                111.0 <-- fp32
+  EkaRMSNorm                     add                                bfloat16                   -> bfloat16                52.0
+  EkaRMSNorm                     mean                               float32                    -> float32                111.0 <-- fp32
+  EkaRMSNorm                     mul                                float32                    -> float32                222.0 <-- fp32
+  EkaRMSNorm                     pow                                float32                    -> float32                111.0 <-- fp32
+  EkaRMSNorm                     rsqrt                              float32                    -> float32                111.0 <-- fp32
+  EkaRMSNorm                     to                                 bfloat16                   -> float32                222.0 <-- fp32
+  EkaRMSNorm                     to                                 float32                    -> bfloat16               111.0 <-- fp32
+  EkaV1FusedQkvAProjLinear       linear                             bfloat16                   -> bfloat16                 6.0
+  EkaV1MoE                       to                                 bfloat16                   -> float32                 23.0 <-- fp32
+  EkaV1YarnRotaryEmbedding       add                                bfloat16                   -> bfloat16                12.0
+  EkaV1YarnRotaryEmbedding       alias                              bfloat16                   -> bfloat16                12.0
+  EkaV1YarnRotaryEmbedding       chunk                              bfloat16                   -> bfloat16                 6.0
+  EkaV1YarnRotaryEmbedding       flatten                            bfloat16                   -> bfloat16                12.0
+  EkaV1YarnRotaryEmbedding       index                              bfloat16,int64             -> bfloat16                 6.0
+  EkaV1YarnRotaryEmbedding       mul                                bfloat16                   -> bfloat16                24.0
+  EkaV1YarnRotaryEmbedding       neg                                bfloat16                   -> bfloat16                12.0
+  EkaV1YarnRotaryEmbedding       repeat_interleave                  bfloat16                   -> bfloat16                12.0
+  EkaV1YarnRotaryEmbedding       slice                              bfloat16                   -> bfloat16                24.0
+  EkaV1YarnRotaryEmbedding       stack                              bfloat16                   -> bfloat16                12.0
+  EkaV1YarnRotaryEmbedding       unsqueeze                          bfloat16                   -> bfloat16                12.0
+  LogitsProcessor                alias                              bfloat16                   -> bfloat16                 1.0
+  LogitsProcessor                linear                             bfloat16                   -> bfloat16                 1.0
+  MLAAttention                   empty                                                         -> bfloat16                 6.0
+  MLAAttention                   unified_mla_attention_with_output  bfloat16                   ->                          6.0
+  MLAAttention                   unified_mla_kv_cache_update        bfloat16,float32           -> bfloat16                 6.0 <-- fp32
+  MambaMixer2                    empty                                                         -> bfloat16                23.0
+  MambaMixer2                    mamba_mixer2                       bfloat16                   ->                         23.0
+  MambaMixer2                    slice                              bfloat16                   -> bfloat16                23.0
+  MergedColumnParallelLinear     linear                             bfloat16                   -> bfloat16                23.0
+  MoERunner                      add                                bfloat16                   -> bfloat16                23.0
+  MoERunner                      alias                              bfloat16                   -> bfloat16                23.0
+  MoERunner                      moe_forward_shared                 bfloat16,float32           -> bfloat16                23.0 <-- fp32
+  MultiHeadLatentAttentionWrappe copy_                              bfloat16                   -> bfloat16                 6.0
+  MultiHeadLatentAttentionWrappe slice                              bfloat16                   -> bfloat16                12.0
+  MultiHeadLatentAttentionWrappe split_with_sizes                   bfloat16                   -> bfloat16                12.0
+  MultiHeadLatentAttentionWrappe unsqueeze                          bfloat16                   -> bfloat16                 6.0
+  MultiHeadLatentAttentionWrappe view                               bfloat16                   -> bfloat16                 6.0
+  ReplicatedLinear               linear                             float32                    -> float32                 23.0 <-- fp32
+  ReplicatedLinear               linear                             bfloat16                   -> bfloat16                46.0
+  RowParallelLinear              linear                             bfloat16                   -> bfloat16                29.0
+  VocabParallelEmbedding         embedding                          bfloat16,int64             -> bfloat16                 1.0
+  VocabParallelEmbedding         to                                 int32                      -> int64                    1.0
+  ops touching fp32: 1112 of 1872 per step
+
+==== D. SOURCE LINES THAT FORCE FP32 (kernels / module code)
+  == vllm/model_executor/models/config.py (19 lines)
+      318: # fp32 transients, so concurrency is memory-bound (>8 OOMs a single H200).
+      679: DEFAULT_MAMBA_SSM_CACHE_DTYPE: "MambaDType" = "float32"
+      680: """Only `float32` is known to have no accuracy issues by default."""
+      683: def update_mamba_ssm_cache_dtype(
+      686: """Update mamba_ssm_cache_dtype for NemotronH models when set to 'auto'
+      688: `float32` if not specified.
+      690: if cache_config.mamba_ssm_cache_dtype == "auto":
+      691: mamba_ssm_cache_dtype: MambaDType = getattr(
+      692: hf_config, "mamba_ssm_cache_dtype", cls.DEFAULT_MAMBA_SSM_CACHE_DTYPE
+      695: "Updating mamba_ssm_cache_dtype to '%s' for NemotronH model",
+      696: mamba_ssm_cache_dtype,
+      698: cache_config.mamba_ssm_cache_dtype = mamba_ssm_cache_dtype
+      702: cls.update_mamba_ssm_cache_dtype(
+      711: NemotronHForCausalLMConfig.update_mamba_ssm_cache_dtype(
+      822: """Update mamba_ssm_cache_dtype for Qwen3.5 models when set to 'auto'
+      830: if cache_config.mamba_ssm_cache_dtype == "auto":
+      832: cache_config.mamba_ssm_cache_dtype = mamba_ssm_dtype
+      835: and cache_config.mamba_ssm_cache_dtype != mamba_ssm_dtype
+      842: cache_config.mamba_ssm_cache_dtype,
+  == vllm/model_executor/models/registry.py (0 lines)
+  == vllm/model_executor/models/eka_v1.py (30 lines)
+       72: def _rms_norm_fp32(x: torch.Tensor, weight: torch.Tensor, eps: float) -> torch.Tensor:
+       73: x_f = x.float()
+       75: return (weight.float() * x_f).to(x.dtype)
+       88: return _rms_norm_fp32(x, self.weight, self.variance_epsilon)
+       90: return _rms_norm_fp32(x, self.weight, self.variance_epsilon), x
+      109: x = x.float() * nn.functional.silu(gate.float())
+      114: return (self.weight.float() * x).to(input_dtype)
+      259: """HF ``TopKRouter`` (n_group = topk_group = 1), same ops in the same order, fp32:
+      262: scores = torch.sigmoid(gating_output.float())
+      263: choice = scores + e_score_correction_bias.float().unsqueeze(0)
+      274: Router: fp32 logits (fp32 weight and input, as HF ``F.linear(x.float(), W.float())``)
+      296: params_dtype=torch.float32,
+      300: # Must stay fp32: in bf16 every bias (~38.0x) rounds to the same value.
+      302: torch.empty(config.n_routed_experts, dtype=torch.float32)
+      353: router_logits_dtype=torch.float32,
+      357: router_logits, _ = self.gate(hidden_states.float())
+      436: # multiply by the reciprocal and the frequency-16 ramp value comes out one fp32 ulp
+      438: linear_func = (torch.arange(dim, dtype=torch.float32, device="cpu") - min) / (max - min)
+      470: # FlashInfer keeps an fp32 table and rotates in fp32; HF rotates in bf16.
+      479: self.base ** (torch.arange(0, dim, 2, dtype=torch.float32, device=device) / dim)
+      483: * self.base ** (torch.arange(0, dim, 2, dtype=torch.float32, device=device) / dim)
+      489: device=device, dtype=torch.float32
+      495: int(self.max_position_embeddings * self.scaling_factor), device=device, dtype=torch.float32
+      684: attn_weights = torch.matmul(query.float(), key_states.transpose(2, 3).float()) * float(
+      688: torch.full((T, kv_len), torch.finfo(torch.float32).min, device=attn_weights.device,
+      689: dtype=torch.float32),
+      693: attn_weights = nn.functional.softmax(attn_weights, dim=-1, dtype=torch.float32).to(query.dtype)
+      850: ("mixer.A_log", "mixer.A", None),  # loader applies -exp(A_log.float())
+      914: cache_config.mamba_cache_dtype,
+      915: cache_config.mamba_ssm_cache_dtype,
+  == vllm/transformers_utils/model_arch_config_convertor.py (2 lines)
+      227: # NOTE: getattr(config, "dtype", torch.float32) is not correct
+      256: config_dtype = torch.float32
+  == vllm/model_executor/layers/mamba/mamba_mixer2.py (8 lines)
+      124: x = x * nn.functional.silu(gate.to(torch.float32))
+      167: # Keep gate in float32 for numerical stability during silu
+      168: return x * nn.functional.silu(gate.to(torch.float32)).to(input_dtype)
+      470: dtype=torch.float32,
+      479: sharded_weight_loader(0), lambda x: -torch.exp(x.float())
+     1056: .to(dtype=torch.float32)
+     1159: self.cache_config.mamba_cache_dtype,
+     1160: self.cache_config.mamba_ssm_cache_dtype,
+  == vllm/model_executor/layers/mamba/ops/mamba_ssm.py (12 lines)
+      384: state = tl.load(state_ptrs, mask=mask, other=0.0).to(tl.float32)
+      402: x = tl.load(x_ptrs, mask=offs_m < dim, other=0.0).to(tl.float32)
+      404: dt = tl.load(dt_ptrs, mask=offs_m < dim, other=0.0).to(tl.float32)
+      406: dt += tl.load(dt_bias_ptrs, mask=offs_m < dim, other=0.0).to(tl.float32)
+      413: ).to(tl.float32)
+      416: dt = tl.load(dt_ptr).to(tl.float32)
+      418: dt += tl.load(dt_bias_ptr).to(tl.float32)
+      421: A = tl.load(A_ptr).to(tl.float32)
+      424: B = tl.load(B_ptrs, mask=offs_n < dstate, other=0.0).to(tl.float32)
+      425: C = tl.load(C_ptrs, mask=offs_n < dstate, other=0.0).to(tl.float32)
+      427: D = tl.load(D_ptrs, mask=offs_m < dim, other=0.0).to(tl.float32)
+      429: z = tl.load(z_ptrs, mask=offs_m < dim, other=0.0).to(tl.float32)
+  == vllm/model_executor/layers/mamba/ops/ssd_combined.py (2 lines)
+      105: B, x, dt, dA_cumsum, cu_chunk_seqlens, states_in_fp32=True
+      124: CB = _bmm_chunk_fwd(C, B, chunk_size, cu_chunk_seqlens, output_dtype=torch.float32)
+  == vllm/model_executor/layers/mamba/ops/ssd_chunk_scan.py (9 lines)
+      258: ).to(tl.float32)
+      260: acc = tl.zeros((BLOCK_SIZE_M, BLOCK_SIZE_N), dtype=tl.float32)
+      352: ).to(tl.float32)
+      354: tl.float32
+      359: dt_k = tl.load(dt_ptrs, mask=offs_k < chunk_size - k, other=0.0).to(tl.float32)
+      383: ).to(tl.float32)
+      385: D = tl.load(D_ptr + pid_h * stride_D_head).to(tl.float32)
+      391: ).to(tl.float32)
+      404: ).to(tl.float32)
+  == vllm/model_executor/layers/mamba/ops/ssd_state_passing.py (4 lines)
+       85: states = tl.load(initstates_ptrs, mask=offs_m < dim, other=0.0).to(tl.float32)
+       87: states = tl.zeros((BLOCK_SIZE,), dtype=tl.float32)
+       92: new_states = tl.load(states_ptrs, mask=offs_m < dim, other=0.0).to(tl.float32)
+       93: dA_cs = tl.load(dA_cs_ptr).to(tl.float32)
+  == vllm/model_executor/layers/mamba/ops/causal_conv1d.py (12 lines)
+       31: dtype=tl.float32,
+       50: dtype=tl.float32,
+      439: tl.float32
+      442: acc_preload = tl.zeros((BLOCK_N,), dtype=tl.float32)
+      495: # Eka: fp32 FMA per tap, as causal_conv1d CUDA (Megatron). Upstream multiplied
+      496: # bf16 x bf16 (a bf16 rounding per tap before the fp32 add).
+      498: matrix_x.to(tl.float32), matrix_w.to(tl.float32), acc
+     1008: tl.float32
+     1011: acc_preload = tl.zeros((BLOCK_N,), dtype=tl.float32)
+     1105: # Eka: fp32 FMA per tap, as causal_conv1d CUDA (Megatron). Upstream multiplied
+     1106: # bf16 x bf16 (a bf16 rounding per tap before the fp32 add).
+     1108: matrix_x.to(tl.float32), matrix_w.to(tl.float32), acc
+  == vllm/model_executor/layers/mamba/mamba_utils.py (30 lines)
+       58: mamba_cache_dtype: MambaDType,
+       60: state_dtype = get_kv_cache_torch_dtype(mamba_cache_dtype, model_dtype)
+       67: mamba_cache_dtype: MambaDType,
+       68: mamba_ssm_cache_dtype: MambaDType,
+       71: model_dtype, mamba_cache_dtype, mamba_ssm_cache_dtype
+       78: mamba_cache_dtype: MambaDType,
+       79: mamba_ssm_cache_dtype: MambaDType,
+       82: model_dtype, mamba_cache_dtype, mamba_ssm_cache_dtype
+       92: ``(x_cache, dt_cache, B_cache)`` = ``(activation, fp32, activation)``.
+       95: return (*base_dtypes, activation_dtype, torch.float32, activation_dtype)
+      101: mamba_cache_dtype: MambaDType,
+      102: mamba_ssm_cache_dtype: MambaDType,
+      104: conv_state_dtype = get_kv_cache_torch_dtype(mamba_cache_dtype, model_dtype)
+      105: if mamba_ssm_cache_dtype == "auto":
+      108: temporal_state_dtype = STR_DTYPE_TO_TORCH_DTYPE[mamba_ssm_cache_dtype]
+      116: mamba_cache_dtype: MambaDType,
+      118: conv_state_dtype = get_kv_cache_torch_dtype(mamba_cache_dtype, model_dtype)
+      125: mamba_cache_dtype: MambaDType,
+      126: mamba_ssm_cache_dtype: MambaDType = "auto",
+      129: model_dtype, mamba_cache_dtype, mamba_ssm_cache_dtype
+      136: mamba_cache_dtype: MambaDType,
+      137: mamba_ssm_cache_dtype: MambaDType = "auto",
+      139: conv_state_dtype = get_kv_cache_torch_dtype(mamba_cache_dtype, model_dtype)
+      140: if mamba_ssm_cache_dtype == "auto":
+      141: recurrent_state_dtype = torch.float32
+      142: elif mamba_ssm_cache_dtype in ("float32", "bfloat16"):
+      143: recurrent_state_dtype = STR_DTYPE_TO_TORCH_DTYPE[mamba_ssm_cache_dtype]
+      146: "KDA recurrent state supports only auto, float32, and bfloat16; "
+      147: f"got {mamba_ssm_cache_dtype}"
+      158: return (*base_dtypes, torch.float32, activation_dtype)
+  == vllm/model_executor/layers/fused_moe/fused_moe.py (16 lines)
+      216: # of fp32 values for higher accuracy.
+      218: accumulator = tl.zeros((BLOCK_SIZE_M, BLOCK_SIZE_N), dtype=tl.float32)
+      246: b_scale = b_scale.to(tl.float32)
+      258: b_zp = b_zp.to(tl.float32)
+      268: b_zp = b_zp.to(tl.float32)
+      272: b = ((b.to(tl.float32) - b_zp) * b_scale).to(compute_type)
+      274: b = ((b.to(tl.float32) - b_zp_num) * b_scale).to(compute_type)
+      512: # of fp32 values for higher accuracy.
+      515: accumulator = tl.zeros((BLOCK_SIZE_N, BLOCK_SIZE_M), dtype=tl.float32)
+      517: accumulator = tl.zeros((BLOCK_SIZE_M, BLOCK_SIZE_N), dtype=tl.float32)
+      574: # Accumulator and scalings are in float32 to preserve numerical accuracy.
+      588: # This multiplication MUST be performed in float32 before any precision
+     1041: result = tl.zeros([BLOCK_SIZE], dtype=tl.float32)
+     1699: assert hidden_states.dtype in [torch.float32, torch.float16, torch.bfloat16]
+     1759: elif hidden_states.dtype == torch.float32:
+     1760: compute_type = tl.float32
+  == vllm/model_executor/layers/fused_moe/layer.py (0 lines)
+  == vllm/model_executor/layers/layernorm.py (9 lines)
+      165: weight = self.weight.float() + 1.0
+      188: self.weight.float() + 1.0,
+      198: # Pass the raw (bf16/fp16) weight; the +1 offset and the fp32 multiply
+      288: x = x.float()
+      289: weight = weight.float()
+      291: z = z.float()
+      362: self.weight = nn.Parameter(torch.ones(dim, dtype=torch.float32))
+      363: self.bias = nn.Parameter(torch.zeros(dim, dtype=torch.float32))
+      367: x.float(), (self.dim,), self.weight, self.bias, self.eps
+  == vllm/model_executor/layers/logits_processor.py (9 lines)
+       93: # fp32 head (via `--hf-overrides '{"head_dtype": "float32"}'`) is
+      159: self.head_dtype == torch.float32
+      163: # Accumulate the projection directly into fp32. This avoids
+      164: # materializing an fp32 copy of the lm_head weight on every step,
+      166: # supports fp32 output for fp16/bf16 inputs, and is only
+      241: # Use float32 to avoid bf16 precision loss on large vocab indices.
+      243: [local_max_vals.float(), global_indices.float()], dim=-1
+      293: log_partition = torch.logsumexp(logits.float(), dim=-1, keepdim=True)
+      311: values = values.float()
+  == vllm/v1/sample/sampler.py (6 lines)
+       30: 2. Convert logits to float32.
+       90: if logits.dtype == torch.float32:
+       93: raw_logprobs = logits.to(torch.float32)
+       95: # Use float32 for the logits.
+       96: logits = logits.to(torch.float32)
+      306: return logits.log_softmax(dim=-1, dtype=torch.float32)
+  == vllm/v1/sample/ops/topk_topp_sampler.py (12 lines)
+      176: logits = logits.to(dtype=torch.float32).contiguous()
+      279: logits_to_return = logits.log_softmax(dim=-1, dtype=torch.float32)
+      280: probs = logits.softmax(dim=-1, dtype=torch.float32)
+      311: # In flex_attn/triton_attn fp32 inference, logits can be non-contiguous
+      331: logits_to_return = logits.log_softmax(dim=-1, dtype=torch.float32)
+      336: probs = logits.softmax(dim=-1, dtype=torch.float32)
+      397: probs = logits.softmax(dim=-1, dtype=torch.float32).contiguous()
+      408: probs = logits.softmax(dim=-1, dtype=torch.float32).contiguous()
+      415: probs = logits.softmax(dim=-1, dtype=torch.float32).contiguous()
+      443: probs = logits.softmax(dim=-1, dtype=torch.float32)
+      590: probs = logits.softmax(dim=-1, dtype=torch.float32)
+      596: probs = logits.softmax(dim=-1, dtype=torch.float32)
+  == vllm/model_executor/layers/rotary_embedding/base.py (0 lines)
+  == vllm/model_executor/layers/mla.py (0 lines)
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/<redacted>

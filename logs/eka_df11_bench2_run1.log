@@ -1,0 +1,85 @@
+﻿<home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+https://modal.com/apps/<redacted>
+✓ Created objects.
+├── ✓ Uploaded 
+│   <repo>\scripts\eka_df11_bench2.py
+└── ✓ Created Function run.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+NVIDIA H100 80GB HBM3
+
+== w13 E=128 N=3712 K=1344 | bf16 1.277 GB | packed 0.968 GB (12.12 bits) | escapes 0.0043%
+  cuBLAS bmm 0.439 ms (2907 GB/s)
+  BN  64 w4 s2 | bf16_swap 0.440 ms (2902 GB/s) | pk_swap 0.481 ms (2010 GB/s packed, 2653 bf16-eq) | ratio 1.094 | maxdiff 0.0e+00
+  BN  64 w4 s3 | bf16_swap 0.434 ms (2943 GB/s) | pk_swap 0.523 ms (1852 GB/s packed, 2444 bf16-eq) | ratio 1.204 | maxdiff 0.0e+00
+  BN  64 w4 s4 | bf16_swap 0.431 ms (2966 GB/s) | pk_swap 0.693 ms (1398 GB/s packed, 1844 bf16-eq) | ratio 1.608 | maxdiff 0.0e+00
+  BN  64 w4 s5 | bf16_swap 0.432 ms (2958 GB/s) | pk_swap 0.697 ms (1388 GB/s packed, 1832 bf16-eq) | ratio 1.614 | maxdiff 0.0e+00
+  BN  64 w8 s2 | bf16_swap 0.441 ms (2895 GB/s) | pk_swap 0.985 ms ( 982 GB/s packed, 1296 bf16-eq) | ratio 2.233 | maxdiff 0.0e+00
+  BN  64 w8 s3 | bf16_swap 0.440 ms (2901 GB/s) | pk_swap 0.971 ms ( 997 GB/s packed, 1316 bf16-eq) | ratio 2.205 | maxdiff 0.0e+00
+  BN  64 w8 s4 | bf16_swap 0.442 ms (2890 GB/s) | pk_swap 0.967 ms (1001 GB/s packed, 1321 bf16-eq) | ratio 2.188 | maxdiff 0.0e+00
+  BN  64 w8 s5 | bf16_swap 0.442 ms (2892 GB/s) | pk_swap 0.972 ms ( 996 GB/s packed, 1314 bf16-eq) | ratio 2.200 | maxdiff 0.0e+00
+  BN 128 w4 s2 | bf16_swap 0.436 ms (2929 GB/s) | pk_swap 0.516 ms (1875 GB/s packed, 2474 bf16-eq) | ratio 1.184 | maxdiff 0.0e+00
+  BN 128 w4 s3 | bf16_swap 0.434 ms (2946 GB/s) | pk_swap 0.477 ms (2028 GB/s packed, 2676 bf16-eq) | ratio 1.101 | maxdiff 0.0e+00
+  BN 128 w4 s4 | bf16_swap 0.431 ms (2966 GB/s) | pk_swap 0.557 ms (1738 GB/s packed, 2293 bf16-eq) | ratio 1.294 | maxdiff 0.0e+00
+  BN 128 w4 s5 | bf16_swap 0.432 ms (2956 GB/s) | pk_swap 0.815 ms (1187 GB/s packed, 1566 bf16-eq) | ratio 1.887 | maxdiff 0.0e+00
+  BN 128 w8 s2 | bf16_swap 0.437 ms (2925 GB/s) | pk_swap 0.517 ms (1871 GB/s packed, 2469 bf16-eq) | ratio 1.185 | maxdiff 0.0e+00
+  BN 128 w8 s3 | bf16_swap 0.434 ms (2941 GB/s) | pk_swap 0.545 ms (1776 GB/s packed, 2343 bf16-eq) | ratio 1.255 | maxdiff 0.0e+00
+  BN 128 w8 s4 | bf16_swap 0.434 ms (2939 GB/s) | pk_swap 0.544 ms (1780 GB/s packed, 2349 bf16-eq) | ratio 1.251 | maxdiff 0.0e+00
+  BN 128 w8 s5 | bf16_swap 0.432 ms (2958 GB/s) | pk_swap 0.777 ms (1246 GB/s packed, 1644 bf16-eq) | ratio 1.799 | maxdiff 0.0e+00
+  BN 256 w4 s2 | bf16_swap 0.437 ms (2922 GB/s) | pk_swap 0.609 ms (1589 GB/s packed, 2096 bf16-eq) | ratio 1.394 | maxdiff 0.0e+00
+  BN 256 w4 s3 | bf16_swap 0.435 ms (2939 GB/s) | pk_swap 0.931 ms (1040 GB/s packed, 1372 bf16-eq) | ratio 2.142 | maxdiff 0.0e+00
+  BN 256 w4 s4 | bf16_swap 0.435 ms (2939 GB/s) | pk_swap 0.930 ms (1041 GB/s packed, 1374 bf16-eq) | ratio 2.139 | maxdiff 0.0e+00
+  BN 256 w4 s5 | bf16_swap 0.435 ms (2937 GB/s) | pk_swap 0.932 ms (1038 GB/s packed, 1370 bf16-eq) | ratio 2.144 | maxdiff 0.0e+00
+  BN 256 w8 s2 | bf16_swap 0.437 ms (2920 GB/s) | pk_swap 0.571 ms (1694 GB/s packed, 2235 bf16-eq) | ratio 1.307 | maxdiff 0.0e+00
+  BN 256 w8 s3 | bf16_swap 0.434 ms (2942 GB/s) | pk_swap 0.833 ms (1162 GB/s packed, 1533 bf16-eq) | ratio 1.919 | maxdiff 0.0e+00
+  BN 256 w8 s4 | bf16_swap 0.433 ms (2950 GB/s) | pk_swap 0.839 ms (1154 GB/s packed, 1523 bf16-eq) | ratio 1.937 | maxdiff 0.0e+00
+  BN 256 w8 s5 | bf16_swap 0.434 ms (2945 GB/s) | pk_swap 0.839 ms (1154 GB/s packed, 1522 bf16-eq) | ratio 1.935 | maxdiff 0.0e+00
+  BEST w13: cuBLAS 0.439 | bf16_swap 0.431 (128, 4, 4) | pk_swap 0.477 (128, 4, 3) | pk/best-bf16 = 1.109 (bytes 0.758)
+
+== w2 E=128 N=1344 K=1856 | bf16 0.639 GB | packed 0.484 GB (12.12 bits) | escapes 0.0042%
+  cuBLAS bmm 0.222 ms (2877 GB/s)
+  BN  64 w4 s2 | bf16_swap 0.229 ms (2791 GB/s) | pk_swap 0.258 ms (1875 GB/s packed, 2475 bf16-eq) | ratio 1.128 | maxdiff 0.0e+00
+  BN  64 w4 s3 | bf16_swap 0.220 ms (2896 GB/s) | pk_swap 0.276 ms (1752 GB/s packed, 2312 bf16-eq) | ratio 1.252 | maxdiff 0.0e+00
+  BN  64 w4 s4 | bf16_swap 0.218 ms (2926 GB/s) | pk_swap 0.363 ms (1333 GB/s packed, 1758 bf16-eq) | ratio 1.664 | maxdiff 0.0e+00
+  BN  64 w4 s5 | bf16_swap 0.218 ms (2925 GB/s) | pk_swap 0.367 ms (1320 GB/s packed, 1742 bf16-eq) | ratio 1.679 | maxdiff 0.0e+00
+  BN  64 w8 s2 | bf16_swap 0.226 ms (2832 GB/s) | pk_swap 0.518 ms ( 935 GB/s packed, 1234 bf16-eq) | ratio 2.295 | maxdiff 0.0e+00
+  BN  64 w8 s3 | bf16_swap 0.227 ms (2812 GB/s) | pk_swap 0.506 ms ( 957 GB/s packed, 1263 bf16-eq) | ratio 2.227 | maxdiff 0.0e+00
+  BN  64 w8 s4 | bf16_swap 0.225 ms (2835 GB/s) | pk_swap 0.507 ms ( 954 GB/s packed, 1259 bf16-eq) | ratio 2.251 | maxdiff 0.0e+00
+  BN  64 w8 s5 | bf16_swap 0.223 ms (2862 GB/s) | pk_swap 0.509 ms ( 950 GB/s packed, 1254 bf16-eq) | ratio 2.282 | maxdiff 0.0e+00
+  BN 128 w4 s2 | bf16_swap 0.226 ms (2826 GB/s) | pk_swap 0.280 ms (1729 GB/s packed, 2281 bf16-eq) | ratio 1.239 | maxdiff 0.0e+00
+  BN 128 w4 s3 | bf16_swap 0.222 ms (2880 GB/s) | pk_swap 0.257 ms (1885 GB/s packed, 2488 bf16-eq) | ratio 1.158 | maxdiff 0.0e+00
+  BN 128 w4 s4 | bf16_swap 0.221 ms (2896 GB/s) | pk_swap 0.298 ms (1626 GB/s packed, 2146 bf16-eq) | ratio 1.350 | maxdiff 0.0e+00
+  BN 128 w4 s5 | bf16_swap 0.219 ms (2913 GB/s) | pk_swap 0.431 ms (1123 GB/s packed, 1481 bf16-eq) | ratio 1.967 | maxdiff 0.0e+00
+  BN 128 w8 s2 | bf16_swap 0.226 ms (2822 GB/s) | pk_swap 0.274 ms (1769 GB/s packed, 2334 bf16-eq) | ratio 1.209 | maxdiff 0.0e+00
+  BN 128 w8 s3 | bf16_swap 0.222 ms (2875 GB/s) | pk_swap 0.287 ms (1689 GB/s packed, 2229 bf16-eq) | ratio 1.290 | maxdiff 0.0e+00
+  BN 128 w8 s4 | bf16_swap 0.223 ms (2865 GB/s) | pk_swap 0.294 ms (1648 GB/s packed, 2175 bf16-eq) | ratio 1.317 | maxdiff 0.0e+00
+  BN 128 w8 s5 | bf16_swap 0.219 ms (2913 GB/s) | pk_swap 0.421 ms (1150 GB/s packed, 1518 bf16-eq) | ratio 1.919 | maxdiff 0.0e+00
+  BN 256 w4 s2 | bf16_swap 0.223 ms (2862 GB/s) | pk_swap 0.343 ms (1411 GB/s packed, 1861 bf16-eq) | ratio 1.538 | maxdiff 0.0e+00
+  BN 256 w4 s3 | bf16_swap 0.226 ms (2827 GB/s) | pk_swap 0.536 ms ( 903 GB/s packed, 1191 bf16-eq) | ratio 2.373 | maxdiff 0.0e+00
+  BN 256 w4 s4 | bf16_swap 0.220 ms (2904 GB/s) | pk_swap 0.537 ms ( 901 GB/s packed, 1188 bf16-eq) | ratio 2.444 | maxdiff 0.0e+00
+  BN 256 w4 s5 | bf16_swap 0.222 ms (2875 GB/s) | pk_swap 0.532 ms ( 910 GB/s packed, 1201 bf16-eq) | ratio 2.393 | maxdiff 0.0e+00
+  BN 256 w8 s2 | bf16_swap 0.224 ms (2854 GB/s) | pk_swap 0.319 ms (1518 GB/s packed, 2003 bf16-eq) | ratio 1.425 | maxdiff 0.0e+00
+  BN 256 w8 s3 | bf16_swap 0.224 ms (2846 GB/s) | pk_swap 0.475 ms (1018 GB/s packed, 1344 bf16-eq) | ratio 2.118 | maxdiff 0.0e+00
+  BN 256 w8 s4 | bf16_swap 0.219 ms (2912 GB/s) | pk_swap 0.478 ms (1013 GB/s packed, 1336 bf16-eq) | ratio 2.179 | maxdiff 0.0e+00
+  BN 256 w8 s5 | bf16_swap 0.221 ms (2884 GB/s) | pk_swap 0.482 ms (1003 GB/s packed, 1324 bf16-eq) | ratio 2.178 | maxdiff 0.0e+00
+  BEST w2: cuBLAS 0.222 | bf16_swap 0.218 (64, 4, 4) | pk_swap 0.257 (128, 4, 3) | pk/best-bf16 = 1.176 (bytes 0.758)
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<redacted>

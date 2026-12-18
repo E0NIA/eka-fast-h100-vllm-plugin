@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64", "wheel", "torch"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eka-vllm-fast"
+version = "0.2.0"
+description = "vLLM plugin: faster BF16 batch decoding for Soket EKA-1 (fused latent-MoE block, lossless 12.1-bit DF11 weights, selective Hopper TMA-BF16)"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.entry-points."vllm.general_plugins"]
+eka_fast = "eka_vllm_fast:register"
+
+[tool.setuptools]
+packages = ["eka_vllm_fast"]
+
+[tool.setuptools.package-data]
+eka_vllm_fast = ["csrc/*.cu", "csrc/*.cpp"]

@@ -1,0 +1,531 @@
+﻿<home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+https://modal.com/apps/<redacted>
+✓ Created objects.
+├── ✓ Uploaded 
+│   <repo>\scripts\eka_profile_b100.py
+├── ✓ Uploaded 
+│   <repo>\scripts\eka_fused\eka_df11_
+│   kernels.py
+├── ✓ Uploaded 
+│   <repo>\scripts\eka_fused\eka_v1.py
+├── ✓ Created Function _bake.
+└── ✓ Created Function run.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+variant env {'EKA_FUSE_MOE': '1', 'EKA_BF16_ROUTER': '1', 'EKA_DF11': '1', 'TORCH_EXTENSIONS_DIR': '/tmp/torch_ext'} args [] fused_file True
+vllm 0.31.0 at /usr/local/lib/python3.11/site-packages/vllm/__init__.py
+1. registry.py
+  PASS  EkaV1ForCausalLM is a supported architecture
+  PASS  vllm.model_executor.models.eka_v1 imports
+  PASS  EkaV1ForCausalLM is a hybrid (Mamba) model
+  PASS  EkaV1ForCausalLM supports pipeline parallel
+2. config.py
+  PASS  MODELS_CONFIG_MAP['EkaV1ForCausalLM'] is EkaV1ForCausalLMConfig
+  PASS  missing mamba_chunk_size defaults to 128
+  PASS  an explicit mamba_chunk_size is kept
+3. model_arch_config_convertor.py
+  PASS  eka_v1 has its own arch config convertor
+  PASS  eka_v1 with kv_lora_rank uses MLA
+  PASS  eka_v1 without kv_lora_rank does not
+  PASS  unrelated models are unchanged
+4. kernel fixes (vllm-v0.31.0-eka-kernels.patch)
+  PASS  FusedMoEConfig has apply_router_weight_on_activation
+  PASS  only the Triton experts claim router-weight-on-activation
+  PASS  causal_conv1d uses the Megatron fp32 FMA / fast-math SiLU
+  PASS  SSD chunk-cumsum autotune has no BLOCK_SIZE_H=2 (got [4, 8, 16, 32, 64])
+
+ALL PASSED
+name, memory.total [MiB], clocks.max.memory [MHz], clocks.max.sm [MHz], power.limit [W]
+NVIDIA H100 80GB HBM3, 81559 MiB, 2619 MHz, 1980 MHz, 700.00 W
+
+BW copy 2948 GB/s (read+write) | read-only sum 3079 GB/s | NVIDIA H100 80GB HBM3
+
+MODEL CONFIG: {"architectures": ["EkaV1ForCausalLM"], "attention_bias": false, "attention_dropout": 0.0, "auto_map": {"AutoConfig": "configuration_eka.EkaV1Config", "AutoModel": "modeling_eka.EkaV1Model", "AutoModelForCausalLM": "modeling_eka.EkaV1ForCausalLM"}, "aux_loss_alpha": 0.001, "bos_token_id": 1, "enable_mamba": true, "eos_token_id": 2, "ep_size": 1, "first_k_dense_replace": 0, "hidden_act": "silu", "hidden_size": 2688, "hybrid_override_pattern": "MEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEM*EMEMEMEM*EMEMEMEME", "initializer_range": 0.006, "intermediate_size": 1856, "is_hybrid_model": true, "kv_lora_rank": 256, "mamba_head_dim": 64, "mamba_num_groups": 8, "mamba_num_heads": 64, "mamba_state_dim": 128, "max_position_embeddings": 65536, "model_type": "eka_v1", "moe_intermediate_size": 1856, "moe_latent_size": 1344, "moe_layer_freq": [0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1], "mtp_loss_scaling_factor": 0.1, "mtp_num_layers": 1, "multi_latent_attention": true, "n_group": 1, "n_routed_experts": 128, "n_shared_experts": 2, "norm_topk_prob": true, "num_attention_heads": 32, "num_experts_per_tok": 6, "num_hidden_layers": 52, "num_key_value_heads": 32, "num_nextn_predict_layers": 1, "q_lora_rank": 512, "qk_layernorm": true, "qk_nope_head_dim": 128, "qk_rope_head_dim": 64, "rms_norm_eps": 1e-06, "rope_scaling": {"beta_fast": 32, "beta_slow": 1, "factor": 16, "mscale": 1.0, "mscale_all_dim": 1.0, "original_max_position_embeddings": 4096, "type": "yarn"}, "rope_theta": 10000.0, "rotary_interleaved": false, "routed_scaling_factor": 2.5, "scoring_func": "sigmoid", "tie_word_embeddings": false, "topk_group": 1, "topk_method": "noaux_tc", "torch_dtype": "bfloat16", "transformers_version": "4.40.0", "tst_enabled": false, "use_cache": true, "v_head_dim": 128, "value_residual_subtraction": false, "vocab_size": 256000}
+SPEED-Bench throughput_1k: 893 of 1536 rows usable
+nsys: /usr/local/cuda/bin/nsys NVIDIA Nsight Systems version 2025.1.3.140-251335620677v0
+server ready in 285 s (nsys=True)
+==== SERVER STARTUP LOG
+  | WARNING: Device-side CUDA Event completion trace is currently enabled.
+  |          This may increase runtime overhead and the likelihood of false
+  |          dependencies across CUDA Streams. If you wish to avoid this, please
+  |          disable the feature with --cuda-event-trace=false.
+  | (APIServer pid=74) INFO 12-17 06:31:43 [api_utils.py:347]
+  | (APIServer pid=74) INFO 12-17 06:31:43 [api_utils.py:347]        █     █     █▄   ▄█
+  | (APIServer pid=74) INFO 12-17 06:31:43 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.31.0
+  | (APIServer pid=74) INFO 12-17 06:31:43 [api_utils.py:347]   █▄█▀ █     █     █     █  model   /vol/repo
+  | (APIServer pid=74) INFO 12-17 06:31:43 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+  | (APIServer pid=74) INFO 12-17 06:31:43 [api_utils.py:347]
+  | (APIServer pid=74) INFO 12-17 06:31:43 [api_utils.py:286] non-default args: {'model_tag': '/vol/repo', 'model': '/vol/repo', 'trust_remote_code': True, 'dtype': 'bfloat16', 'max_model_len': 12288, 'served_model_name': ['eka'], 'gpu_memory_utilization': 0.9, 'max_num_seqs': 128}
+  | (APIServer pid=74) INFO 12-17 06:31:53 [model.py:699] Resolved architecture: EkaV1ForCausalLM
+  | (APIServer pid=74) INFO 12-17 06:31:53 [model.py:2109] Using max model len 12288
+  | (APIServer pid=74) INFO 12-17 06:31:53 [scheduler.py:308] Chunked prefill is enabled with max_num_batched_tokens=8192.
+  | (APIServer pid=74) INFO 12-17 06:31:53 [config.py:643] Mamba cache mode is set to 'align' for EkaV1ForCausalLM by default when prefix caching is enabled
+  | (APIServer pid=74) INFO 12-17 06:31:53 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+  | (EngineCore pid=107) INFO 12-17 06:32:05 [core.py:129] Initializing a V1 LLM engine (v0.31.0) with config: model='/vol/repo', speculative_config=None, tokenizer='/vol/repo', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=12288, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_par
+  | (EngineCore pid=107) INFO 12-17 06:32:06 [parallel_state.py:1825] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_6b5134f9d6d54ace8c5868fca8f5661f backend=nccl
+  | (EngineCore pid=107) INFO 12-17 06:32:06 [parallel_state.py:2269] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank 0, EPLB rank N/A
+  | (EngineCore pid=107) INFO 12-17 06:32:06 [gpu_worker.py:479] Using V2 Model Runner
+  | (EngineCore pid=107) INFO 12-17 06:32:07 [model_runner.py:375] Loading model from scratch...
+  | (EngineCore pid=107) INFO 12-17 06:32:07 [unquantized.py:364] Using TRITON Unquantized MoE backend out of potential backends: ['TRITON', 'BATCHED_TRITON', 'FlashInfer TRTLLM', 'FlashInfer CUTLASS'].
+  | (EngineCore pid=107) INFO 12-17 06:32:08 [cuda.py:526] Using FLASH_ATTN_MLA attention backend out of potential backends: ['FLASH_ATTN_MLA', 'FLASHMLA', 'TRITON_MLA'].
+  | (EngineCore pid=107) INFO 12-17 06:32:08 [selector.py:207] Using FLASH_ATTN MLA prefill backend.
+  | (EngineCore pid=107) INFO 12-17 06:32:08 [deep_gemm.py:197] deep_gemm not found in site-packages, trying vendored vllm.third_party.deep_gemm
+  | (EngineCore pid=107) INFO 12-17 06:32:08 [deep_gemm.py:224] DeepGEMM PDL enabled on vllm.third_party.deep_gemm.
+  | (EngineCore pid=107) INFO 12-17 06:32:08 [deep_gemm.py:136] DeepGEMM E8M0 enabled on current platform.
+  | <frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.cudart module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.runtime module instead.
+  | <frozen importlib._bootstrap_external>:1241: FutureWarning: The cuda.nvrtc module is deprecated and will be removed in a future release, please switch to use the cuda.bindings.nvrtc module instead.
+  | (EngineCore pid=107) INFO 12-17 06:32:09 [weight_utils.py:1063] Filesystem type for checkpoints: 9P. Checkpoint size: 48.99 GiB. Available RAM: 1268.77 GiB.
+  | (EngineCore pid=107) INFO 12-17 06:32:09 [weight_utils.py:1086] Auto-prefetch is disabled because the filesystem (9P) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+  | 
+  | Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+  | 
+  | Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:19<00:00, 19.74s/it]
+  | 
+  | Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:19<00:00, 19.74s/it]
+  | 
+  | (EngineCore pid=107) INFO 12-17 06:32:29 [eka_v1.py:1287] EKA fusions: 23 MoE blocks fused (bf16 router=True)
+  | (EngineCore pid=107) INFO 12-17 06:32:29 [default_loader.py:484] Loading weights took 20.53 seconds
+  | (EngineCore pid=107) INFO 12-17 06:32:29 [unquantized.py:504] Using MoEPrepareAndFinalizeNoDPEPModular
+  | (EngineCore pid=107) INFO 12-17 06:32:29 [unquantized.py:505] Using TritonExperts MoE backend
+  | (EngineCore pid=107) INFO 12-17 06:33:47 [eka_v1.py:1251] EKA DF11: 23 MoE layers packed (12.1 bits/weight), 4936221 escapes clamped, 10.8 GiB freed, ext build 75 s, packing 2 s, MT=1 warps=8
+  | (EngineCore pid=107) INFO 12-17 06:33:48 [model_runner.py:407] Model loading took 37.73 GiB memory and 101.250249 seconds
+  | (EngineCore pid=107) INFO 12-17 06:33:48 [topk_topp_sampler.py:96] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.
+  | (EngineCore pid=107) INFO 12-17 06:33:48 [interface.py:989] Setting attention block size to 1792 tokens to ensure that attention page size is >= mamba page size.
+  | (EngineCore pid=107) INFO 12-17 06:33:48 [interface.py:1013] Padding mamba page size by 5.66% to ensure that mamba page size and attention page size are exactly equal.
+  | (EngineCore pid=107) INFO 12-17 06:33:48 [utils.py:343] Using LBNHC KV cache layout.
+  | (EngineCore pid=107) INFO 12-17 06:34:00 [backends.py:1090] Using cache directory: /root/.cache/vllm/torch_compile_cache/c9eac0dbc8/rank_0_0/backbone for vLLM's torch.compile
+  | (EngineCore pid=107) INFO 12-17 06:34:00 [backends.py:1151] Dynamo bytecode transform time: 10.57 s
+  | (EngineCore pid=107) INFO 12-17 06:34:29 [backends.py:391] Compiling a graph for compile range (1, 8192) takes 28.98 s
+  | (EngineCore pid=107) INFO 12-17 06:34:33 [backends.py:916] collected artifacts: 30 entries, 25 artifacts, 35333277 bytes total
+  | (EngineCore pid=107) INFO 12-17 06:34:33 [decorators.py:717] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/f315ff542dc303a2d386335ff909fa6ec51d59427a296ca555e44827661d73e6/rank_0_0/model
+  | (EngineCore pid=107) INFO 12-17 06:34:33 [monitor.py:53] torch.compile took 43.05 s in total
+  | (EngineCore pid=107) INFO 12-17 06:34:33 [mamba_mixer2.py:613] Warming up Mamba2 SSD Triton kernels...
+  | (EngineCore pid=107) INFO 12-17 06:35:28 [monitor.py:81] Initial profiling/warmup run took 54.94 s
+  | (EngineCore pid=107) WARNING 12-17 06:35:29 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+  | (EngineCore pid=107) INFO 12-17 06:35:29 [ssu_dispatch.py:504] Using triton Mamba SSU backend.
+  | 
+  | Capturing CUDA graphs (PIECEWISE):   0%|          | 0/35 [00:00<?, ?it/s]
+  | Capturing CUDA graphs (PIECEWISE):   3%|▎         | 1/35 [00:00<00:21,  1.57it/s](EngineCore pid=107) INFO 12-17 06:35:31 [mamba_ssm.py:96] Using SSM config from /usr/local/lib/python3.11/site-packages/vllm/model_executor/layers/mamba/ops/configs/selective_state_update/headdim=64,dstate=128,device_name=NVIDIA_H100_80GB_HBM3,cache_dtype=float16.json for selective_state_update.
+  | 
+  | Capturing CUDA graphs (PIECEWISE):   6%|▌         | 2/35 [00:01<00:22,  1.45it/s]
+  | Capturing CUDA graphs (PIECEWISE):   9%|▊         | 3/35 [00:02<00:24,  1.32it/s]
+  | Capturing CUDA graphs (PIECEWISE):  11%|█▏        | 4/35 [00:02<00:16,  1.83it/s]
+  | Capturing CUDA graphs (PIECEWISE):  14%|█▍        | 5/35 [00:02<00:15,  1.93it/s]
+  | Capturing CUDA graphs (PIECEWISE):  17%|█▋        | 6/35 [00:03<00:11,  2.49it/s]
+  | Capturing CUDA graphs (PIECEWISE):  20%|██        | 7/35 [00:03<00:09,  2.98it/s]
+  | Capturing CUDA graphs (PIECEWISE):  23%|██▎       | 8/35 [00:03<00:07,  3.47it/s]
+  | Capturing CUDA graphs (PIECEWISE):  26%|██▌       | 9/35 [00:03<00:06,  3.78it/s]
+  | Capturing CUDA graphs (PIECEWISE):  29%|██▊       | 10/35 [00:03<00:05,  4.43it/s]
+  | Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 11/35 [00:03<00:04,  4.98it/s]
+  | Capturing CUDA graphs (PIECEWISE):  34%|███▍      | 12/35 [00:04<00:06,  3.62it/s]
+  | Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 13/35 [00:04<00:05,  4.16it/s]
+  | Capturing CUDA graphs (PIECEWISE):  40%|████      | 14/35 [00:04<00:04,  4.67it/s]
+  | Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 15/35 [00:04<00:04,  4.83it/s]
+  | Capturing CUDA graphs (PIECEWISE):  46%|████▌     | 16/35 [00:05<00:03,  5.40it/s]
+  | Capturing CUDA graphs (PIECEWISE):  51%|█████▏    | 18/35 [00:05<00:02,  6.77it/s]
+  | Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 20/35 [00:05<00:02,  7.30it/s]
+  | Capturing CUDA graphs (PIECEWISE):  60%|██████    | 21/35 [00:05<00:01,  7.32it/s]
+  | Capturing CUDA graphs (PIECEWISE):  66%|██████▌   | 23/35 [00:05<00:01,  8.50it/s]
+  | Capturing CUDA graphs (PIECEWISE):  71%|███████▏  | 25/35 [00:05<00:01,  9.19it/s]
+  | Capturing CUDA graphs (PIECEWISE):  74%|███████▍  | 26/35 [00:06<00:01,  8.46it/s]
+  | Capturing CUDA graphs (PIECEWISE):  77%|███████▋  | 27/35 [00:06<00:01,  7.25it/s]
+  | Capturing CUDA graphs (PIECEWISE):  80%|████████  | 28/35 [00:06<00:00,  7.54it/s]
+  | Capturing CUDA graphs (PIECEWISE):  86%|████████▌ | 30/35 [00:06<00:00,  8.49it/s]
+  | Capturing CUDA graphs (PIECEWISE):  91%|█████████▏| 32/35 [00:06<00:00,  9.29it/s]
+  | Capturing CUDA graphs (PIECEWISE):  97%|█████████▋| 34/35 [00:06<00:00, 10.44it/s]
+  | Capturing CUDA graphs (PIECEWISE): 100%|██████████| 35/35 [00:07<00:00,  4.68it/s]
+  | 
+  | Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]
+  | Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 12.26it/s]
+  | Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 12.25it/s]
+  | (EngineCore pid=107) INFO 12-17 06:35:38 [model_runner.py:1087] Graph capturing finished in 9 secs, took 0.38 GiB
+  | (EngineCore pid=107) INFO 12-17 06:35:39 [gpu_worker.py:692] Available KV cache memory: 31.2 GiB
+  | (EngineCore pid=107) INFO 12-17 06:35:39 [gpu_worker.py:707] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8934 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9066. To disable, set VLLM_MEMORY_PROFILER_ESTIMAT
+  | (EngineCore pid=107) WARNING 12-17 06:35:39 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+  | (EngineCore pid=107) INFO 12-17 06:35:39 [kv_cache_utils.py:2464] GPU KV cache size: 3,987,865 tokens, Maximum concurrency for 12,288 tokens per request: 324.53x
+  | (EngineCore pid=107) INFO 12-17 06:35:39 [kernel_warmup.py:172] JIT kernel warmup starting.
+  | (EngineCore pid=107) INFO 12-17 06:35:39 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+  | (EngineCore pid=107) INFO 12-17 06:35:39 [mamba_triton_warmup.py:42] Warmed Mamba batch_memcpy_kernel.
+  | (EngineCore pid=107) INFO 12-17 06:35:40 [kernel_warmup.py:437] Using FlashInfer autotune cache file: /root/.cache/vllm/flashinfer_autotune_cache/0.7.0.post1/90a/0778a22413f8df2158f364bfbfd327483318265e806576a99520004cc9c5fd32/autotune_configs.json
+  | 2026-12-17 06:35:40,208 - INFO - autotuner.py:1046 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+  | (EngineCore pid=107) INFO 12-17 06:35:40 [kernel_warmup.py:359] Running FlashInfer autotune with 8192 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 768, 1024, 1280, 1536, 1792, 2048, 2560, 3072, 3584, 4096, 8192).
+  | 2026-12-17 06:35:40,268 - INFO - autotuner.py:1069 - flashinfer.jit: [Autotuner]: Autotuning process ends
+  | 2026-12-17 06:35:40,366 - INFO - autotuner.py:3554 - flashinfer.jit: [Autotuner]: Saved 0 configs to /root/.cache/vllm/flashinfer_autotune_cache/0.7.0.post1/90a/0778a22413f8df2158f364bfbfd327483318265e806576a99520004cc9c5fd32/autotune_configs.json (0 new, 0 from previous config)
+  | 
+  | Capturing CUDA graphs (PIECEWISE):   0%|          | 0/35 [00:00<?, ?it/s]
+  | Capturing CUDA graphs (PIECEWISE):   3%|▎         | 1/35 [00:00<00:05,  6.38it/s]
+  | Capturing CUDA graphs (PIECEWISE):   6%|▌         | 2/35 [00:00<00:05,  5.52it/s]
+  | Capturing CUDA graphs (PIECEWISE):   9%|▊         | 3/35 [00:00<00:06,  4.74it/s]
+  | Capturing CUDA graphs (PIECEWISE):  11%|█▏        | 4/35 [00:00<00:05,  5.40it/s]
+  | Capturing CUDA graphs (PIECEWISE):  14%|█▍        | 5/35 [00:00<00:05,  5.97it/s]
+  | Capturing CUDA graphs (PIECEWISE):  17%|█▋        | 6/35 [00:01<00:04,  6.28it/s]
+  | Capturing CUDA graphs (PIECEWISE):  20%|██        | 7/35 [00:01<00:06,  4.65it/s]
+  | Capturing CUDA graphs (PIECEWISE):  23%|██▎       | 8/35 [00:01<00:05,  4.71it/s]
+  | Capturing CUDA graphs (PIECEWISE):  26%|██▌       | 9/35 [00:01<00:04,  5.35it/s]
+  | Capturing CUDA graphs (PIECEWISE):  29%|██▊       | 10/35 [00:01<00:04,  5.24it/s]
+  | Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 11/35 [00:02<00:04,  5.74it/s]
+  | Capturing CUDA graphs (PIECEWISE):  34%|███▍      | 12/35 [00:02<00:04,  5.53it/s]
+  | Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 13/35 [00:02<00:03,  5.63it/s]
+  | Capturing CUDA graphs (PIECEWISE):  40%|████      | 14/35 [00:02<00:04,  4.26it/s]
+  | Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 15/35 [00:02<00:04,  4.94it/s]
+  | Capturing CUDA graphs (PIECEWISE):  46%|████▌     | 16/35 [00:03<00:03,  5.52it/s]
+  | Capturing CUDA graphs (PIECEWISE):  49%|████▊     | 17/35 [00:03<00:02,  6.27it/s]
+  | Capturing CUDA graphs (PIECEWISE):  51%|█████▏    | 18/35 [00:03<00:02,  6.08it/s]
+  | Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 20/35 [00:03<00:01,  7.93it/s]
+  | Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 22/35 [00:03<00:01,  9.82it/s]
+  | Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 24/35 [00:03<00:00, 11.10it/s]
+  | Capturing CUDA graphs (PIECEWISE):  74%|███████▍  | 26/35 [00:03<00:00, 11.16it/s]
+  | Capturing CUDA graphs (PIECEWISE):  80%|████████  | 28/35 [00:04<00:00, 12.02it/s]
+  | Capturing CUDA graphs (PIECEWISE):  86%|████████▌ | 30/35 [00:04<00:00, 12.82it/s]
+  | Capturing CUDA graphs (PIECEWISE):  91%|█████████▏| 32/35 [00:04<00:00, 13.27it/s]
+  | Capturing CUDA graphs (PIECEWISE):  97%|█████████▋| 34/35 [00:04<00:00, 14.18it/s]
+  | Capturing CUDA graphs (PIECEWISE): 100%|██████████| 35/35 [00:04<00:00,  7.76it/s]
+  | 
+  | Capturing CUDA graphs (FULL):   0%|          | 0/19 [00:00<?, ?it/s]
+  | Capturing CUDA graphs (FULL):  11%|█         | 2/19 [00:00<00:01, 15.81it/s]
+  | Capturing CUDA graphs (FULL):  21%|██        | 4/19 [00:00<00:00, 17.86it/s]
+  | Capturing CUDA graphs (FULL):  32%|███▏      | 6/19 [00:00<00:00, 18.38it/s]
+  | Capturing CUDA graphs (FULL):  42%|████▏     | 8/19 [00:00<00:00, 18.47it/s]
+  | Capturing CUDA graphs (FULL):  53%|█████▎    | 10/19 [00:00<00:00, 18.03it/s]
+  | Capturing CUDA graphs (FULL):  63%|██████▎   | 12/19 [00:00<00:00, 14.44it/s]
+  | Capturing CUDA graphs (FULL):  74%|███████▎  | 14/19 [00:00<00:00, 14.57it/s]
+  | Capturing CUDA graphs (FULL):  89%|████████▉ | 17/19 [00:01<00:00, 16.51it/s]
+  | Capturing CUDA graphs (FULL): 100%|██████████| 19/19 [00:01<00:00, 16.84it/s]
+  | (EngineCore pid=107) INFO 12-17 06:36:05 [model_runner.py:1087] Graph capturing finished in 7 secs, took 0.27 GiB
+  | (EngineCore pid=107) INFO 12-17 06:36:05 [gpu_worker.py:892] CUDA graph pool memory: 0.27 GiB (actual), 0.52 GiB (estimated), difference: 0.25 GiB (94.9%).
+  | (EngineCore pid=107) INFO 12-17 06:36:05 [gpu_worker.py:955] Free memory on device (78.67/79.19 GiB) on startup. Desired GPU memory utilization is (0.9, 71.27 GiB). Actual usage is 38.23 GiB for consumed memory (weights + non-torch), 1.85 GiB for peak activation, and 0.27 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=33056166708` (30.79 GiB) to fit into re
+  | (EngineCore pid=107) INFO 12-17 06:36:06 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+  | (EngineCore pid=107) INFO 12-17 06:36:06 [core.py:373] init engine (profile, create kv cache, warmup model) took 138.32 s (compilation: 43.05 s)
+  | (EngineCore pid=107) INFO 12-17 06:36:09 [kv_cache_utils.py:772] kv cache group sizes [1792, 1792, 1792, 1792, 1792]
+  | (EngineCore pid=107) INFO 12-17 06:36:09 [kv_cache_utils.py:773] kv lcm block sizes 1792
+  | (EngineCore pid=107) INFO 12-17 06:36:09 [kernel.py:408] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+  | (APIServer pid=74) INFO 12-17 06:36:09 [entry.py:132] Supported tasks: ['generate']
+  | (APIServer pid=74) INFO 12-17 06:36:09 [factories.py:76] Scale-out endpoints are disabled. Set --enable-scale-out to enable them.
+  | (APIServer pid=74) INFO 12-17 06:36:11 [hf.py:646] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+  | (APIServer pid=74) INFO 12-17 06:36:11 [entry.py:136] Starting vLLM server on http://0.0.0.0:8000
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:60] Available routes are:
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /openapi.json, Methods: GET, HEAD
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /docs, Methods: GET, HEAD
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /redoc, Methods: GET, HEAD
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /load, Methods: GET
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /version, Methods: GET
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /kv_event_sources, Methods: GET
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /health, Methods: GET
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /metrics, Methods: GET
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /tokenize, Methods: POST
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /detokenize, Methods: POST
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /v1/models, Methods: GET
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /ping, Methods: GET
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /ping, Methods: POST
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /invocations, Methods: POST
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /v1/chat/completions, Methods: POST
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /v1/chat/completions/batch, Methods: POST
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /v1/responses, Methods: POST
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /v1/responses/{response_id}, Methods: GET
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /v1/responses/{response_id}/cancel, Methods: POST
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /v1/completions, Methods: POST
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /v1/messages, Methods: POST
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /v1/messages/count_tokens, Methods: POST
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /generative_scoring, Methods: POST
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /scale_elastic_ep, Methods: POST
+  | (APIServer pid=74) INFO 12-17 06:36:11 [launcher.py:69] Route: /is_scaling_elastic_ep, Methods: POST
+  | INFO:     Started server process [74]
+  | INFO:     Waiting for application startup.
+  | INFO:     Application startup complete.
+  | INFO:     127.0.0.1:43246 - "GET /health HTTP/1.1" 200 OK
+  t=   0.0 running   0 waiting   0 kv 0.000 preempt 0 gen_tok 0 pos~0
+  t=  10.1 running   0 waiting   0 kv 0.000 preempt 0 gen_tok 0 pos~0
+  t=  20.3 running   2 waiting   0 kv 0.002 preempt 0 gen_tok 2497 pos~0
+  t=  30.4 running   2 waiting   0 kv 0.003 preempt 0 gen_tok 6683 pos~0
+  t=  40.5 running   2 waiting   0 kv 0.003 preempt 0 gen_tok 11011 pos~0
+  t=  50.7 running   2 waiting   0 kv 0.004 preempt 0 gen_tok 15341 pos~0
+  t=  60.8 running   2 waiting   0 kv 0.005 preempt 0 gen_tok 19641 pos~0
+all 100 requests running at t=67.9 s (waiting 0)
+  t=  70.9 running 100 waiting   0 kv 0.103 preempt 0 gen_tok 41450 pos~185
+  t=  81.1 running 100 waiting   0 kv 0.123 preempt 0 gen_tok 102050 pos~791
+  nsys capture pos1000: start rc 0  | stop rc 0 (3.7 s to write) | 11600 tokens in 2.01 s while tracing -> 17.34 ms/step under nsys
+  t=  91.6 running 100 waiting   0 kv 0.123 preempt 0 gen_tok 162750 pos~1398
+  t= 101.7 running 100 waiting   0 kv 0.123 preempt 0 gen_tok 221550 pos~1986
+  t= 111.9 running 100 waiting   0 kv 0.144 preempt 0 gen_tok 279950 pos~2570
+  t= 122.0 running 100 waiting   0 kv 0.144 preempt 0 gen_tok 338150 pos~3152
+  t= 132.2 running 100 waiting   0 kv 0.144 preempt 0 gen_tok 396150 pos~3732
+  t= 142.4 running 100 waiting   0 kv 0.164 preempt 0 gen_tok 454150 pos~4312
+  t= 152.6 running 100 waiting   0 kv 0.164 preempt 0 gen_tok 512150 pos~4892
+  nsys capture pos5000: start rc 0  | stop rc 0 (4.0 s to write) | 11300 tokens in 2.01 s while tracing -> 17.75 ms/step under nsys
+  t= 162.8 running 100 waiting   0 kv 0.164 preempt 0 gen_tok 569850 pos~5469
+  t= 173.0 running 100 waiting   0 kv 0.181 preempt 0 gen_tok 626950 pos~6040
+  t= 183.2 running 100 waiting   0 kv 0.185 preempt 0 gen_tok 683550 pos~6606
+  t= 193.3 running 100 waiting   0 kv 0.185 preempt 0 gen_tok 739950 pos~7170
+  t= 203.5 running 100 waiting   0 kv 0.196 preempt 0 gen_tok 796050 pos~7731
+  t= 213.6 running 100 waiting   0 kv 0.205 preempt 0 gen_tok 851950 pos~8290
+  t= 223.8 running 100 waiting   0 kv 0.205 preempt 0 gen_tok 907950 pos~8850
+  t= 234.0 running 100 waiting   0 kv 0.208 preempt 0 gen_tok 963950 pos~9410
+  nsys capture pos9500: start rc 0  | stop rc 0 (4.0 s to write) | 10900 tokens in 2.01 s while tracing -> 18.41 ms/step under nsys
+  t= 244.2 running 100 waiting   0 kv 0.226 preempt 0 gen_tok 1019250 pos~9963
+versample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1024, random_output_len=128, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='throughput_1k', speed_bench_output_len=10240, speed_bench_category=None, label=None, backend='vllm', base_url='http://127.0.0.1:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=None, model='eka', input_len=None, output_len=None, tokenizer='/vol/repo', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=True, num_warmups=2, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=None, result_dir='/vol/out/prof_b100_fused', result_filename='bench.json', ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-b07e77a3-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, log_config_file=None, logging_config=LoggingConfig(log_level='INFO', configure_logging=True, pylogging_config_file=None))
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Warming up with 2 requests...
+Warmup run completed.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     100       
+Failed requests:                         0         
+Benchmark duration (s):                  186.10    
+Total input tokens:                      119311    
+Total generated tokens:                  1024000   
+Request throughput (req/s):              0.54      
+Output token throughput (tok/s):         5502.50   
+Peak output token throughput (tok/s):    6144.00   
+Peak concurrent requests:                100.00    
+Total token throughput (tok/s):          6143.62   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          2808.76   
+Median TTFT (ms):                        2782.22   
+P50 TTFT (ms):                           2782.22   
+P90 TTFT (ms):                           4401.61   
+P99 TTFT (ms):                           4789.27   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          17.89     
+Median TPOT (ms):                        17.89     
+P50 TPOT (ms):                           17.89     
+P90 TPOT (ms):                           18.06     
+P99 TPOT (ms):                           18.08     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           17.89     
+Median ITL (ms):                         17.69     
+P50 ITL (ms):                            17.69     
+P90 ITL (ms):                            18.45     
+P99 ITL (ms):                            19.96     
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          185985.32 
+Median E2EL (ms):                        185994.12 
+P50 E2EL (ms):                           185994.12 
+P90 E2EL (ms):                           186068.94 
+P99 E2EL (ms):                           186079.20 
+==================================================
+
+
+==== SERVER LOG AFTER STARTUP (warnings / MoE / preemption)
+  | (EngineCore pid=107) WARNING 12-17 06:36:29 [jit_monitor.py:140] Triton kernel JIT compilation during inference: _causal_conv1d_fwd_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+  | (APIServer pid=74) WARNING 12-17 06:37:51 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-66-0-b162966f, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:38:11 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-71-0-8a5759c1, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:38:49 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-71-0-8a5759c1, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:38:51 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-95-0-b5672f8f, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:39:12 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-95-0-b5672f8f, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:39:18 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-66-0-b162966f, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:39:24 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-0-0-bc2f5db9, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:39:26 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-66-0-b162966f, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:39:28 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-66-0-b162966f, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:39:37 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-66-0-b162966f, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:39:42 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-73-0-ad2ff6a1, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:39:43 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-95-0-b5672f8f, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:39:47 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-66-0-b162966f, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:39:47 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-66-0-b162966f, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:39:48 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-66-0-b162966f, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:39:58 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-55-0-91d5eba8, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:40:01 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-71-0-8a5759c1, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:40:09 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-66-0-b162966f, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:40:10 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-61-0-908a70d9, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:40:17 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-66-0-b162966f, resetting decode stream.
+  | (APIServer pid=74) WARNING 12-17 06:40:24 [detokenizer.py:237] Encountered invalid prefix detokenization error for request cmpl-bench-b07e77a3-66-0-b162966f, resetting decode stream.
+  [pos1000] most common per-kernel launch counts (count: n kernels) [(119, 14), (2714, 12), (708, 7), (118, 3), (591, 2), (238, 1), (1892, 1), (472, 1), (590, 1), (5900, 1), (6018, 1), (3422, 1)]
+
+==== CAPTURE pos1000 | kernels 66338 | span 2039.5 ms | GPU busy 2011.8 ms (98.6%) | idle 27.7 ms | memcpy/set 10.24 ms | decode steps in window ~117.6 -> 17.34 ms/step wall, 17.13 ms/step kernels, 0.24 ms/step idle
+  category              ms/step        %  launch/step
+  other                  11.315    66.1%         49.2
+  dense_gemm              2.514    14.7%        123.4
+  mamba                   1.857    10.8%         49.2
+  attention               0.563     3.3%         19.1
+  elementwise_norm        0.499     2.9%        226.9
+  moe_route               0.236     1.4%         92.3
+  sampler                 0.142     0.8%          4.0
+  top kernels:
+    ms/step       %   n/step   us/call  category           kernel
+     11.306   66.0%     46.2     244.9  other              void moe_df11<(int)1, (int)8>(const __nv_bfloat16 *, int, const int *, const int *, const int *, int, const unsigned char *, const unsigned char *, co
+      1.643    9.6%     23.1      71.2  mamba              _selective_scan_update_kernel
+      0.711    4.2%     50.2      14.2  dense_gemm         nvjet_tst_64x56_64x14_4x2_h_badd_TNT
+      0.567    3.3%     23.1      24.6  dense_gemm         nvjet_tst_128x104_64x7_4x1_v_bz_TNT
+      0.549    3.2%     12.0      45.6  attention          void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<(int)2, cute::tuple<cute::C<(int)1>, 
+      0.548    3.2%     23.1      23.8  dense_gemm         nvjet_tst_144x64_64x8_1x2_h_bz_TNN
+      0.525    3.1%      1.0     518.4  dense_gemm         nvjet_tst_256x104_64x4_2x1_v_bz_coopA_TNT
+      0.126    0.7%      1.0     124.0  sampler            _gumbel_sample_kernel
+      0.125    0.7%     51.2       2.4  elementwise_norm   triton_red_fused__to_copy_add_mean_mul_pow_rsqrt_0
+      0.120    0.7%     23.1       5.2  mamba              _causal_conv1d_update_kernel
+      0.086    0.5%     23.1       3.7  moe_route          void vllm::moe::topkGating<(int)4, (int)128, (int)4, (int)16, (int)32, int, float, (vllm::moe::ScoringFunc)1>(const T7 *, const bool *, float *, int, 
+      0.075    0.4%     23.1       3.2  elementwise_norm   _layer_norm_fwd_1pass_kernel
+      0.073    0.4%     23.1       3.2  moe_route          void vllm::moe::moe_align_block_size_kernel<int>(const T1 *, int *, int *, int *, int *, int, int, int, int, unsigned long, int *, int, int, bool)
+      0.059    0.3%     23.1       2.6  elementwise_norm   _eka_silu_mul_weight_kernel
+      0.057    0.3%     29.1       2.0  elementwise_norm   triton_poi_fused_1
+      0.049    0.3%      6.0       8.1  dense_gemm         nvjet_tst_64x24_64x16_2x4_h_bz_TNT
+      0.046    0.3%      1.0      45.8  mamba              postprocess_mamba_fused_kernel
+      0.046    0.3%      1.0      45.7  mamba              precopy_mamba_align_fused_kernel
+      0.045    0.3%     23.1       1.9  elementwise_norm   triton_red_fused_2
+      0.044    0.3%     23.1       1.9  elementwise_norm   triton_red_fused__to_copy_add_mean_mul_pow_rsqrt_3
+      0.041    0.2%     23.1       1.8  moe_route          void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)6, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)
+      0.038    0.2%      6.0       6.3  dense_gemm         nvjet_tst_64x104_64x10_4x1_v_bz_TNT
+      0.035    0.2%     23.1       1.5  moe_route          void vllm::moe::count_and_sort_expert_tokens_kernel<int>(const T1 *, int *, int *, int *, unsigned long, int, int, int, bool, int *)
+      0.029    0.2%      2.0      14.5  dense_gemm         nvjet_tst_64x56_64x14_4x2_h_bz_TNT
+      0.026    0.2%      6.0       4.3  dense_gemm         nvjet_tst_64x104_64x10_2x1_v_bz_NNT
+      0.022    0.1%      6.0       3.7  dense_gemm         nvjet_tst_64x56_64x14_1x2_h_bz_TNT
+      0.020    0.1%     16.1       1.2  elementwise_norm   void at::native::vectorized_elementwise_kernel<(int)4, at::native::FillFunctor<int>, std::array<char *, (unsigned long)1>>(int, T2, T3)
+      0.019    0.1%      6.0       3.1  elementwise_norm   triton_poi_fused_add_clone_copy_expand_index_mul_neg_slice_split_stack_unsqueeze_view_3
+      0.012    0.1%      6.0       2.0  attention          void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(const T1 *, const T1 *, T2 *, const long *, int, int
+      0.010    0.1%      6.0       1.7  elementwise_norm   triton_per_fused_2
+      0.010    0.1%      5.0       1.9  elementwise_norm   void at::native::_scatter_gather_elementwise_kernel<(int)128, (int)8, void at::native::_cuda_scatter_gather_internal_kernel<(bool)0, at::native::Opaqu
+      0.007    0.0%      5.0       1.3  elementwise_norm   void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() con
+      0.006    0.0%      1.0       6.1  elementwise_norm   _gather_block_tables_kernel
+      0.006    0.0%      1.0       5.9  sampler            _combine_sampled_and_draft_tokens_kernel
+      0.006    0.0%      1.0       5.8  sampler            _get_num_sampled_and_rejected_kernel
+      0.005    0.0%      1.0       5.1  sampler            void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, (int)4, (int)4>>(T3)
+      0.005    0.0%      4.0       1.2  elementwise_norm   void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<int>>(at::TensorIteratorBase
+      0.005    0.0%      5.0       0.9  elementwise_norm   void <unnamed>::elementwise_kernel_with_index<int, at::native::arange_cuda_out(const c10::Scalar &, const c10::Scalar &, const c10::Scalar &, at::Tens
+      0.005    0.0%      2.0       2.2  elementwise_norm   void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueTyp
+      0.004    0.0%      1.0       3.7  other              _post_update_kernel
+      0.004    0.0%      1.0       3.5  other              _compute_slot_mappings_kernel
+      0.003    0.0%      1.0       2.9  elementwise_norm   triton_red_fused__to_copy_add_embedding_mean_mul_pow_rsqrt_0
+      0.003    0.0%      1.0       2.5  elementwise_norm   triton_red_fused__to_copy_add_mean_mul_pow_rsqrt_4
+      0.002    0.0%      1.0       2.0  elementwise_norm   void at::native::vectorized_gather_kernel<(int)16, long>(char *, char *, T2 *, int, long, long, long, long, bool)
+      0.002    0.0%      1.0       1.9  attention          void flash::prepare_varlen_num_blocks_kernel<(int)4, (bool)0>(int, int, int, const int *, const int *, const int *, const int *, const int *, const in
+  [pos5000] most common per-kernel launch counts (count: n kernels) [(2637, 10), (114, 9), (115, 8), (689, 7), (575, 2), (2636, 2), (228, 2), (1839, 1), (460, 1), (574, 1), (5734, 1), (5848, 1)]
+
+==== CAPTURE pos5000 | kernels 64450 | span 2038.7 ms | GPU busy 2012.3 ms (98.7%) | idle 26.5 ms | memcpy/set 9.87 ms | decode steps in window ~114.9 -> 17.75 ms/step wall, 17.54 ms/step kernels, 0.23 ms/step idle
+  category              ms/step        %  launch/step
+  other                  11.115    63.4%         48.9
+  dense_gemm              2.495    14.2%        122.8
+  mamba                   1.847    10.5%         48.9
+  attention               1.210     6.9%         19.0
+  elementwise_norm        0.496     2.8%        225.7
+  moe_route               0.235     1.3%         91.8
+  sampler                 0.137     0.8%          4.0
+  top kernels:
+    ms/step       %   n/step   us/call  category           kernel
+     11.107   63.3%     45.9     241.9  other              void moe_df11<(int)1, (int)8>(const __nv_bfloat16 *, int, const int *, const int *, const int *, int, const unsigned char *, const unsigned char *, co
+      1.635    9.3%     23.0      71.2  mamba              _selective_scan_update_kernel
+      1.196    6.8%     12.0      99.7  attention          void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<(int)2, cute::tuple<cute::C<(int)1>, 
+      0.707    4.0%     49.9      14.2  dense_gemm         nvjet_tst_64x56_64x14_4x2_h_badd_TNT
+      0.564    3.2%     23.0      24.6  dense_gemm         nvjet_tst_128x104_64x7_4x1_v_bz_TNT
+      0.546    3.1%     23.0      23.8  dense_gemm         nvjet_tst_144x64_64x8_1x2_h_bz_TNN
+      0.515    2.9%      1.0     518.6  dense_gemm         nvjet_tst_256x104_64x4_2x1_v_bz_coopA_TNT
+      0.124    0.7%     50.9       2.4  elementwise_norm   triton_red_fused__to_copy_add_mean_mul_pow_rsqrt_0
+      0.121    0.7%      1.0     121.7  sampler            _gumbel_sample_kernel
+      0.119    0.7%     23.0       5.2  mamba              _causal_conv1d_update_kernel
+      0.086    0.5%     23.0       3.7  moe_route          void vllm::moe::topkGating<(int)4, (int)128, (int)4, (int)16, (int)32, int, float, (vllm::moe::ScoringFunc)1>(const T7 *, const bool *, float *, int, 
+      0.074    0.4%     23.0       3.2  elementwise_norm   _layer_norm_fwd_1pass_kernel
+      0.073    0.4%     23.0       3.2  moe_route          void vllm::moe::moe_align_block_size_kernel<int>(const T1 *, int *, int *, int *, int *, int, int, int, int, unsigned long, int *, int, int, bool)
+      0.059    0.3%     23.0       2.6  elementwise_norm   _eka_silu_mul_weight_kernel
+      0.057    0.3%     29.0       2.0  elementwise_norm   triton_poi_fused_1
+      0.049    0.3%      6.0       8.1  dense_gemm         nvjet_tst_64x24_64x16_2x4_h_bz_TNT
+      0.046    0.3%      1.0      45.9  mamba              precopy_mamba_align_fused_kernel
+      0.046    0.3%      1.0      46.0  mamba              postprocess_mamba_fused_kernel
+      0.044    0.3%     23.0       1.9  elementwise_norm   triton_red_fused_2
+      0.044    0.3%     22.9       1.9  elementwise_norm   triton_red_fused__to_copy_add_mean_mul_pow_rsqrt_3
+      0.041    0.2%     22.9       1.8  moe_route          void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)6, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)
+      0.038    0.2%      6.0       6.3  dense_gemm         nvjet_tst_64x104_64x10_4x1_v_bz_TNT
+      0.035    0.2%     23.0       1.5  moe_route          void vllm::moe::count_and_sort_expert_tokens_kernel<int>(const T1 *, int *, int *, int *, unsigned long, int, int, int, bool, int *)
+      0.029    0.2%      2.0      14.5  dense_gemm         nvjet_tst_64x56_64x14_4x2_h_bz_TNT
+      0.026    0.1%      6.0       4.3  dense_gemm         nvjet_tst_64x104_64x10_2x1_v_bz_NNT
+      0.022    0.1%      6.0       3.7  dense_gemm         nvjet_tst_64x56_64x14_1x2_h_bz_TNT
+      0.019    0.1%     16.0       1.2  elementwise_norm   void at::native::vectorized_elementwise_kernel<(int)8, at::native::FillFunctor<bool>, std::array<char *, (unsigned long)1>>(int, T2, T3)
+      0.019    0.1%      6.0       3.1  elementwise_norm   triton_poi_fused_add_clone_copy_expand_index_mul_neg_slice_split_stack_unsqueeze_view_3
+      0.012    0.1%      6.0       2.0  attention          void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(const T1 *, const T1 *, T2 *, const long *, int, int
+      0.010    0.1%      6.0       1.7  elementwise_norm   triton_per_fused_2
+      0.010    0.1%      5.0       1.9  elementwise_norm   void at::native::_scatter_gather_elementwise_kernel<(int)128, (int)8, void at::native::_cuda_scatter_gather_internal_kernel<(bool)0, at::native::Opaqu
+      0.007    0.0%      5.0       1.3  elementwise_norm   void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() con
+      0.006    0.0%      1.0       5.9  sampler            _combine_sampled_and_draft_tokens_kernel
+      0.006    0.0%      1.0       5.7  elementwise_norm   _gather_block_tables_kernel
+      0.006    0.0%      1.0       5.7  sampler            _get_num_sampled_and_rejected_kernel
+      0.005    0.0%      1.0       5.1  sampler            void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, (int)4, (int)4>>(T3)
+      0.005    0.0%      4.0       1.2  elementwise_norm   void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<int>>(at::TensorIteratorBase
+      0.005    0.0%      5.0       1.0  elementwise_norm   void <unnamed>::elementwise_kernel_with_index<int, at::native::arange_cuda_out(const c10::Scalar &, const c10::Scalar &, const c10::Scalar &, at::Tens
+      0.004    0.0%      2.0       2.2  elementwise_norm   void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueTyp
+      0.004    0.0%      1.0       3.7  other              _post_update_kernel
+      0.004    0.0%      1.0       3.5  other              _compute_slot_mappings_kernel
+      0.003    0.0%      1.0       2.9  elementwise_norm   triton_red_fused__to_copy_add_embedding_mean_mul_pow_rsqrt_0
+      0.002    0.0%      1.0       2.5  elementwise_norm   triton_red_fused__to_copy_add_mean_mul_pow_rsqrt_4
+      0.002    0.0%      1.0       2.0  elementwise_norm   void at::native::vectorized_gather_kernel<(int)16, long>(char *, char *, T2 *, int, long, long, long, long, bool)
+      0.002    0.0%      1.0       1.9  attention          void flash::prepare_varlen_num_blocks_kernel<(int)4, (bool)0>(int, int, int, const int *, const int *, const int *, const int *, const int *, const in
+  [pos9500] most common per-kernel launch counts (count: n kernels) [(2557, 10), (111, 9), (112, 8), (667, 7), (33, 2), (560, 2), (2556, 2), (222, 2), (1791, 1), (448, 1), (559, 1), (5558, 1)]
+
+==== CAPTURE pos9500 | kernels 62573 | span 2046.6 ms | GPU busy 2020.3 ms (98.7%) | idle 26.3 ms | memcpy/set 9.76 ms | decode steps in window ~111.2 -> 18.41 ms/step wall, 18.19 ms/step kernels, 0.24 ms/step idle
+  category              ms/step        %  launch/step
+  other                  11.018    60.6%         49.6
+  dense_gemm              2.505    13.8%        123.0
+  attention               1.927    10.6%         19.0
+  mamba                   1.856    10.2%         49.0
+  elementwise_norm        0.499     2.7%        226.2
+  moe_route               0.236     1.3%         92.0
+  sampler                 0.148     0.8%          4.0
+  top kernels:
+    ms/step       %   n/step   us/call  category           kernel
+     11.007   60.5%     46.0     239.3  other              void moe_df11<(int)1, (int)8>(const __nv_bfloat16 *, int, const int *, const int *, const int *, int, const unsigned char *, const unsigned char *, co
+      1.913   10.5%     12.0     159.4  attention          void cutlass::device_kernel<flash::enable_sm90_or_later<flash::FlashAttnFwdSm90<flash::CollectiveMainloopFwdSm90<(int)2, cute::tuple<cute::C<(int)1>, 
+      1.641    9.0%     23.0      71.4  mamba              _selective_scan_update_kernel
+      0.708    3.9%     50.0      14.2  dense_gemm         nvjet_tst_64x56_64x14_4x2_h_badd_TNT
+      0.568    3.1%     23.0      24.7  dense_gemm         nvjet_tst_128x104_64x7_4x1_v_bz_TNT
+      0.549    3.0%     23.0      23.9  dense_gemm         nvjet_tst_144x64_64x8_1x2_h_bz_TNN
+      0.518    2.8%      1.0     518.4  dense_gemm         nvjet_tst_256x104_64x4_2x1_v_bz_coopA_TNT
+      0.131    0.7%      1.0     131.4  sampler            _gumbel_sample_kernel
+      0.124    0.7%     51.0       2.4  elementwise_norm   triton_red_fused__to_copy_add_mean_mul_pow_rsqrt_0
+      0.119    0.7%     23.0       5.2  mamba              _causal_conv1d_update_kernel
+      0.086    0.5%     23.0       3.7  moe_route          void vllm::moe::topkGating<(int)4, (int)128, (int)4, (int)16, (int)32, int, float, (vllm::moe::ScoringFunc)1>(const T7 *, const bool *, float *, int, 
+      0.075    0.4%     23.0       3.3  elementwise_norm   _layer_norm_fwd_1pass_kernel
+      0.074    0.4%     23.0       3.2  moe_route          void vllm::moe::moe_align_block_size_kernel<int>(const T1 *, int *, int *, int *, int *, int, int, int, int, unsigned long, int *, int, int, bool)
+      0.059    0.3%     23.0       2.6  elementwise_norm   _eka_silu_mul_weight_kernel
+      0.057    0.3%     29.0       2.0  elementwise_norm   triton_poi_fused_1
+      0.049    0.3%      6.0       8.1  dense_gemm         nvjet_tst_64x24_64x16_2x4_h_bz_TNT
+      0.048    0.3%      1.0      47.6  mamba              precopy_mamba_align_fused_kernel
+      0.046    0.3%      1.0      46.0  mamba              postprocess_mamba_fused_kernel
+      0.044    0.2%     23.0       1.9  elementwise_norm   triton_red_fused_2
+      0.044    0.2%     23.0       1.9  elementwise_norm   triton_red_fused__to_copy_add_mean_mul_pow_rsqrt_3
+      0.041    0.2%     23.0       1.8  moe_route          void vllm::moe::moe_sum_vec_kernel<c10::BFloat16, int, (int)6, (bool)0>(T1 *, const T1 *, long, int, long, long, const T2 *, const int *, long, long)
+      0.038    0.2%      6.0       6.3  dense_gemm         nvjet_tst_64x104_64x10_4x1_v_bz_TNT
+      0.035    0.2%     23.0       1.5  moe_route          void vllm::moe::count_and_sort_expert_tokens_kernel<int>(const T1 *, int *, int *, int *, unsigned long, int, int, int, bool, int *)
+      0.029    0.2%      2.0      14.5  dense_gemm         nvjet_tst_64x56_64x14_4x2_h_bz_TNT
+      0.026    0.1%      6.0       4.3  dense_gemm         nvjet_tst_64x104_64x10_2x1_v_bz_NNT
+      0.022    0.1%      6.0       3.7  dense_gemm         nvjet_tst_64x56_64x14_1x2_h_bz_TNT
+      0.020    0.1%     16.1       1.2  elementwise_norm   void at::native::vectorized_elementwise_kernel<(int)8, at::native::FillFunctor<bool>, std::array<char *, (unsigned long)1>>(int, T2, T3)
+      0.019    0.1%      6.0       3.1  elementwise_norm   triton_poi_fused_add_clone_copy_expand_index_mul_neg_slice_split_stack_unsqueeze_view_3
+      0.012    0.1%      6.0       2.0  attention          void vllm::concat_and_cache_mla_kernel<__nv_bfloat16, __nv_bfloat16, (vllm::Fp8KVCacheDataType)0>(const T1 *, const T1 *, T2 *, const long *, int, int
+      0.010    0.1%      6.0       1.7  elementwise_norm   triton_per_fused_2
+      0.010    0.1%      5.0       1.9  elementwise_norm   void at::native::_scatter_gather_elementwise_kernel<(int)128, (int)8, void at::native::_cuda_scatter_gather_internal_kernel<(bool)0, at::native::Opaqu
+      0.007    0.0%      5.0       1.3  elementwise_norm   void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase &)::[lambda() (instance 3)]::operator ()() con
+      0.007    0.0%      1.0       6.6  elementwise_norm   _gather_block_tables_kernel
+      0.006    0.0%      1.0       6.0  sampler            _combine_sampled_and_draft_tokens_kernel
+      0.006    0.0%      1.0       5.9  sampler            _get_num_sampled_and_rejected_kernel
+      0.005    0.0%      1.0       5.1  sampler            void at::native::reduce_kernel<(int)512, (int)1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, (int)4, (int)4>>(T3)
+      0.005    0.0%      4.0       1.2  elementwise_norm   void at::native::elementwise_kernel<(int)128, (int)2, void at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<int>>(at::TensorIteratorBase
+      0.005    0.0%      5.0       1.0  elementwise_norm   void <unnamed>::elementwise_kernel_with_index<int, at::native::arange_cuda_out(const c10::Scalar &, const c10::Scalar &, const c10::Scalar &, at::Tens
+      0.005    0.0%      2.0       2.3  elementwise_norm   void at::native::index_elementwise_kernel<(int)128, (int)4, void at::native::gpu_index_kernel<void at::native::index_kernel_impl<at::native::OpaqueTyp
+      0.004    0.0%      1.0       3.8  other              _post_update_kernel
+      0.004    0.0%      1.0       3.6  other              _compute_slot_mappings_kernel
+      0.003    0.0%      1.0       3.0  elementwise_norm   triton_red_fused__to_copy_add_embedding_mean_mul_pow_rsqrt_0
+      0.003    0.0%      1.0       2.5  elementwise_norm   triton_red_fused__to_copy_add_mean_mul_pow_rsqrt_4
+      0.002    0.0%      1.0       2.0  attention          void flash::prepare_varlen_num_blocks_kernel<(int)4, (bool)0>(int, int, int, const int *, const int *, const int *, const int *, const int *, const in
+      0.002    0.0%      1.0       2.0  elementwise_norm   void at::native::vectorized_gather_kernel<(int)16, long>(char *, char *, T2 *, int, long, long, long, long, bool)
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<redacted>

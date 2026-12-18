@@ -1,0 +1,86 @@
+﻿<home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+https://modal.com/apps/<redacted>
+✓ Created objects.
+├── ✓ Uploaded 
+│   <repo>\scripts\eka_df11_analysis.p
+│   y
+├── ✓ Created Function run.
+└── ✓ Created Function bench_remote.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+
+==== B. DECODE-IN-MATMUL BENCHMARK on layer 27 experts, projections ['linear_fc1.gate_proj', 'linear_fc1.up_proj', 'linear_fc2']
+
+  w13 (gate+up): E=128 N=3712 K=1344 | bf16 1.277 GB, packed 0.968 GB (12.12 bits/w) | top-anchored escapes 0.0043%
+    BN  32 warps 4 stages 3 | bf16 0.317 ms (4031 GB/s) | packed 0.426 ms (2271 GB/s of packed, 2997 GB/s bf16-equivalent)
+    BN  32 warps 4 stages 4 | bf16 0.319 ms (4002 GB/s) | packed 0.425 ms (2279 GB/s of packed, 3008 GB/s bf16-equivalent)
+    BN  32 warps 4 stages 5 | bf16 0.315 ms (4049 GB/s) | packed 0.430 ms (2251 GB/s of packed, 2970 GB/s bf16-equivalent)
+    BN  32 warps 4 stages 6 | bf16 0.312 ms (4090 GB/s) | packed 0.444 ms (2181 GB/s of packed, 2878 GB/s bf16-equivalent)
+    BN  32 warps 8 stages 3 | bf16 0.405 ms (3156 GB/s) | packed 0.851 ms (1138 GB/s of packed, 1502 GB/s bf16-equivalent)
+    BN  32 warps 8 stages 4 | bf16 0.406 ms (3146 GB/s) | packed 0.852 ms (1136 GB/s of packed, 1500 GB/s bf16-equivalent)
+    BN  32 warps 8 stages 5 | bf16 0.410 ms (3116 GB/s) | packed 0.854 ms (1133 GB/s of packed, 1495 GB/s bf16-equivalent)
+    BN  32 warps 8 stages 6 | bf16 0.416 ms (3070 GB/s) | packed 0.855 ms (1132 GB/s of packed, 1494 GB/s bf16-equivalent)
+    BN  64 warps 4 stages 3 | bf16 0.320 ms (3986 GB/s) | packed 0.401 ms (2415 GB/s of packed, 3187 GB/s bf16-equivalent)
+    BN  64 warps 4 stages 4 | bf16 0.319 ms (4008 GB/s) | packed 0.401 ms (2411 GB/s of packed, 3182 GB/s bf16-equivalent)
+    BN  64 warps 4 stages 5 | bf16 0.313 ms (4078 GB/s) | packed 0.405 ms (2387 GB/s of packed, 3150 GB/s bf16-equivalent)
+    BN  64 warps 4 stages 6 | bf16 0.311 ms (4105 GB/s) | packed 0.408 ms (2371 GB/s of packed, 3129 GB/s bf16-equivalent)
+    BN  64 warps 8 stages 3 | bf16 0.318 ms (4020 GB/s) | packed 0.434 ms (2232 GB/s of packed, 2946 GB/s bf16-equivalent)
+    BN  64 warps 8 stages 4 | bf16 0.320 ms (3988 GB/s) | packed 0.430 ms (2249 GB/s of packed, 2967 GB/s bf16-equivalent)
+    BN  64 warps 8 stages 5 | bf16 0.318 ms (4012 GB/s) | packed 0.432 ms (2243 GB/s of packed, 2960 GB/s bf16-equivalent)
+    BN  64 warps 8 stages 6 | bf16 0.315 ms (4052 GB/s) | packed 0.438 ms (2210 GB/s of packed, 2917 GB/s bf16-equivalent)
+    BN 128 warps 4 stages 3 | bf16 0.319 ms (4005 GB/s) | packed 0.400 ms (2419 GB/s of packed, 3192 GB/s bf16-equivalent)
+    BN 128 warps 4 stages 4 | bf16 0.316 ms (4040 GB/s) | packed 0.403 ms (2401 GB/s of packed, 3169 GB/s bf16-equivalent)
+    BN 128 warps 4 stages 5 | bf16 0.313 ms (4080 GB/s) | packed 0.423 ms (2288 GB/s of packed, 3019 GB/s bf16-equivalent)
+    BN 128 warps 4 stages 6 | bf16 0.310 ms (4114 GB/s) | packed 0.426 ms (2272 GB/s of packed, 2998 GB/s bf16-equivalent)
+    BN 128 warps 8 stages 3 | bf16 0.313 ms (4079 GB/s) | packed 0.418 ms (2314 GB/s of packed, 3053 GB/s bf16-equivalent)
+    BN 128 warps 8 stages 4 | bf16 0.321 ms (3982 GB/s) | packed 0.419 ms (2310 GB/s of packed, 3048 GB/s bf16-equivalent)
+    BN 128 warps 8 stages 5 | bf16 0.318 ms (4021 GB/s) | packed 0.441 ms (2194 GB/s of packed, 2895 GB/s bf16-equivalent)
+    BN 128 warps 8 stages 6 | bf16 0.311 ms (4104 GB/s) | packed 0.445 ms (2174 GB/s of packed, 2868 GB/s bf16-equivalent)
+  BEST w13 (gate+up): bf16 0.310 ms [128, 4, 6] | packed 0.400 ms [128, 4, 3] | cuBLAS bmm 0.317 ms (4026 GB/s) | packed/bf16 = 1.289 (byte ratio 0.758) | outputs identical: False (max diff 3.91e-03)
+
+  w2 (down): E=128 N=1344 K=1856 | bf16 0.639 GB, packed 0.484 GB (12.12 bits/w) | top-anchored escapes 0.0042%
+    BN  32 warps 4 stages 3 | bf16 0.164 ms (3887 GB/s) | packed 0.217 ms (2227 GB/s of packed, 2939 GB/s bf16-equivalent)
+    BN  32 warps 4 stages 4 | bf16 0.163 ms (3910 GB/s) | packed 0.215 ms (2246 GB/s of packed, 2964 GB/s bf16-equivalent)
+    BN  32 warps 4 stages 5 | bf16 0.162 ms (3953 GB/s) | packed 0.219 ms (2207 GB/s of packed, 2912 GB/s bf16-equivalent)
+    BN  32 warps 4 stages 6 | bf16 0.160 ms (3990 GB/s) | packed 0.228 ms (2119 GB/s of packed, 2796 GB/s bf16-equivalent)
+    BN  32 warps 8 stages 3 | bf16 0.205 ms (3120 GB/s) | packed 0.429 ms (1128 GB/s of packed, 1488 GB/s bf16-equivalent)
+    BN  32 warps 8 stages 4 | bf16 0.205 ms (3111 GB/s) | packed 0.430 ms (1126 GB/s of packed, 1486 GB/s bf16-equivalent)
+    BN  32 warps 8 stages 5 | bf16 0.206 ms (3095 GB/s) | packed 0.431 ms (1122 GB/s of packed, 1481 GB/s bf16-equivalent)
+    BN  32 warps 8 stages 6 | bf16 0.209 ms (3061 GB/s) | packed 0.432 ms (1121 GB/s of packed, 1480 GB/s bf16-equivalent)
+    BN  64 warps 4 stages 3 | bf16 0.164 ms (3884 GB/s) | packed 0.210 ms (2302 GB/s of packed, 3037 GB/s bf16-equivalent)
+    BN  64 warps 4 stages 4 | bf16 0.164 ms (3892 GB/s) | packed 0.211 ms (2290 GB/s of packed, 3022 GB/s bf16-equivalent)
+    BN  64 warps 4 stages 5 | bf16 0.161 ms (3965 GB/s) | packed 0.214 ms (2260 GB/s of packed, 2982 GB/s bf16-equivalent)
+    BN  64 warps 4 stages 6 | bf16 0.160 ms (3998 GB/s) | packed 0.216 ms (2244 GB/s of packed, 2961 GB/s bf16-equivalent)
+    BN  64 warps 8 stages 3 | bf16 0.168 ms (3800 GB/s) | packed 0.226 ms (2143 GB/s of packed, 2828 GB/s bf16-equivalent)
+    BN  64 warps 8 stages 4 | bf16 0.165 ms (3877 GB/s) | packed 0.224 ms (2156 GB/s of packed, 2845 GB/s bf16-equivalent)
+    BN  64 warps 8 stages 5 | bf16 0.164 ms (3904 GB/s) | packed 0.225 ms (2147 GB/s of packed, 2833 GB/s bf16-equivalent)
+    BN  64 warps 8 stages 6 | bf16 0.162 ms (3939 GB/s) | packed 0.230 ms (2103 GB/s of packed, 2775 GB/s bf16-equivalent)
+    BN 128 warps 4 stages 3 | bf16 0.168 ms (3800 GB/s) | packed 0.218 ms (2218 GB/s of packed, 2927 GB/s bf16-equivalent)
+    BN 128 warps 4 stages 4 | bf16 0.165 ms (3869 GB/s) | packed 0.222 ms (2184 GB/s of packed, 2882 GB/s bf16-equivalent)
+    BN 128 warps 4 stages 5 | bf16 0.163 ms (3907 GB/s) | packed 0.232 ms (2086 GB/s of packed, 2753 GB/s bf16-equivalent)
+    BN 128 warps 4 stages 6 | bf16 0.161 ms (3959 GB/s) | packed 0.235 ms (2063 GB/s of packed, 2722 GB/s bf16-equivalent)
+    BN 128 warps 8 stages 3 | bf16 0.163 ms (3912 GB/s) | packed 0.225 ms (2152 GB/s of packed, 2840 GB/s bf16-equivalent)
+    BN 128 warps 8 stages 4 | bf16 0.166 ms (3851 GB/s) | packed 0.226 ms (2145 GB/s of packed, 2830 GB/s bf16-equivalent)
+    BN 128 warps 8 stages 5 | bf16 0.164 ms (3899 GB/s) | packed 0.239 ms (2024 GB/s of packed, 2670 GB/s bf16-equivalent)
+    BN 128 warps 8 stages 6 | bf16 0.162 ms (3933 GB/s) | packed 0.242 ms (1996 GB/s of packed, 2635 GB/s bf16-equivalent)
+  BEST w2 (down): bf16 0.160 ms [64, 4, 6] | packed 0.210 ms [64, 4, 3] | cuBLAS bmm 0.158 ms (4030 GB/s) | packed/bf16 = 1.316 (byte ratio 0.758) | outputs identical: False (max diff 7.81e-03)
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<redacted>

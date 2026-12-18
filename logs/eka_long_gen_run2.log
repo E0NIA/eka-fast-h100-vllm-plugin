@@ -1,0 +1,267 @@
+﻿<home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+https://modal.com/apps/<redacted>
+Building image im-<redacted>
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install datasets pandas
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting datasets
+  Downloading datasets-5.2.0-py3-none-any.whl.metadata (24 kB)
+Collecting pandas
+  Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Requirement already satisfied: filelock in ./usr/local/lib/python3.11/site-packages (from datasets) (4.3.3)
+Requirement already satisfied: numpy>=1.17 in ./usr/local/lib/python3.11/site-packages (from datasets) (2.3.5)
+Requirement already satisfied: pyarrow>=24.0.0 in ./usr/local/lib/python3.11/site-packages (from datasets) (26.0.1)
+Requirement already satisfied: dill<0.4.2,>=0.3.0 in ./usr/local/lib/python3.11/site-packages (from datasets) (0.4.1)
+Requirement already satisfied: tqdm>=4.66.3 in ./usr/local/lib/python3.11/site-packages (from datasets) (4.70.1)
+Collecting xxhash (from datasets)
+  Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+Collecting multiprocess<0.70.20 (from datasets)
+  Downloading multiprocess-0.70.19-py311-none-any.whl.metadata (7.5 kB)
+Requirement already satisfied: fsspec<=2026.9.0,>=2023.1.0 in ./usr/local/lib/python3.11/site-packages (from datasets) (2026.9.0)
+Requirement already satisfied: huggingface-hub<3.0,>=1.31.0 in ./usr/local/lib/python3.11/site-packages (from datasets) (1.33.0)
+Requirement already satisfied: packaging in ./usr/local/lib/python3.11/site-packages (from datasets) (26.4)
+Requirement already satisfied: pyyaml>=5.1 in ./usr/local/lib/python3.11/site-packages (from datasets) (6.0.4)
+Requirement already satisfied: click<9.0.0,>=8.4.2 in ./usr/local/lib/python3.11/site-packages (from huggingface-hub<3.0,>=1.31.0->datasets) (8.5.1)
+Requirement already satisfied: hf-xet<2.0.0,>=1.6.0 in ./usr/local/lib/python3.11/site-packages (from huggingface-hub<3.0,>=1.31.0->datasets) (1.8.0)
+Requirement already satisfied: httpx<1,>=0.23.0 in ./usr/local/lib/python3.11/site-packages (from huggingface-hub<3.0,>=1.31.0->datasets) (0.29.0)
+Requirement already satisfied: typing-extensions>=4.1.0 in ./usr/local/lib/python3.11/site-packages (from huggingface-hub<3.0,>=1.31.0->datasets) (4.16.0)
+Requirement already satisfied: anyio in ./usr/local/lib/python3.11/site-packages (from httpx<1,>=0.23.0->huggingface-hub<3.0,>=1.31.0->datasets) (4.16.0)
+Requirement already satisfied: certifi in ./usr/local/lib/python3.11/site-packages (from httpx<1,>=0.23.0->huggingface-hub<3.0,>=1.31.0->datasets) (2026.11.20)
+Requirement already satisfied: httpcore==1.* in ./usr/local/lib/python3.11/site-packages (from httpx<1,>=0.23.0->huggingface-hub<3.0,>=1.31.0->datasets) (1.0.9)
+Requirement already satisfied: idna in ./usr/local/lib/python3.11/site-packages (from httpx<1,>=0.23.0->huggingface-hub<3.0,>=1.31.0->datasets) (3.21)
+Requirement already satisfied: h11>=0.16 in ./usr/local/lib/python3.11/site-packages (from httpcore==1.*->httpx<1,>=0.23.0->huggingface-hub<3.0,>=1.31.0->datasets) (0.16.0)
+Collecting python-dateutil>=2.9.0 (from pandas)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting tzdata (from python-dateutil>=2.9.0->pandas)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading datasets-5.2.0-py3-none-any.whl (608 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 608.3/608.3 kB 109.8 MB/s  0:00:00
+Downloading multiprocess-0.70.19-py311-none-any.whl (144 kB)
+Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 250.9 MB/s  0:00:00
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (471 kB)
+Installing collected packages: xxhash, tzdata, multiprocess, python-dateutil, pandas, datasets
+
+Successfully installed datasets-5.2.0 multiprocess-0.70.19 pandas-3.1.2 python-dateutil-4.0.0 tzdata-2026.6 xxhash-4.1.0
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 11.39s
+
+Built image im-<redacted> in 27.63s
+
+
+Building image im-<redacted>
+
+=> Step 0: FROM base
+
+=> Step 1: ENV HF_XET_HIGH_PERFORMANCE=1
+
+=> Step 2: ENV HF_HOME=/vol/hf
+
+=> Step 3: ENV EKA_PRINT_ARCH=0
+
+=> Step 4: ENV VLLM_USE_FLASHINFER_SAMPLER=0
+
+=> Step 5: ENV CUDA_HOME=/usr/local/cuda
+Saving image...
+Image saved, took 11.15s
+
+Built image im-<redacted> in 17.39s
+
+
+✓ Created objects.
+├── ✓ Uploaded 
+│   <repo>\scripts\eka_long_gen.py
+├── ✓ Created Function _bake.
+├── ✓ Created Function run.
+├── ✓ Created Function bench_help.
+└── ✓ Created Function bench_src.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+vllm 0.31.0 at /usr/local/lib/python3.11/site-packages/vllm/__init__.py
+1. registry.py
+  PASS  EkaV1ForCausalLM is a supported architecture
+  PASS  vllm.model_executor.models.eka_v1 imports
+  PASS  EkaV1ForCausalLM is a hybrid (Mamba) model
+  PASS  EkaV1ForCausalLM supports pipeline parallel
+2. config.py
+  PASS  MODELS_CONFIG_MAP['EkaV1ForCausalLM'] is EkaV1ForCausalLMConfig
+  PASS  missing mamba_chunk_size defaults to 128
+  PASS  an explicit mamba_chunk_size is kept
+3. model_arch_config_convertor.py
+  PASS  eka_v1 has its own arch config convertor
+  PASS  eka_v1 with kv_lora_rank uses MLA
+  PASS  eka_v1 without kv_lora_rank does not
+  PASS  unrelated models are unchanged
+4. kernel fixes (vllm-v0.31.0-eka-kernels.patch)
+  PASS  FusedMoEConfig has apply_router_weight_on_activation
+  PASS  only the Triton experts claim router-weight-on-activation
+  PASS  causal_conv1d uses the Megatron fp32 FMA / fast-math SiLU
+  PASS  SSD chunk-cumsum autotune has no BLOCK_SIZE_H=2 (got [4, 8, 16, 32, 64])
+
+ALL PASSED
+name, memory.total [MiB], clocks.max.memory [MHz]
+NVIDIA H100 80GB HBM3, 81559 MiB, 2619 MHz
+
+SPEED-Bench throughput_1k: 893 of 1536 rows usable (placeholders skipped)
+  server: (EngineCore pid=51) INFO 12-16 19:14:18 [model_runner.py:407] Model loading took 47.29 GiB memory and 30.624649 seconds
+  server: (EngineCore pid=51) INFO 12-16 19:14:18 [utils.py:343] Using LBNHC KV cache layout.
+  server: (EngineCore pid=51) WARNING 12-16 19:16:11 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+  server: (EngineCore pid=51) INFO 12-16 19:16:28 [gpu_worker.py:692] Available KV cache memory: 21.11 GiB
+  server: 11 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9089. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+  server: (EngineCore pid=51) WARNING 12-16 19:16:28 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+  server: (EngineCore pid=51) INFO 12-16 19:16:28 [kv_cache_utils.py:2464] GPU KV cache size: 2,698,444 tokens, Maximum concurrency for 12,288 tokens per request: 219.60x
+server ready in 245 s
+vllm bench serve --backend vllm --base-url http://127.0.0.1:8000 --model eka --tokenizer /vol/repo --trust-remote-code --dataset-name speed_bench --dataset-path /tmp/speedbench --speed-bench-dataset-subset throughput_1k --speed-bench-output-len 10240 --num-prompts 100 --request-rate inf --ignore-eos --seed 0 --num-warmups 2 --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,90,99 --save-result --save-detailed --result-dir /vol/out --result-filename eka_vllmbench_throughput_1k_gen10240.json --disable-tqdm
+Namespace(subparser='bench', bench_type='serve', dispatch_function=<function BenchmarkServingSubcommand.cmd at 0x2b3df879dee0>, trust_remote_code=True, seed=0, num_prompts=100, dataset_name='speed_bench', no_stream=False, dataset_path='/tmp/speedbench', no_oversample=False, skip_chat_template=False, enable_multimodal_chat=False, disable_shuffle=False, custom_output_len=256, custom_ensure_client_side_data=False, spec_bench_output_len=256, spec_bench_category=None, sonnet_input_len=550, sonnet_output_len=150, sonnet_prefix_len=200, sharegpt_output_len=None, timed_trace_chunk_hash_size=16, timed_trace_sec_multiplier=1, timed_trace_label_timestamp='timestamp', timed_trace_label_input_length='input_length', timed_trace_label_output_length='output_length', timed_trace_label_hash_ids='hash_ids', blazedit_min_distance=0.0, blazedit_max_distance=1.0, asr_max_audio_len_sec=inf, asr_min_audio_len_sec=0.0, random_input_len=1024, random_output_len=128, random_range_ratio='0.0', random_prefix_len=0, random_batch_size=1, no_reranker=False, random_mm_base_items_per_request=1, random_mm_num_mm_items_range_ratio=0.0, random_mm_limit_mm_per_prompt={'image': 255, 'video': 1}, random_mm_bucket_config={(256, 256, 1): 0.5, (720, 1280, 1): 0.5, (720, 1280, 16): 0.0}, hf_subset=None, hf_split=None, hf_name=None, hf_output_len=None, bfcl_categories=None, prefix_repetition_prefix_len=256, prefix_repetition_suffix_len=256, prefix_repetition_num_prefixes=10, prefix_repetition_output_len=128, speed_bench_dataset_subset='throughput_1k', speed_bench_output_len=10240, speed_bench_category=None, label=None, backend='vllm', base_url='http://127.0.0.1:8000', host='127.0.0.1', port=8000, endpoint='/v1/completions', header=None, max_concurrency=None, model='eka', input_len=None, output_len=None, tokenizer='/vol/repo', tokenizer_mode='auto', use_beam_search=False, logprobs=None, request_rate=inf, burstiness=1.0, probe_request_rate=0.0, disable_tqdm=True, num_warmups=2, profile=False, save_result=True, save_detailed=True, append_result=False, metadata=None, result_dir='/vol/out', result_filename='eka_vllmbench_throughput_1k_gen10240.json', ignore_eos=True, self_timed=None, percentile_metrics='ttft,tpot,itl,e2el', metric_percentiles='50,90,99', goodput=None, request_id_prefix='bench-37ebba31-', top_p=None, top_k=None, min_p=None, temperature=None, frequency_penalty=None, presence_penalty=None, repetition_penalty=None, served_model_name=None, lora_modules=None, lora_assignment='random', ramp_up_strategy=None, ramp_up_start_rps=None, ramp_up_end_rps=None, ready_check_timeout_sec=0, chat_template_kwargs=None, extra_body=None, skip_tokenizer_init=False, insecure=False, plot_timeline=False, timeline_itl_thresholds='25,50', plot_dataset_stats=False, log_config_file=None, logging_config=LoggingConfig(log_level='INFO', configure_logging=True, pylogging_config_file=None))
+WARNING: vllm bench serve no longer sets temperature==0 (greedy) in requests by default. The default will be determined on the server side and can be model/API specific. For the old behavior, include --temperature=0.
+Starting initial single prompt test run...
+Skipping endpoint ready check.
+Warming up with 2 requests...
+Warmup run completed.
+Starting main benchmark run...
+Traffic request rate: inf
+Burstiness factor: 1.0 (Poisson process)
+Maximum request concurrency: None
+tip: install termplotlib and gnuplot to plot the metrics
+============ Serving Benchmark Result ============
+Successful requests:                     100       
+Failed requests:                         0         
+Benchmark duration (s):                  218.07    
+Total input tokens:                      119311    
+Total generated tokens:                  1024000   
+Request throughput (req/s):              0.46      
+Output token throughput (tok/s):         4695.75   
+Peak output token throughput (tok/s):    5112.00   
+Peak concurrent requests:                100.00    
+Total token throughput (tok/s):          5242.87   
+---------------Time to First Token----------------
+Mean TTFT (ms):                          2631.12   
+Median TTFT (ms):                        2658.99   
+P50 TTFT (ms):                           2658.99   
+P90 TTFT (ms):                           3427.69   
+P99 TTFT (ms):                           3571.77   
+-----Time per Output Token (excl. 1st token)------
+Mean TPOT (ms):                          21.03     
+Median TPOT (ms):                        21.03     
+P50 TPOT (ms):                           21.03     
+P90 TPOT (ms):                           21.10     
+P99 TPOT (ms):                           21.12     
+---------------Inter-token Latency----------------
+Mean ITL (ms):                           21.03     
+Median ITL (ms):                         20.90     
+P50 ITL (ms):                            20.90     
+P90 ITL (ms):                            22.23     
+P99 ITL (ms):                            24.34     
+----------------End-to-end Latency----------------
+Mean E2EL (ms):                          217946.94 
+Median E2EL (ms):                        217954.96 
+P50 E2EL (ms):                           217954.96 
+P90 E2EL (ms):                           218030.55 
+P99 E2EL (ms):                           218046.48 
+==================================================
+
+vLLM bench summary:
+  burstiness                   1.0
+  completed                    100
+  duration                     218.069651518
+  failed                       0
+  max_concurrent_requests      100
+  max_output_tokens_per_s      5112.0
+  mean_e2el_ms                 217946.93848891
+  mean_itl_ms                  21.028988532699483
+  mean_tpot_ms                 21.02898853269948
+  mean_ttft_ms                 2631.124902599997
+  median_e2el_ms               217954.9604945
+  median_itl_ms                20.89744850002262
+  median_tpot_ms               21.027033286111926
+  median_ttft_ms               2658.9913775000296
+  num_prompts                  100
+  output_throughput            4695.747403968665
+  p50_e2el_ms                  217954.9604945
+  p50_itl_ms                   20.89744850002262
+  p50_tpot_ms                  21.027033286111926
+  p50_ttft_ms                  2658.9913775000296
+  p90_e2el_ms                  218030.54838329996
+  p90_itl_ms                   22.227925999976605
+  p90_tpot_ms                  21.099326894579548
+  p90_ttft_ms                  3427.6907803000086
+  p99_e2el_ms                  218046.48086826003
+  p99_itl_ms                   24.335479560000977
+  p99_tpot_ms                  21.121443028083796
+  p99_ttft_ms                  3571.773965799994
+  request_throughput           0.45856908241881494
+  rtfx                         0.0
+  std_e2el_ms                  69.50366720742514
+  std_itl_ms                   3.292821995733982
+  std_tpot_ms                  0.054215587678173485
+  std_ttft_ms                  624.2043533983242
+  total_input_tokens           119311
+  total_output_tokens          1024000
+  total_token_throughput       5242.870761893378
+
+requests 100 | tokens per request min 10240 max 10240 | ITL entries ~= output tokens - 1 (multi-token chunks count once)
+
+BY GENERATION STRETCH (every request passes through every stretch; TPOT = mean over requests):
+  tokens       |  TPOT ms |   p90 ms | aggregate tok/s
+      0-1024   |    20.78 |    21.46 |            4258
+   1024-2048   |    20.52 |    20.53 |            4800
+   2048-3072   |    20.66 |    20.66 |            4769
+   3072-4096   |    20.81 |    20.82 |            4734
+   4096-5120   |    20.93 |    20.93 |            4707
+   5120-6144   |    21.03 |    21.03 |            4685
+   6144-7168   |    21.16 |    21.16 |            4656
+   7168-8192   |    21.30 |    21.30 |            4626
+   8192-9216   |    21.49 |    21.49 |            4586
+   9216-10240  |    21.61 |    21.63 |            4574
+
+WALL-CLOCK WINDOWS (10 s):
+      0-10    s |   3349 tok/s | decoding 100 | mean position     83
+     10-20    s |   4977 tok/s | decoding 100 | mean position    585
+     20-30    s |   4900 tok/s | decoding 100 | mean position   1078
+     30-40    s |   4873 tok/s | decoding 100 | mean position   1566
+     40-50    s |   4848 tok/s | decoding 100 | mean position   2052
+     50-60    s |   4838 tok/s | decoding 100 | mean position   2537
+     60-70    s |   4828 tok/s | decoding 100 | mean position   3020
+     70-80    s |   4805 tok/s | decoding 100 | mean position   3502
+     80-90    s |   4791 tok/s | decoding 100 | mean position   3982
+     90-100   s |   4777 tok/s | decoding 100 | mean position   4460
+    100-110   s |   4780 tok/s | decoding 100 | mean position   4938
+    110-120   s |   4761 tok/s | decoding 100 | mean position   5415
+    120-130   s |   4746 tok/s | decoding 100 | mean position   5890
+    130-140   s |   4736 tok/s | decoding 100 | mean position   6365
+    140-150   s |   4720 tok/s | decoding 100 | mean position   6837
+    150-160   s |   4705 tok/s | decoding 100 | mean position   7308
+    160-170   s |   4695 tok/s | decoding 100 | mean position   7778
+    170-180   s |   4671 tok/s | decoding 100 | mean position   8247
+    180-190   s |   4650 tok/s | decoding 100 | mean position   8712
+    190-200   s |   4646 tok/s | decoding 100 | mean position   9177
+    200-210   s |   4625 tok/s | decoding 100 | mean position   9641
+    210-220   s |   3680 tok/s | decoding 100 | mean position  10102
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/<redacted>

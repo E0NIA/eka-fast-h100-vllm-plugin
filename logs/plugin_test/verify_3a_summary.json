@@ -1,0 +1,47 @@
+{
+  "variants": {
+    "P0_stock_64k": {
+      "up_s": 180.0,
+      "tf_self": 0.978,
+      "tf_n": 6400
+    },
+    "P1_eka_fast_64k_prefix": {
+      "up_s": 165.0,
+      "tf_vs_p0": 0.9775,
+      "tf_n": 6400,
+      "prefix_hits_delta": 0.0,
+      "prefix_queries_delta": 42076.0,
+      "preemptions_total": 0.0,
+      "mixed_rate8": {
+        "completed": 48,
+        "output_throughput": 1728.29,
+        "mean_tpot_ms": 16.536,
+        "mean_ttft_ms": 349.3
+      }
+    },
+    "T1_embed_df11": {
+      "up_s": 165.0,
+      "tf_vs_p0": 0.9747,
+      "tf_n": 3200,
+      "completed": 24,
+      "output_throughput": 1037.26,
+      "mean_tpot_ms": 13.065
+    },
+    "T2_tma_bf16": {
+      "up_s": 165.0,
+      "tf_vs_p0": 0.9725,
+      "tf_n": 3200,
+      "completed": 24,
+      "output_throughput": 1039.87,
+      "mean_tpot_ms": 12.999
+    },
+    "T3_small_fuse": {
+      "up_s": 160.0,
+      "tf_vs_p0": 0.9734,
+      "tf_n": 3200,
+      "completed": 24,
+      "output_throughput": 1083.5,
+      "mean_tpot_ms": 12.929
+    }
+  }
+}

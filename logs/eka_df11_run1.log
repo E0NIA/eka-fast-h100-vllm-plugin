@@ -1,0 +1,1305 @@
+﻿<home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+https://modal.com/apps/<redacted>
+Building image im-<redacted>
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install numpy safetensors torch==2.9.0 --extra-index-url https://download.pytorch.org/whl/cu129
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple, https://download.pytorch.org/whl/cu129
+Collecting numpy
+  Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting safetensors
+  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting torch==2.9.0
+  Downloading torch-2.9.0%2Bcu129-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (30 kB)
+Collecting filelock (from torch==2.9.0)
+  Downloading filelock-4.6.1-py3-none-any.whl.metadata (2.3 kB)
+Collecting typing-extensions>=4.10.0 (from torch==2.9.0)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting sympy>=1.13.3 (from torch==2.9.0)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch==2.9.0)
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting jinja2 (from torch==2.9.0)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec>=0.8.5 (from torch==2.9.0)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting nvidia-cuda-nvrtc-cu12==12.9.86 (from torch==2.9.0)
+  Downloading nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cuda-runtime-cu12==12.9.79 (from torch==2.9.0)
+  Downloading nvidia_cuda_runtime_cu12-12.9.79-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cuda-cupti-cu12==12.9.79 (from torch==2.9.0)
+  Downloading nvidia_cuda_cupti_cu12-12.9.79-py3-none-manylinux_2_25_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cudnn-cu12==9.10.2.21 (from torch==2.9.0)
+  Downloading nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cublas-cu12==12.9.1.4 (from torch==2.9.0)
+  Downloading nvidia_cublas_cu12-12.9.1.4-py3-none-manylinux_2_27_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cufft-cu12==11.4.1.4 (from torch==2.9.0)
+  Downloading nvidia_cufft_cu12-11.4.1.4-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-curand-cu12==10.3.10.19 (from torch==2.9.0)
+  Downloading nvidia_curand_cu12-10.3.10.19-py3-none-manylinux_2_27_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cusolver-cu12==11.7.5.82 (from torch==2.9.0)
+  Downloading nvidia_cusolver_cu12-11.7.5.82-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+Collecting nvidia-cusparse-cu12==12.5.10.65 (from torch==2.9.0)
+  Downloading nvidia_cusparse_cu12-12.5.10.65-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cusparselt-cu12==0.7.1 (from torch==2.9.0)
+  Downloading nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl.metadata (7.0 kB)
+Collecting nvidia-nccl-cu12==2.27.5 (from torch==2.9.0)
+  Downloading nvidia_nccl_cu12-2.27.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.0 kB)
+Collecting nvidia-nvshmem-cu12==3.3.20 (from torch==2.9.0)
+  Downloading nvidia_nvshmem_cu12-3.3.20-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.1 kB)
+Collecting nvidia-nvtx-cu12==12.9.79 (from torch==2.9.0)
+  Downloading nvidia_nvtx_cu12-12.9.79-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvjitlink-cu12==12.9.86 (from torch==2.9.0)
+  Downloading nvidia_nvjitlink_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cufile-cu12==1.14.1.1 (from torch==2.9.0)
+  Downloading nvidia_cufile_cu12-1.14.1.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting triton==3.5.0 (from torch==2.9.0)
+  Downloading triton-3.5.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.7 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.9.0)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.9.0)
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading torch-2.9.0%2Bcu129-cp311-cp311-manylinux_2_28_x86_64.whl (1254.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 GB 180.7 MB/s  0:00:06
+Downloading nvidia_cublas_cu12-12.9.1.4-py3-none-manylinux_2_27_x86_64.whl (581.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 581.2/581.2 MB 85.7 MB/s  0:00:06
+Downloading nvidia_cuda_cupti_cu12-12.9.79-py3-none-manylinux_2_25_x86_64.whl (10.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.8/10.8 MB 88.2 MB/s  0:00:00
+Downloading nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (89.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.6/89.6 MB 88.3 MB/s  0:00:01
+Downloading nvidia_cuda_runtime_cu12-12.9.79-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 93.9 MB/s  0:00:00
+Downloading nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl (706.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 706.8/706.8 MB 85.7 MB/s  0:00:08
+Downloading nvidia_cufft_cu12-11.4.1.4-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (200.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 200.9/200.9 MB 82.1 MB/s  0:00:02
+Downloading nvidia_cufile_cu12-1.14.1.1-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 96.1 MB/s  0:00:00
+Downloading nvidia_curand_cu12-10.3.10.19-py3-none-manylinux_2_27_x86_64.whl (68.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 68.3/68.3 MB 88.0 MB/s  0:00:00
+Downloading nvidia_cusolver_cu12-11.7.5.82-py3-none-manylinux_2_27_x86_64.whl (338.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 338.1/338.1 MB 79.7 MB/s  0:00:04
+Downloading nvidia_cusparse_cu12-12.5.10.65-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (366.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 366.5/366.5 MB 76.1 MB/s  0:00:04
+Downloading nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl (287.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 287.2/287.2 MB 85.0 MB/s  0:00:03
+Downloading nvidia_nccl_cu12-2.27.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (322.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 322.3/322.3 MB 80.0 MB/s  0:00:04
+Downloading nvidia_nvjitlink_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (39.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.7/39.7 MB 88.8 MB/s  0:00:00
+Downloading nvidia_nvshmem_cu12-3.3.20-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (124.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 124.7/124.7 MB 87.8 MB/s  0:00:01
+Downloading nvidia_nvtx_cu12-12.9.79-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (85 kB)
+Downloading triton-3.5.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (170.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 170.4/170.4 MB 181.3 MB/s  0:00:00
+Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 178.6 MB/s  0:00:00
+Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 449.8 MB/s  0:00:00
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 206.5 MB/s  0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 500.8 MB/s  0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading filelock-4.6.1-py3-none-any.whl (250 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Installing collected packages: nvidia-cusparselt-cu12, mpmath, typing-extensions, triton, sympy, safetensors, nvidia-nvtx-cu12, nvidia-nvshmem-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufile-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, networkx, MarkupSafe, fsspec, filelock, nvidia-cusparse-cu12, nvidia-cufft-cu12, nvidia-cudnn-cu12, jinja2, nvidia-cusolver-cu12, torch
+
+Successfully installed MarkupSafe-3.0.4 filelock-4.6.1 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.6.1 numpy-2.4.6 nvidia-cublas-cu12-12.9.1.4 nvidia-cuda-cupti-cu12-12.9.79 nvidia-cuda-nvrtc-cu12-12.9.86 nvidia-cuda-runtime-cu12-12.9.79 nvidia-cudnn-cu12-9.10.2.21 nvidia-cufft-cu12-11.4.1.4 nvidia-cufile-cu12-1.14.1.1 nvidia-curand-cu12-10.3.10.19 nvidia-cusolver-cu12-11.7.5.82 nvidia-cusparse-cu12-12.5.10.65 nvidia-cusparselt-cu12-0.7.1 nvidia-nccl-cu12-2.27.5 nvidia-nvjitlink-cu12-12.9.86 nvidia-nvshmem-cu12-3.3.20 nvidia-nvtx-cu12-12.9.79 safetensors-0.8.0 sympy-1.14.0 torch-2.9.0+cu129 triton-3.5.0 typing-extensions-4.16.0
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 6.28s
+
+Built image im-<redacted> in 132.93s
+
+
+✓ Created objects.
+├── ✓ Uploaded 
+│   <repo>\scripts\eka_df11_analysis.p
+│   y
+└── ✓ Created Function run.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+1 safetensors files
+  model.safetensors done (100 s)
+
+sample tensor names:
+   model.decoder.final_norm.weight (2688,) torch.bfloat16
+   model.decoder.layers.0.mixer.A_log (64,) torch.bfloat16
+   model.decoder.layers.0.mixer.D (64,) torch.bfloat16
+   model.decoder.layers.0.mixer.conv1d.bias.B (1024,) torch.bfloat16
+   model.decoder.layers.0.mixer.conv1d.bias.C (1024,) torch.bfloat16
+   model.decoder.layers.0.mixer.conv1d.bias.x (4096,) torch.bfloat16
+   model.decoder.layers.0.mixer.conv1d.weight.B (1024, 1, 4) torch.bfloat16
+   model.decoder.layers.0.mixer.conv1d.weight.C (1024, 1, 4) torch.bfloat16
+   model.decoder.layers.0.mixer.conv1d.weight.x (4096, 1, 4) torch.bfloat16
+   model.decoder.layers.0.mixer.dt_bias (64,) torch.bfloat16
+   model.decoder.layers.0.mixer.in_proj.layer_norm_weight (2688,) torch.bfloat16
+   model.decoder.layers.0.mixer.in_proj.weight.B (1024, 2688) torch.bfloat16
+   model.decoder.layers.1.mlp.experts.0.linear_fc1.gate_proj.weight (1856, 1344) torch.bfloat16
+   model.decoder.layers.1.mlp.experts.0.linear_fc1.up_proj.weight (1856, 1344) torch.bfloat16
+   model.decoder.layers.1.mlp.experts.0.linear_fc2.weight (1344, 1856) torch.bfloat16
+   model.decoder.layers.1.mlp.experts.1.linear_fc1.gate_proj.weight (1856, 1344) torch.bfloat16
+   model.decoder.layers.1.mlp.experts.1.linear_fc1.up_proj.weight (1856, 1344) torch.bfloat16
+   model.decoder.layers.1.mlp.experts.1.linear_fc2.weight (1344, 1856) torch.bfloat16
+   model.decoder.layers.1.mlp.experts.10.linear_fc1.gate_proj.weight (1856, 1344) torch.bfloat16
+   model.decoder.layers.1.mlp.experts.10.linear_fc1.up_proj.weight (1856, 1344) torch.bfloat16
+
+== model.decoder.layers.#.mlp.experts.#.linear_fc1.gate_proj.weight | 2944 tensors, 7.344 G weights | exps used 42, top-8 cover 0.9857, top-16 0.99936
+   H(exp) 2.558 | Huffman 2.612 -> 10.61 bits/weight (DFloat11) | H(exp|tensor) 2.551 | H(exp|row) 2.536 | H(sign+mant) 7.972 | H(16-bit) 10.479
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.0134     1.9583        11.894         11.877       0.7261         12.651
+   B32_k4          0.0079     0.0079        12.253         12.253       0.9987         12.286
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.2183     2.0714        11.835         11.788       0.5015         13.633
+   B64_k4          0.0087     0.0087        12.128         12.128       0.9972         12.152
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.5267     2.1640        11.871         11.755       0.2237         14.952
+   B128_k4         0.0122     0.0121        12.066         12.066       0.9937         12.096
+   B128_k5         0.0000     0.0000        13.063         13.063       1.0000         13.070
+   B256_k3         2.9224     2.2226        11.966         11.742       0.0406         15.832
+   B256_k4         0.0186     0.0160        12.037         12.036       0.9854         12.094
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.mlp.experts.#.linear_fc1.up_proj.weight | 2944 tensors, 7.344 G weights | exps used 42, top-8 cover 0.9866, top-16 0.99935
+   H(exp) 2.560 | Huffman 2.608 -> 10.61 bits/weight (DFloat11) | H(exp|tensor) 2.554 | H(exp|row) 2.536 | H(sign+mant) 7.972 | H(16-bit) 10.481
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.0267     1.9770        11.899         11.883       0.7241         12.661
+   B32_k4          0.0079     0.0079        12.253         12.253       0.9987         12.286
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.1965     2.0772        11.828         11.790       0.5030         13.626
+   B64_k4          0.0086     0.0086        12.128         12.128       0.9973         12.152
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.4501     2.1484        11.847         11.750       0.2314         14.913
+   B128_k4         0.0119     0.0118        12.066         12.066       0.9939         12.095
+   B128_k5         0.0000     0.0000        13.063         13.063       1.0000         13.070
+   B256_k3         2.8087     2.1899        11.930         11.732       0.0460         15.805
+   B256_k4         0.0181     0.0156        12.037         12.036       0.9860         12.091
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.mlp.experts.#.linear_fc2.weight | 2944 tensors, 7.344 G weights | exps used 45, top-8 cover 0.9875, top-16 0.99935
+   H(exp) 2.558 | Huffman 2.602 -> 10.60 bits/weight (DFloat11) | H(exp|tensor) 2.551 | H(exp|row) 2.545 | H(sign+mant) 7.972 | H(16-bit) 10.477
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.1127     2.0686        11.926         11.912       0.7174         12.694
+   B32_k4          0.0670     0.0664        12.271         12.271       0.9936         12.307
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.2487     2.1517        11.845         11.814       0.5003         13.639
+   B64_k4          0.0682     0.0675        12.147         12.147       0.9907         12.178
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.4584     2.1969        11.849         11.766       0.2358         14.891
+   B128_k4         0.0698     0.0686        12.085         12.084       0.9853         12.129
+   B128_k5         0.0000     0.0000        13.063         13.063       1.0000         13.070
+   B256_k3         2.7986     2.2168        11.927         11.741       0.0500         15.785
+   B256_k4         0.0718     0.0701        12.054         12.054       0.9748         12.136
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.embedding.word_embeddings.weight | 1 tensors, 0.688 G weights | exps used 41, top-8 cover 0.9840, top-16 0.99938
+   H(exp) 2.663 | Huffman 2.697 -> 10.70 bits/weight (DFloat11) | H(exp|tensor) 2.663 | H(exp|row) 2.539 | H(sign+mant) 7.972 | H(16-bit) 10.595
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.0883     2.0225        11.918         11.897       0.7172         12.695
+   B32_k4          0.0081     0.0081        12.253         12.253       0.9987         12.286
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.3032     2.1777        11.862         11.822       0.4847         13.717
+   B64_k4          0.0090     0.0090        12.128         12.128       0.9971         12.152
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.5137     2.2804        11.867         11.792       0.2140         15.000
+   B128_k4         0.0098     0.0098        12.066         12.066       0.9938         12.095
+   B128_k5         0.0000     0.0000        13.063         13.063       1.0000         13.070
+   B256_k3         2.7480     2.3533        11.911         11.784       0.0406         15.832
+   B256_k4         0.0113     0.0113        12.035         12.035       0.9864         12.089
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== output_layer.weight | 1 tensors, 0.688 G weights | exps used 34, top-8 cover 0.9954, top-16 0.99998
+   H(exp) 1.846 | Huffman 1.869 -> 9.87 bits/weight (DFloat11) | H(exp|tensor) 1.846 | H(exp|row) 1.765 | H(sign+mant) 7.979 | H(16-bit) 9.683
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.5044     0.5004        11.411         11.410       0.9238         11.662
+   B32_k4          0.0019     0.0019        12.251         12.251       0.9997         12.283
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.5374     0.5258        11.297         11.293       0.8487         11.897
+   B64_k4          0.0021     0.0021        12.126         12.126       0.9993         12.143
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         0.5852     0.5564        11.250         11.241       0.7147         12.497
+   B128_k4         0.0023     0.0023        12.063         12.063       0.9985         12.076
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         0.6432     0.5848        11.237         11.218       0.5220         13.425
+   B256_k4         0.0025     0.0025        12.032         12.032       0.9968         12.048
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.transformer_layer.mlp.experts.#.linear_fc1.gate_proj.weight | 128 tensors, 0.319 G weights | exps used 36, top-8 cover 0.9862, top-16 0.99963
+   H(exp) 2.555 | Huffman 2.608 -> 10.61 bits/weight (DFloat11) | H(exp|tensor) 2.551 | H(exp|row) 2.536 | H(sign+mant) 7.972 | H(16-bit) 10.476
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.0167     1.9627        11.895         11.878       0.7255         12.654
+   B32_k4          0.0079     0.0079        12.253         12.253       0.9987         12.286
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.2138     2.0729        11.833         11.788       0.5016         13.633
+   B64_k4          0.0087     0.0087        12.128         12.128       0.9972         12.152
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.5082     2.1598        11.865         11.754       0.2253         14.944
+   B128_k4         0.0112     0.0112        12.066         12.066       0.9937         12.095
+   B128_k5         0.0000     0.0000        13.063         13.063       1.0000         13.070
+   B256_k3         2.8953     2.2136        11.958         11.740       0.0417         15.827
+   B256_k4         0.0160     0.0143        12.036         12.036       0.9856         12.093
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.transformer_layer.mlp.experts.#.linear_fc1.up_proj.weight | 128 tensors, 0.319 G weights | exps used 36, top-8 cover 0.9863, top-16 0.99963
+   H(exp) 2.554 | Huffman 2.607 -> 10.61 bits/weight (DFloat11) | H(exp|tensor) 2.550 | H(exp|row) 2.536 | H(sign+mant) 7.972 | H(16-bit) 10.475
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.0124     1.9598        11.894         11.877       0.7260         12.651
+   B32_k4          0.0079     0.0079        12.253         12.253       0.9987         12.286
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.2054     2.0669        11.831         11.786       0.5031         13.625
+   B64_k4          0.0086     0.0086        12.128         12.128       0.9972         12.152
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.4975     2.1507        11.862         11.751       0.2270         14.935
+   B128_k4         0.0112     0.0112        12.066         12.066       0.9938         12.095
+   B128_k5         0.0000     0.0000        13.063         13.063       1.0000         13.070
+   B256_k3         2.8892     2.2020        11.956         11.736       0.0425         15.823
+   B256_k4         0.0160     0.0143        12.036         12.036       0.9856         12.093
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.transformer_layer.mlp.experts.#.linear_fc2.weight | 128 tensors, 0.319 G weights | exps used 38, top-8 cover 0.9871, top-16 0.99961
+   H(exp) 2.561 | Huffman 2.605 -> 10.61 bits/weight (DFloat11) | H(exp|tensor) 2.558 | H(exp|row) 2.549 | H(sign+mant) 7.972 | H(16-bit) 10.482
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.1061     2.0550        11.924         11.908       0.7135         12.714
+   B32_k4          0.0387     0.0387        12.262         12.262       0.9921         12.313
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.2701     2.1522        11.851         11.814       0.4916         13.683
+   B64_k4          0.0394     0.0394        12.138         12.138       0.9874         12.191
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.5165     2.2114        11.868         11.770       0.2241         14.950
+   B128_k4         0.0405     0.0405        12.075         12.075       0.9790         12.154
+   B128_k5         0.0000     0.0000        13.063         13.063       1.0000         13.070
+   B256_k3         2.8879     2.2410        11.955         11.748       0.0439         15.816
+   B256_k4         0.0421     0.0420        12.045         12.045       0.9638         12.180
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.mixer.in_proj.weight.x | 23 tensors, 0.253 G weights | exps used 50, top-8 cover 0.9511, top-16 0.98720
+   H(exp) 2.851 | Huffman 2.883 -> 10.88 bits/weight (DFloat11) | H(exp|tensor) 2.837 | H(exp|row) 2.546 | H(sign+mant) 7.972 | H(16-bit) 10.775
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.1265     2.0471        11.930         11.905       0.7137         12.713
+   B32_k4          0.0084     0.0084        12.253         12.253       0.9987         12.287
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.3918     2.2256        11.890         11.837       0.4736         13.773
+   B64_k4          0.0094     0.0094        12.128         12.128       0.9970         12.153
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.6593     2.3582        11.913         11.817       0.1983         15.079
+   B128_k4         0.0105     0.0105        12.066         12.066       0.9933         12.097
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         3.0476     2.5793        12.006         11.857       0.0334         15.868
+   B256_k4         0.1383     0.1375        12.076         12.075       0.9827         12.104
+   B256_k5         0.0011     0.0010        13.032         13.032       0.9991         13.038
+
+== model.decoder.layers.#.mixer.in_proj.weight.z | 23 tensors, 0.253 G weights | exps used 48, top-8 cover 0.9586, top-16 0.98217
+   H(exp) 2.804 | Huffman 2.836 -> 10.84 bits/weight (DFloat11) | H(exp|tensor) 2.795 | H(exp|row) 2.546 | H(sign+mant) 7.972 | H(16-bit) 10.733
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.1223     2.0515        11.929         11.906       0.7137         12.713
+   B32_k4          0.0083     0.0083        12.253         12.253       0.9987         12.287
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.3389     2.1988        11.873         11.829       0.4813         13.734
+   B64_k4          0.0092     0.0092        12.128         12.128       0.9971         12.152
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.5717     2.2931        11.885         11.796       0.2122         15.009
+   B128_k4         0.0101     0.0101        12.066         12.066       0.9936         12.096
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         2.9674     2.4663        11.981         11.820       0.0402         15.834
+   B256_k4         0.0948     0.0897        12.062         12.060       0.9836         12.101
+   B256_k5         0.0002     0.0002        13.031         13.031       0.9998         13.036
+
+== model.decoder.layers.#.mixer.out_proj.weight | 23 tensors, 0.253 G weights | exps used 49, top-8 cover 0.9601, top-16 0.98192
+   H(exp) 2.800 | Huffman 2.833 -> 10.83 bits/weight (DFloat11) | H(exp|tensor) 2.788 | H(exp|row) 2.779 | H(sign+mant) 7.972 | H(16-bit) 10.727
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          4.8734     4.8004        12.809         12.786       0.3979         14.292
+   B32_k4          1.8819     1.8800        12.852         12.852       0.6665         13.615
+   B32_k5          0.0052     0.0052        13.252         13.252       0.9992         13.284
+   B64_k3          5.0783     4.9379        12.750         12.705       0.1851         15.215
+   B64_k4          1.9010     1.8985        12.733         12.733       0.5039         14.125
+   B64_k5          0.0057     0.0057        13.127         13.127       0.9982         13.146
+   B128_k3         5.3433     5.0213        12.772         12.669       0.0452         15.844
+   B128_k4         1.9210     1.9163        12.677         12.676       0.3016         14.864
+   B128_k5         0.0064     0.0064        13.065         13.065       0.9959         13.083
+   B256_k3         5.7065     5.0581        12.857         12.650       0.0040         16.015
+   B256_k4         1.9470     1.9362        12.654         12.651       0.1430         15.463
+   B256_k5         0.0074     0.0074        13.034         13.034       0.9907         13.063
+
+== model.decoder.layers.#.mlp.shared_experts.linear_fc1.gate_proj.weight | 23 tensors, 0.229 G weights | exps used 44, top-8 cover 0.9539, top-16 0.98578
+   H(exp) 2.867 | Huffman 2.898 -> 10.90 bits/weight (DFloat11) | H(exp|tensor) 2.829 | H(exp|row) 2.546 | H(sign+mant) 7.972 | H(16-bit) 10.793
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.1262     2.0583        11.930         11.909       0.7130         12.716
+   B32_k4          0.0084     0.0084        12.253         12.253       0.9987         12.287
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.3316     2.2034        11.871         11.830       0.4814         13.734
+   B64_k4          0.0092     0.0092        12.128         12.128       0.9971         12.152
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.5467     2.2917        11.877         11.796       0.2134         15.003
+   B128_k4         0.0100     0.0100        12.066         12.066       0.9936         12.096
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         2.9601     2.4865        11.978         11.827       0.0406         15.832
+   B256_k4         0.1141     0.1049        12.068         12.065       0.9832         12.102
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.mlp.shared_experts.linear_fc1.up_proj.weight | 23 tensors, 0.229 G weights | exps used 46, top-8 cover 0.9529, top-16 0.98655
+   H(exp) 2.850 | Huffman 2.879 -> 10.88 bits/weight (DFloat11) | H(exp|tensor) 2.807 | H(exp|row) 2.548 | H(sign+mant) 7.972 | H(16-bit) 10.773
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.1230     2.0504        11.929         11.906       0.7140         12.711
+   B32_k4          0.0083     0.0083        12.253         12.253       0.9987         12.287
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.3520     2.1966        11.878         11.828       0.4811         13.735
+   B64_k4          0.0092     0.0092        12.128         12.128       0.9970         12.153
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.6199     2.2963        11.901         11.797       0.2094         15.023
+   B128_k4         0.0103     0.0103        12.066         12.066       0.9934         12.097
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         3.0802     2.4972        12.017         11.830       0.0380         15.845
+   B256_k4         0.1053     0.0937        12.065         12.061       0.9827         12.104
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.mlp.shared_experts.linear_fc2.weight | 23 tensors, 0.229 G weights | exps used 45, top-8 cover 0.9555, top-16 0.98659
+   H(exp) 2.848 | Huffman 2.881 -> 10.88 bits/weight (DFloat11) | H(exp|tensor) 2.798 | H(exp|row) 2.790 | H(sign+mant) 7.972 | H(16-bit) 10.771
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          5.4234     5.2887        12.985         12.942       0.2886         14.838
+   B32_k4          2.0191     2.0141        12.896         12.895       0.6234         13.788
+   B32_k5          0.0001     0.0001        13.250         13.250       1.0000         13.281
+   B64_k3          5.6946     5.4527        12.947         12.870       0.0976         15.652
+   B64_k4          2.0570     2.0511        12.783         12.781       0.4333         14.407
+   B64_k5          0.0002     0.0002        13.125         13.125       1.0000         13.141
+   B128_k3         5.9868     5.5504        12.978         12.839       0.0204         15.968
+   B128_k4         2.0928     2.0811        12.732         12.728       0.2655         15.008
+   B128_k5         0.0002     0.0002        13.063         13.063       0.9999         13.071
+   B256_k3         6.3523     5.6008        13.064         12.823       0.0017         16.027
+   B256_k4         2.1376     2.1115        12.715         12.707       0.1760         15.331
+   B256_k5         0.0002     0.0002        13.031         13.031       0.9997         13.036
+
+== model.decoder.layers.#.mlp.fc1_latent_proj.weight | 23 tensors, 0.083 G weights | exps used 31, top-8 cover 0.9881, top-16 0.99991
+   H(exp) 2.551 | Huffman 2.592 -> 10.59 bits/weight (DFloat11) | H(exp|tensor) 2.550 | H(exp|row) 2.546 | H(sign+mant) 7.972 | H(16-bit) 10.470
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.1972     2.1323        11.953         11.932       0.7038         12.762
+   B32_k4          0.0088     0.0088        12.253         12.253       0.9986         12.287
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.3499     2.2934        11.877         11.859       0.4716         13.783
+   B64_k4          0.0094     0.0094        12.128         12.128       0.9970         12.153
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.4046     2.3487        11.832         11.814       0.2171         14.985
+   B128_k4         0.0096     0.0096        12.066         12.066       0.9939         12.095
+   B128_k5         0.0000     0.0000        13.063         13.063       1.0000         13.070
+   B256_k3         2.4750     2.3572        11.823         11.786       0.0463         15.803
+   B256_k4         0.0099     0.0099        12.034         12.034       0.9874         12.086
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.mlp.fc2_latent_proj.weight | 23 tensors, 0.083 G weights | exps used 32, top-8 cover 0.9857, top-16 0.99992
+   H(exp) 2.571 | Huffman 2.614 -> 10.61 bits/weight (DFloat11) | H(exp|tensor) 2.557 | H(exp|row) 2.539 | H(sign+mant) 7.972 | H(16-bit) 10.495
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.0765     2.0180        11.914         11.896       0.7178         12.692
+   B32_k4          0.0082     0.0082        12.253         12.253       0.9987         12.286
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.2689     2.1470        11.851         11.812       0.4900         13.690
+   B64_k4          0.0089     0.0089        12.128         12.128       0.9972         12.152
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.4971     2.2316        11.862         11.777       0.2196         14.972
+   B128_k4         0.0099     0.0099        12.066         12.066       0.9938         12.095
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         2.7772     2.2809        11.920         11.761       0.0429         15.820
+   B256_k4         0.0109     0.0109        12.035         12.035       0.9862         12.090
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.self_attention.linear_proj.weight | 6 tensors, 0.066 G weights | exps used 32, top-8 cover 0.9344, top-16 0.99948
+   H(exp) 3.055 | Huffman 3.080 -> 11.08 bits/weight (DFloat11) | H(exp|tensor) 2.628 | H(exp|row) 2.622 | H(sign+mant) 7.972 | H(16-bit) 10.989
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.5309     2.3895        12.060         12.015       0.6796         12.883
+   B32_k4          0.0098     0.0098        12.253         12.253       0.9984         12.288
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.8629     2.5696        12.041         11.947       0.4398         13.941
+   B64_k4          0.0111     0.0111        12.129         12.129       0.9965         12.155
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         3.2530     2.6941        12.103         11.925       0.1824         15.158
+   B128_k4         0.0126     0.0126        12.067         12.067       0.9920         12.102
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         3.8594     2.8676        12.266         11.949       0.0268         15.901
+   B256_k4         0.0150     0.0150        12.036         12.036       0.9811         12.111
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.mixer.in_proj.weight.B | 23 tensors, 0.063 G weights | exps used 45, top-8 cover 0.9260, top-16 0.98174
+   H(exp) 3.169 | Huffman 3.192 -> 11.19 bits/weight (DFloat11) | H(exp|tensor) 3.074 | H(exp|row) 2.543 | H(sign+mant) 7.972 | H(16-bit) 11.109
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.1088     2.0402        11.925         11.903       0.7150         12.706
+   B32_k4          0.0082     0.0082        12.253         12.253       0.9987         12.287
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.3300     2.1991        11.871         11.829       0.4807         13.737
+   B64_k4          0.0090     0.0090        12.128         12.128       0.9971         12.152
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.5443     2.3046        11.877         11.800       0.2101         15.020
+   B128_k4         0.0099     0.0099        12.066         12.066       0.9937         12.096
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         2.9967     2.5564        11.990         11.849       0.0387         15.841
+   B256_k4         0.0614     0.0557        12.051         12.049       0.9835         12.101
+   B256_k5         0.0001     0.0001        13.031         13.031       0.9999         13.035
+
+== model.decoder.layers.#.mixer.in_proj.weight.C | 23 tensors, 0.063 G weights | exps used 44, top-8 cover 0.9329, top-16 0.98321
+   H(exp) 3.134 | Huffman 3.156 -> 11.16 bits/weight (DFloat11) | H(exp|tensor) 3.049 | H(exp|row) 2.542 | H(sign+mant) 7.972 | H(16-bit) 11.074
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.1087     2.0382        11.925         11.902       0.7152         12.705
+   B32_k4          0.0083     0.0083        12.253         12.253       0.9987         12.287
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.3355     2.1997        11.872         11.829       0.4801         13.740
+   B64_k4          0.0092     0.0092        12.128         12.128       0.9970         12.152
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.5564     2.3104        11.881         11.802       0.2089         15.026
+   B128_k4         0.0100     0.0100        12.066         12.066       0.9935         12.096
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         2.9865     2.5494        11.987         11.847       0.0386         15.842
+   B256_k4         0.0637     0.0580        12.052         12.050       0.9834         12.102
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.self_attention.linear_q_up_proj.weight | 6 tensors, 0.019 G weights | exps used 70, top-8 cover 0.9154, top-16 0.95818
+   H(exp) 3.292 | Huffman 3.320 -> 11.32 bits/weight (DFloat11) | H(exp|tensor) 2.632 | H(exp|row) 2.319 | H(sign+mant) 7.565 | H(16-bit) 10.344
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          6.0703     3.2608        13.192         12.293       0.7100         12.731
+   B32_k4          0.5327     0.2668        12.420         12.335       0.9622         12.432
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          6.6132     3.4788        13.241         12.238       0.5142         13.570
+   B64_k4          0.8213     0.3178        12.388         12.227       0.9451         12.360
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         6.9357     3.6169        13.282         12.220       0.2846         14.648
+   B128_k4         1.0445     0.3501        12.397         12.175       0.9392         12.314
+   B128_k5         0.0000     0.0000        13.063         13.063       1.0000         13.070
+   B256_k3         7.2626     3.7008        13.355         12.216       0.1423         15.324
+   B256_k4         1.3873     0.3749        12.475         12.151       0.9327         12.304
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.eh_proj.weight | 1 tensors, 0.014 G weights | exps used 32, top-8 cover 0.9866, top-16 0.99970
+   H(exp) 2.556 | Huffman 2.589 -> 10.59 bits/weight (DFloat11) | H(exp|tensor) 2.556 | H(exp|row) 2.550 | H(sign+mant) 7.972 | H(16-bit) 10.477
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.5141     2.1343        12.055         11.933       0.6997         12.783
+   B32_k4          0.0103     0.0102        12.253         12.253       0.9983         12.288
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          3.1068     2.3739        12.119         11.885       0.4486         13.897
+   B64_k4          0.0127     0.0125        12.129         12.129       0.9959         12.157
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         3.8629     2.5240        12.299         11.870       0.1852         15.144
+   B128_k4         0.0162     0.0154        12.068         12.067       0.9896         12.112
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         5.1577     2.5954        12.682         11.862       0.0334         15.868
+   B256_k4         0.0222     0.0190        12.038         12.037       0.9737         12.140
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.self_attention.linear_kv_up_proj.weight | 6 tensors, 0.013 G weights | exps used 44, top-8 cover 0.9573, top-16 0.99781
+   H(exp) 2.993 | Huffman 3.017 -> 11.02 bits/weight (DFloat11) | H(exp|tensor) 2.613 | H(exp|row) 2.306 | H(sign+mant) 7.699 | H(16-bit) 10.267
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          1.9853     1.9056        11.885         11.860       0.7329         12.617
+   B32_k4          0.0075     0.0075        12.252         12.252       0.9987         12.286
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.2342     2.0723        11.840         11.788       0.5120         13.581
+   B64_k4          0.0086     0.0086        12.128         12.128       0.9972         12.152
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.4730     2.1879        11.854         11.763       0.2633         14.754
+   B128_k4         0.0094     0.0094        12.066         12.066       0.9938         12.095
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         2.7062     2.2551        11.897         11.753       0.1150         15.460
+   B256_k4         0.0103     0.0103        12.035         12.035       0.9864         12.089
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.transformer_layer.self_attention.linear_proj.weight | 1 tensors, 0.011 G weights | exps used 28, top-8 cover 0.9869, top-16 0.99988
+   H(exp) 2.567 | Huffman 2.609 -> 10.61 bits/weight (DFloat11) | H(exp|tensor) 2.567 | H(exp|row) 2.562 | H(sign+mant) 7.972 | H(16-bit) 10.490
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.0936     2.0368        11.920         11.902       0.7158         12.702
+   B32_k4          0.0079     0.0079        12.253         12.253       0.9987         12.286
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.2578     2.1617        11.847         11.817       0.4907         13.687
+   B64_k4          0.0086     0.0086        12.128         12.128       0.9973         12.151
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.4260     2.2280        11.839         11.775       0.2255         14.943
+   B128_k4         0.0092     0.0092        12.065         12.065       0.9942         12.093
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         2.8051     2.2846        11.929         11.762       0.0429         15.821
+   B256_k4         0.0106     0.0105        12.035         12.035       0.9867         12.088
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.transformer_layer.mlp.shared_experts.linear_fc1.gate_proj.weight | 1 tensors, 0.010 G weights | exps used 26, top-8 cover 0.9856, top-16 0.99989
+   H(exp) 2.613 | Huffman 2.647 -> 10.65 bits/weight (DFloat11) | H(exp|tensor) 2.613 | H(exp|row) 2.546 | H(sign+mant) 7.972 | H(16-bit) 10.543
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.1387     2.0624        11.934         11.910       0.7119         12.722
+   B32_k4          0.0086     0.0086        12.253         12.253       0.9986         12.287
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.3809     2.2348        11.887         11.840       0.4747         13.767
+   B64_k4          0.0096     0.0096        12.128         12.128       0.9967         12.154
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.6071     2.3510        11.897         11.815       0.2036         15.052
+   B128_k4         0.0106     0.0106        12.066         12.066       0.9929         12.099
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         2.8454     2.4283        11.942         11.808       0.0365         15.853
+   B256_k4         0.0116     0.0116        12.035         12.035       0.9847         12.096
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.transformer_layer.mlp.shared_experts.linear_fc1.up_proj.weight | 1 tensors, 0.010 G weights | exps used 28, top-8 cover 0.9863, top-16 0.99991
+   H(exp) 2.593 | Huffman 2.635 -> 10.63 bits/weight (DFloat11) | H(exp|tensor) 2.593 | H(exp|row) 2.544 | H(sign+mant) 7.972 | H(16-bit) 10.520
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.1270     2.0543        11.931         11.907       0.7133         12.715
+   B32_k4          0.0084     0.0084        12.253         12.253       0.9987         12.287
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.3556     2.2249        11.879         11.837       0.4773         13.754
+   B64_k4          0.0093     0.0093        12.128         12.128       0.9971         12.152
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.5620     2.3311        11.882         11.808       0.2076         15.032
+   B128_k4         0.0100     0.0100        12.066         12.066       0.9935         12.096
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         2.7799     2.3902        11.921         11.796       0.0391         15.840
+   B256_k4         0.0110     0.0110        12.035         12.035       0.9861         12.091
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.transformer_layer.mlp.shared_experts.linear_fc2.weight | 1 tensors, 0.010 G weights | exps used 28, top-8 cover 0.9854, top-16 0.99978
+   H(exp) 2.598 | Huffman 2.631 -> 10.63 bits/weight (DFloat11) | H(exp|tensor) 2.598 | H(exp|row) 2.587 | H(sign+mant) 7.972 | H(16-bit) 10.525
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.4537     2.3236        12.035         11.994       0.6788         12.887
+   B32_k4          0.0094     0.0094        12.253         12.253       0.9985         12.287
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.7831     2.5785        12.016         11.950       0.4195         14.043
+   B64_k4          0.0106     0.0106        12.128         12.128       0.9966         12.154
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         3.0006     2.7281        12.023         11.935       0.1628         15.256
+   B128_k4         0.0116     0.0116        12.066         12.066       0.9928         12.099
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         3.2233     2.7900        12.063         11.924       0.0251         15.909
+   B256_k4         0.0123     0.0123        12.035         12.035       0.9847         12.096
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.self_attention.linear_q_down_proj.weight | 6 tensors, 0.008 G weights | exps used 37, top-8 cover 0.8624, top-16 0.99570
+   H(exp) 3.186 | Huffman 3.226 -> 11.23 bits/weight (DFloat11) | H(exp|tensor) 2.734 | H(exp|row) 2.553 | H(sign+mant) 7.972 | H(16-bit) 11.117
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.2481     2.1432        11.969         11.936       0.6980         12.791
+   B32_k4          0.0098     0.0098        12.253         12.253       0.9984         12.287
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.6006     2.4027        11.957         11.894       0.4386         13.948
+   B64_k4          0.0113     0.0113        12.129         12.129       0.9964         12.155
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.8480     2.6048        11.974         11.896       0.1619         15.261
+   B128_k4         0.0122     0.0122        12.066         12.066       0.9921         12.102
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         3.0651     2.8148        12.012         11.932       0.0231         15.920
+   B256_k4         0.0143     0.0140        12.036         12.036       0.9824         12.105
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.mlp.router.weight | 23 tensors, 0.008 G weights | exps used 27, top-8 cover 0.9834, top-16 0.99987
+   H(exp) 2.638 | Huffman 2.673 -> 10.67 bits/weight (DFloat11) | H(exp|tensor) 2.587 | H(exp|row) 2.551 | H(sign+mant) 7.972 | H(16-bit) 10.571
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.1792     2.0977        11.947         11.921       0.7078         12.742
+   B32_k4          0.0094     0.0094        12.253         12.253       0.9985         12.287
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.4344     2.2807        11.904         11.855       0.4668         13.807
+   B64_k4          0.0102     0.0102        12.128         12.128       0.9966         12.154
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.6789     2.4064        11.920         11.833       0.1936         15.102
+   B128_k4         0.0112     0.0112        12.066         12.066       0.9925         12.100
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         2.9115     2.4853        11.963         11.827       0.0334         15.868
+   B256_k4         0.0120     0.0120        12.035         12.035       0.9841         12.099
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.self_attention.linear_kv_down_proj.weight | 6 tensors, 0.005 G weights | exps used 31, top-8 cover 0.9773, top-16 0.99979
+   H(exp) 2.740 | Huffman 2.779 -> 10.78 bits/weight (DFloat11) | H(exp|tensor) 2.640 | H(exp|row) 2.570 | H(sign+mant) 7.972 | H(16-bit) 10.675
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.3830     2.2451        12.013         11.968       0.6838         12.862
+   B32_k4          0.0112     0.0112        12.254         12.254       0.9982         12.289
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.7699     2.5049        12.011         11.927       0.4233         14.024
+   B64_k4          0.0130     0.0130        12.129         12.129       0.9958         12.157
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         3.0772     2.6901        12.047         11.923       0.1552         15.294
+   B128_k4         0.0146     0.0146        12.067         12.067       0.9907         12.107
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         3.3323     2.8016        12.098         11.928       0.0217         15.927
+   B256_k4         0.0156     0.0155        12.036         12.036       0.9801         12.115
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.mixer.in_proj.weight.dt | 23 tensors, 0.004 G weights | exps used 28, top-8 cover 0.9805, top-16 0.99983
+   H(exp) 2.692 | Huffman 2.734 -> 10.73 bits/weight (DFloat11) | H(exp|tensor) 2.661 | H(exp|row) 2.548 | H(sign+mant) 7.972 | H(16-bit) 10.628
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.1755     2.0782        11.946         11.915       0.7086         12.738
+   B32_k4          0.0083     0.0083        12.253         12.253       0.9987         12.286
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.4613     2.2657        11.913         11.850       0.4643         13.819
+   B64_k4          0.0094     0.0094        12.128         12.128       0.9971         12.152
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.7541     2.3947        11.944         11.829       0.1936         15.102
+   B128_k4         0.0102     0.0102        12.066         12.066       0.9934         12.097
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         3.0887     2.4782        12.020         11.824       0.0290         15.890
+   B256_k4         0.0114     0.0114        12.035         12.035       0.9852         12.094
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.transformer_layer.mlp.fc1_latent_proj.weight | 1 tensors, 0.004 G weights | exps used 26, top-8 cover 0.9885, top-16 0.99992
+   H(exp) 2.548 | Huffman 2.597 -> 10.60 bits/weight (DFloat11) | H(exp|tensor) 2.548 | H(exp|row) 2.543 | H(sign+mant) 7.972 | H(16-bit) 10.465
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.1408     2.0888        11.935         11.918       0.7093         12.735
+   B32_k4          0.0073     0.0073        12.252         12.252       0.9988         12.286
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.2580     2.2074        11.848         11.831       0.4851         13.715
+   B64_k4          0.0077     0.0077        12.127         12.127       0.9976         12.150
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.3265     2.2399        11.807         11.779       0.2313         14.914
+   B128_k4         0.0079     0.0079        12.065         12.065       0.9950         12.090
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         2.4432     2.2447        11.813         11.750       0.0525         15.773
+   B256_k4         0.0082     0.0082        12.034         12.034       0.9895         12.077
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.transformer_layer.mlp.fc2_latent_proj.weight | 1 tensors, 0.004 G weights | exps used 27, top-8 cover 0.9846, top-16 0.99988
+   H(exp) 2.563 | Huffman 2.592 -> 10.59 bits/weight (DFloat11) | H(exp|tensor) 2.563 | H(exp|row) 2.551 | H(sign+mant) 7.972 | H(16-bit) 10.487
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.1885     2.0851        11.950         11.917       0.7065         12.749
+   B32_k4          0.0086     0.0086        12.253         12.253       0.9986         12.287
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.5688     2.3379        11.947         11.873       0.4459         13.911
+   B64_k4          0.0100     0.0100        12.128         12.128       0.9967         12.154
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.9055     2.5580        11.992         11.881       0.1616         15.262
+   B128_k4         0.0115     0.0115        12.066         12.066       0.9925         12.100
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         3.0689     2.7203        12.013         11.902       0.0203         15.933
+   B256_k4         0.0123     0.0123        12.035         12.035       0.9843         12.098
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.transformer_layer.self_attention.linear_q_up_proj.weight | 1 tensors, 0.003 G weights | exps used 26, top-8 cover 0.9792, top-16 0.99986
+   H(exp) 2.660 | Huffman 2.694 -> 10.69 bits/weight (DFloat11) | H(exp|tensor) 2.660 | H(exp|row) 2.530 | H(sign+mant) 7.972 | H(16-bit) 10.591
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.1148     2.0362        11.927         11.902       0.7142         12.710
+   B32_k4          0.0079     0.0079        12.253         12.253       0.9987         12.286
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.3876     2.2139        11.889         11.833       0.4754         13.764
+   B64_k4          0.0091     0.0091        12.128         12.128       0.9973         12.151
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.6770     2.3472        11.919         11.814       0.1960         15.090
+   B128_k4         0.0102     0.0102        12.066         12.066       0.9937         12.096
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         2.9528     2.4296        11.976         11.809       0.0323         15.874
+   B256_k4         0.0113     0.0113        12.035         12.035       0.9857         12.092
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.transformer_layer.self_attention.linear_kv_up_proj.weight | 1 tensors, 0.002 G weights | exps used 23, top-8 cover 0.9816, top-16 0.99984
+   H(exp) 2.640 | Huffman 2.686 -> 10.69 bits/weight (DFloat11) | H(exp|tensor) 2.640 | H(exp|row) 2.523 | H(sign+mant) 7.972 | H(16-bit) 10.572
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.2036     2.1208        11.955         11.929       0.7047         12.758
+   B32_k4          0.0093     0.0093        12.253         12.253       0.9984         12.288
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.4745     2.3151        11.917         11.866       0.4591         13.845
+   B64_k4          0.0110     0.0110        12.129         12.129       0.9965         12.155
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.7247     2.4501        11.934         11.847       0.1909         15.116
+   B128_k4         0.0120     0.0119        12.066         12.066       0.9926         12.100
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         2.9435     2.5275        11.973         11.840       0.0356         15.857
+   B256_k4         0.0127     0.0127        12.035         12.035       0.9841         12.099
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.transformer_layer.self_attention.linear_q_down_proj.weight | 1 tensors, 0.001 G weights | exps used 24, top-8 cover 0.9846, top-16 0.99986
+   H(exp) 2.568 | Huffman 2.597 -> 10.60 bits/weight (DFloat11) | H(exp|tensor) 2.568 | H(exp|row) 2.542 | H(sign+mant) 7.972 | H(16-bit) 10.493
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.1223     2.0317        11.929         11.900       0.7128         12.717
+   B32_k4          0.0086     0.0086        12.253         12.253       0.9987         12.286
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.4841     2.2785        11.920         11.854       0.4575         13.853
+   B64_k4          0.0095     0.0095        12.128         12.128       0.9969         12.153
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.7823     2.4862        11.953         11.858       0.1739         15.201
+   B128_k4         0.0118     0.0118        12.066         12.066       0.9931         12.098
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         2.9226     2.6337        11.966         11.874       0.0273         15.898
+   B256_k4         0.0122     0.0122        12.035         12.035       0.9851         12.095
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.transformer_layer.self_attention.linear_kv_down_proj.weight | 1 tensors, 0.001 G weights | exps used 23, top-8 cover 0.9848, top-16 0.99990
+   H(exp) 2.589 | Huffman 2.618 -> 10.62 bits/weight (DFloat11) | H(exp|tensor) 2.589 | H(exp|row) 2.544 | H(sign+mant) 7.972 | H(16-bit) 10.512
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.1609     2.0725        11.941         11.913       0.7098         12.732
+   B32_k4          0.0070     0.0070        12.252         12.252       0.9988         12.286
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.4449     2.2856        11.907         11.856       0.4608         13.837
+   B64_k4          0.0085     0.0085        12.128         12.128       0.9972         12.152
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.6621     2.4464        11.914         11.845       0.1841         15.150
+   B128_k4         0.0091     0.0091        12.065         12.065       0.9942         12.094
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         2.7972     2.5379        11.926         11.843       0.0292         15.889
+   B256_k4         0.0096     0.0096        12.034         12.034       0.9881         12.083
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.mixer.conv1d.weight.x | 23 tensors, 0.000 G weights | exps used 34, top-8 cover 0.9082, top-16 0.98634
+   H(exp) 3.316 | Huffman 3.337 -> 11.34 bits/weight (DFloat11) | H(exp|tensor) 3.285 | H(exp|row) 1.633 | H(sign+mant) 7.972 | H(16-bit) 11.241
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3         11.7620    10.0934        15.014         14.480       0.2702         14.930
+   B32_k4          2.6946     2.6120        13.112         13.086       0.8269         12.974
+   B32_k5          0.0003     0.0003        13.250         13.250       0.9999         13.282
+   B64_k3         13.3855    10.6015        15.408         14.517       0.1021         15.630
+   B64_k4          2.7349     2.6946        13.000         12.987       0.7074         13.311
+   B64_k5          0.0003     0.0003        13.125         13.125       0.9998         13.141
+   B128_k3        15.0680    10.8725        15.884         14.542       0.0353         15.894
+   B128_k4         2.7641     2.7376        12.947         12.939       0.5428         13.899
+   B128_k5         0.0003     0.0003        13.063         13.063       0.9997         13.071
+   B256_k3        16.7061    11.0046        16.377         14.553       0.0088         15.991
+   B256_k4         2.7896     2.7739        12.924         12.919       0.3553         14.614
+   B256_k5         0.0003     0.0003        13.031         13.031       0.9993         13.037
+
+== mtp.layers.#.transformer_layer.mlp.router.weight | 1 tensors, 0.000 G weights | exps used 24, top-8 cover 0.9847, top-16 0.99986
+   H(exp) 2.628 | Huffman 2.659 -> 10.66 bits/weight (DFloat11) | H(exp|tensor) 2.628 | H(exp|row) 2.543 | H(sign+mant) 7.971 | H(16-bit) 10.550
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.1188     2.0316        11.928         11.900       0.7136         12.713
+   B32_k4          0.0087     0.0087        12.253         12.253       0.9986         12.287
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.3615     2.2133        11.881         11.833       0.4795         13.743
+   B64_k4          0.0096     0.0096        12.128         12.128       0.9968         12.153
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.5757     2.3426        11.887         11.812       0.2139         15.001
+   B128_k4         0.0110     0.0110        12.066         12.066       0.9926         12.100
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         2.7864     2.4167        11.923         11.805       0.0417         15.827
+   B256_k4         0.0125     0.0125        12.035         12.035       0.9859         12.092
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.mixer.conv1d.bias.x | 23 tensors, 0.000 G weights | exps used 24, top-8 cover 0.9048, top-16 0.99838
+   H(exp) 3.336 | Huffman 3.369 -> 11.37 bits/weight (DFloat11) | H(exp|tensor) 3.222 | H(exp|row) 3.222 | H(sign+mant) 7.965 | H(16-bit) 11.231
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3         11.5086     8.1830        14.933         13.869       0.2690         14.936
+   B32_k4          0.0711     0.0679        12.273         12.272       0.9881         12.329
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3         14.1973     8.7105        15.668         13.912       0.0876         15.702
+   B64_k4          0.0923     0.0870        12.155         12.153       0.9721         12.252
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3        17.7140     9.9440        16.731         14.245       0.0149         15.996
+   B128_k4         0.1189     0.1125        12.101         12.099       0.9348         12.331
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3        20.9887    10.5331        17.748         14.402       0.0000         16.035
+   B256_k4         0.1454     0.1380        12.078         12.075       0.8397         12.676
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.mixer.conv1d.weight.B | 23 tensors, 0.000 G weights | exps used 30, top-8 cover 0.9227, top-16 0.99085
+   H(exp) 3.285 | Huffman 3.331 -> 11.33 bits/weight (DFloat11) | H(exp|tensor) 3.234 | H(exp|row) 1.605 | H(sign+mant) 7.970 | H(16-bit) 11.189
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3         10.9555     9.1064        14.756         14.164       0.2809         14.877
+   B32_k4          0.8502     0.7972        12.522         12.505       0.9293         12.564
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3         12.8184     9.6892        15.227         14.226       0.0897         15.692
+   B64_k4          0.9023     0.8704        12.414         12.404       0.8689         12.665
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3        14.7684     9.9885        15.788         14.259       0.0231         15.955
+   B128_k4         0.9617     0.9214        12.370         12.357       0.7772         12.962
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3        16.5092    10.1127        16.314         14.267       0.0027         16.022
+   B256_k4         0.9904     0.9490        12.348         12.335       0.6603         13.394
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.mixer.conv1d.weight.C | 23 tensors, 0.000 G weights | exps used 28, top-8 cover 0.8901, top-16 0.99108
+   H(exp) 3.458 | Huffman 3.481 -> 11.48 bits/weight (DFloat11) | H(exp|tensor) 3.404 | H(exp|row) 1.608 | H(sign+mant) 7.969 | H(16-bit) 11.364
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3         17.2703    13.5657        16.776         15.591       0.1430         15.566
+   B32_k4          0.8747     0.8067        12.530         12.508       0.9307         12.558
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3         19.3795    14.3555        17.326         15.719       0.0312         15.984
+   B64_k4          0.9490     0.8970        12.429         12.412       0.8675         12.671
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3        21.5502    14.7058        17.959         15.768       0.0054         16.043
+   B128_k4         1.0010     0.9702        12.383         12.373       0.7663         13.005
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3        23.1106    14.8639        18.427         15.788       0.0000         16.035
+   B256_k4         1.0211     0.9935        12.358         12.349       0.6359         13.492
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.mixer.norm.weight | 23 tensors, 0.000 G weights | exps used 19, top-8 cover 0.9984, top-16 0.99994
+   H(exp) 2.087 | Huffman 2.126 -> 10.13 bits/weight (DFloat11) | H(exp|tensor) 1.587 | H(exp|row) 1.587 | H(sign+mant) 6.964 | H(16-bit) 8.957
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.0966     0.0913        11.281         11.279       0.9813         11.375
+   B32_k4          0.0032     0.0032        12.251         12.251       1.0000         12.281
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.1115     0.1019        11.161         11.158       0.9640         11.321
+   B64_k4          0.0032     0.0032        12.126         12.126       1.0000         12.141
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         0.1242     0.1115        11.102         11.098       0.9375         11.383
+   B128_k4         0.0032     0.0032        12.064         12.064       0.9986         12.076
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         0.1412     0.1168        11.076         11.069       0.9076         11.497
+   B256_k4         0.0053     0.0053        12.033         12.033       0.9973         12.046
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.mixer.in_proj.layer_norm_weight | 23 tensors, 0.000 G weights | exps used 11, top-8 cover 1.0000, top-16 1.00000
+   H(exp) 1.499 | Huffman 1.696 -> 9.70 bits/weight (DFloat11) | H(exp|tensor) 0.725 | H(exp|row) 0.725 | H(sign+mant) 6.942 | H(16-bit) 8.021
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.0032     0.0032        11.251         11.251       0.9995         11.284
+   B32_k4          0.0000     0.0000        12.250         12.250       1.0000         12.281
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.0032     0.0032        11.126         11.126       0.9990         11.146
+   B64_k4          0.0000     0.0000        12.125         12.125       1.0000         12.141
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         0.0032     0.0032        11.064         11.064       0.9979         11.081
+   B128_k4         0.0000     0.0000        12.062         12.062       1.0000         12.070
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         0.0051     0.0051        11.033         11.033       0.9957         11.057
+   B256_k4         0.0000     0.0000        12.031         12.031       1.0000         12.035
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.pre_mlp_layernorm.weight | 23 tensors, 0.000 G weights | exps used 16, top-8 cover 0.9998, top-16 1.00000
+   H(exp) 1.463 | Huffman 1.581 -> 9.58 bits/weight (DFloat11) | H(exp|tensor) 0.613 | H(exp|row) 0.613 | H(sign+mant) 6.840 | H(16-bit) 7.699
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.0226     0.0226        11.257         11.257       0.9943         11.310
+   B32_k4          0.0000     0.0000        12.250         12.250       1.0000         12.281
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.0243     0.0243        11.133         11.133       0.9886         11.198
+   B64_k4          0.0000     0.0000        12.125         12.125       1.0000         12.141
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         0.0243     0.0243        11.070         11.070       0.9772         11.184
+   B128_k4         0.0000     0.0000        12.062         12.062       1.0000         12.070
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         0.0255     0.0255        11.039         11.039       0.9522         11.274
+   B256_k4         0.0000     0.0000        12.031         12.031       1.0000         12.035
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.mlp.fc1_latent_norm.weight | 23 tensors, 0.000 G weights | exps used 1, top-8 cover 1.0000, top-16 1.00000
+   H(exp) -0.000 | Huffman 1.000 -> 9.00 bits/weight (DFloat11) | H(exp|tensor) 0.000 | H(exp|row) 0.000 | H(sign+mant) 5.067 | H(16-bit) 5.067
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.0000     0.0000        11.250         11.250       1.0000         11.281
+   B32_k4          0.0000     0.0000        12.250         12.250       1.0000         12.281
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.0000     0.0000        11.125         11.125       1.0000         11.141
+   B64_k4          0.0000     0.0000        12.125         12.125       1.0000         12.141
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         0.0000     0.0000        11.062         11.062       1.0000         11.070
+   B128_k4         0.0000     0.0000        12.062         12.062       1.0000         12.070
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         0.0000     0.0000        11.031         11.031       1.0000         11.035
+   B256_k4         0.0000     0.0000        12.031         12.031       1.0000         12.035
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.mlp.fc2_latent_norm.weight | 23 tensors, 0.000 G weights | exps used 10, top-8 cover 0.9883, top-16 1.00000
+   H(exp) 2.797 | Huffman 2.858 -> 10.86 bits/weight (DFloat11) | H(exp|tensor) 0.187 | H(exp|row) 0.187 | H(sign+mant) 6.871 | H(16-bit) 9.001
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.0000     0.0000        11.250         11.250       1.0000         11.281
+   B32_k4          0.0000     0.0000        12.250         12.250       1.0000         12.281
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.0000     0.0000        11.125         11.125       1.0000         11.141
+   B64_k4          0.0000     0.0000        12.125         12.125       1.0000         12.141
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         0.0000     0.0000        11.062         11.062       1.0000         11.070
+   B128_k4         0.0000     0.0000        12.062         12.062       1.0000         12.070
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         0.0000     0.0000        11.031         11.031       1.0000         11.035
+   B256_k4         0.0000     0.0000        12.031         12.031       1.0000         12.035
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.mixer.conv1d.bias.B | 23 tensors, 0.000 G weights | exps used 50, top-8 cover 0.8888, top-16 0.97839
+   H(exp) 3.504 | Huffman 3.517 -> 11.52 bits/weight (DFloat11) | H(exp|tensor) 3.369 | H(exp|row) 3.369 | H(sign+mant) 7.965 | H(16-bit) 11.227
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3         17.4380    11.4810        16.830         14.924       0.1359         15.602
+   B32_k4          2.1399     2.1399        12.935         12.935       0.7296         13.363
+   B32_k5          0.6496     0.6411        13.458         13.455       0.8546         13.717
+   B64_k3         20.2531    12.1094        17.606         15.000       0.0299         15.991
+   B64_k4          2.1697     2.1654        12.819         12.818       0.6277         13.630
+   B64_k5          0.6751     0.6666        13.341         13.338       0.7717         13.825
+   B128_k3        23.4205    12.5000        18.557         15.062       0.0054         16.043
+   B128_k4         2.1824     2.1782        12.761         12.760       0.4946         14.092
+   B128_k5         0.6793     0.6709        13.280         13.277       0.6304         14.179
+   B256_k3        26.5752    13.9861        19.535         15.507       0.0000         16.035
+   B256_k4         2.2206     2.2079        12.742         12.738       0.2717         14.948
+   B256_k5         0.6878     0.6878        13.251         13.251       0.4130         14.796
+
+== model.decoder.layers.#.mixer.conv1d.bias.C | 23 tensors, 0.000 G weights | exps used 49, top-8 cover 0.9323, top-16 0.97762
+   H(exp) 3.271 | Huffman 3.323 -> 11.32 bits/weight (DFloat11) | H(exp|tensor) 3.181 | H(exp|row) 3.181 | H(sign+mant) 7.966 | H(16-bit) 10.989
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          9.9864     8.0630        14.446         13.830       0.2405         15.079
+   B32_k4          2.1442     2.1399        12.936         12.935       0.7242         13.385
+   B32_k5          0.6496     0.6496        13.458         13.458       0.8573         13.709
+   B64_k3         11.5829     8.5386        14.832         13.857       0.0707         15.787
+   B64_k4          2.1782     2.1739        12.822         12.821       0.6196         13.662
+   B64_k5          0.6793     0.6666        13.342         13.338       0.7690         13.834
+   B128_k3        13.2261     8.7551        15.295         13.864       0.0054         16.043
+   B128_k4         2.2164     2.2121        12.772         12.770       0.4891         14.114
+   B128_k5         0.6921     0.6836        13.284         13.281       0.6359         14.163
+   B256_k3        15.6547     9.5279        16.041         14.080       0.0000         16.035
+   B256_k4         2.2631     2.2376        12.755         12.747       0.2826         14.905
+   B256_k5         0.7218     0.7091        13.262         13.258       0.4239         14.763
+
+== model.decoder.layers.#.input_layernorm.weight | 6 tensors, 0.000 G weights | exps used 18, top-8 cover 0.9986, top-16 0.99988
+   H(exp) 1.824 | Huffman 1.858 -> 9.86 bits/weight (DFloat11) | H(exp|tensor) 0.653 | H(exp|row) 0.653 | H(sign+mant) 6.976 | H(16-bit) 8.561
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.0372     0.0372        11.262         11.262       0.9881         11.341
+   B32_k4          0.0062     0.0062        12.252         12.252       0.9980         12.289
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.0372     0.0372        11.137         11.137       0.9762         11.260
+   B64_k4          0.0062     0.0062        12.127         12.127       0.9960         12.156
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         0.0372     0.0372        11.074         11.074       0.9524         11.308
+   B128_k4         0.0062     0.0062        12.064         12.064       0.9921         12.102
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         0.0391     0.0391        11.044         11.044       0.9000         11.535
+   B256_k4         0.0065     0.0065        12.033         12.033       0.9833         12.102
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.self_attention.q_layernorm.weight | 6 tensors, 0.000 G weights | exps used 13, top-8 cover 0.9977, top-16 1.00000
+   H(exp) 2.538 | Huffman 2.628 -> 10.63 bits/weight (DFloat11) | H(exp|tensor) 0.262 | H(exp|row) 0.262 | H(sign+mant) 6.438 | H(16-bit) 7.609
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.0000     0.0000        11.250         11.250       1.0000         11.281
+   B32_k4          0.0000     0.0000        12.250         12.250       1.0000         12.281
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.0000     0.0000        11.125         11.125       1.0000         11.141
+   B64_k4          0.0000     0.0000        12.125         12.125       1.0000         12.141
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         0.0000     0.0000        11.062         11.062       1.0000         11.070
+   B128_k4         0.0000     0.0000        12.062         12.062       1.0000         12.070
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         0.0000     0.0000        11.031         11.031       1.0000         11.035
+   B256_k4         0.0000     0.0000        12.031         12.031       1.0000         12.035
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.final_norm.weight | 1 tensors, 0.000 G weights | exps used 4, top-8 cover 1.0000, top-16 1.00000
+   H(exp) 0.081 | Huffman 1.010 -> 9.01 bits/weight (DFloat11) | H(exp|tensor) 0.081 | H(exp|row) 0.081 | H(sign+mant) 5.362 | H(16-bit) 5.388
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.0000     0.0000        11.250         11.250       1.0000         11.281
+   B32_k4          0.0000     0.0000        12.250         12.250       1.0000         12.281
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.0000     0.0000        11.125         11.125       1.0000         11.141
+   B64_k4          0.0000     0.0000        12.125         12.125       1.0000         12.141
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         0.0000     0.0000        11.062         11.062       1.0000         11.070
+   B128_k4         0.0000     0.0000        12.062         12.062       1.0000         12.070
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         0.0000     0.0000        11.031         11.031       1.0000         11.035
+   B256_k4         0.0000     0.0000        12.031         12.031       1.0000         12.035
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.enorm.weight | 1 tensors, 0.000 G weights | exps used 3, top-8 cover 1.0000, top-16 1.00000
+   H(exp) 0.064 | Huffman 1.007 -> 9.01 bits/weight (DFloat11) | H(exp|tensor) 0.064 | H(exp|row) 0.064 | H(sign+mant) 5.226 | H(16-bit) 5.232
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.0000     0.0000        11.250         11.250       1.0000         11.281
+   B32_k4          0.0000     0.0000        12.250         12.250       1.0000         12.281
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.0000     0.0000        11.125         11.125       1.0000         11.141
+   B64_k4          0.0000     0.0000        12.125         12.125       1.0000         12.141
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         0.0000     0.0000        11.062         11.062       1.0000         11.070
+   B128_k4         0.0000     0.0000        12.062         12.062       1.0000         12.070
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         0.0000     0.0000        11.031         11.031       1.0000         11.035
+   B256_k4         0.0000     0.0000        12.031         12.031       1.0000         12.035
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.final_layernorm.weight | 1 tensors, 0.000 G weights | exps used 5, top-8 cover 1.0000, top-16 1.00000
+   H(exp) 0.329 | Huffman 1.060 -> 9.06 bits/weight (DFloat11) | H(exp|tensor) 0.329 | H(exp|row) 0.329 | H(sign+mant) 6.176 | H(16-bit) 6.195
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.1116     0.1116        11.286         11.286       0.9643         11.460
+   B32_k4          0.0000     0.0000        12.250         12.250       1.0000         12.281
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.1116     0.1116        11.161         11.161       0.9286         11.498
+   B64_k4          0.0000     0.0000        12.125         12.125       1.0000         12.141
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         0.1116     0.1116        11.098         11.098       0.8571         11.785
+   B128_k4         0.0000     0.0000        12.062         12.062       1.0000         12.070
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         0.1172     0.1172        11.069         11.069       0.7000         12.535
+   B256_k4         0.0000     0.0000        12.031         12.031       1.0000         12.035
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.hnorm.weight | 1 tensors, 0.000 G weights | exps used 3, top-8 cover 1.0000, top-16 1.00000
+   H(exp) 0.136 | Huffman 1.017 -> 9.02 bits/weight (DFloat11) | H(exp|tensor) 0.136 | H(exp|row) 0.136 | H(sign+mant) 5.488 | H(16-bit) 5.536
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.0000     0.0000        11.250         11.250       1.0000         11.281
+   B32_k4          0.0000     0.0000        12.250         12.250       1.0000         12.281
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.0000     0.0000        11.125         11.125       1.0000         11.141
+   B64_k4          0.0000     0.0000        12.125         12.125       1.0000         12.141
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         0.0000     0.0000        11.062         11.062       1.0000         11.070
+   B128_k4         0.0000     0.0000        12.062         12.062       1.0000         12.070
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         0.0000     0.0000        11.031         11.031       1.0000         11.035
+   B256_k4         0.0000     0.0000        12.031         12.031       1.0000         12.035
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.transformer_layer.input_layernorm.weight | 1 tensors, 0.000 G weights | exps used 4, top-8 cover 1.0000, top-16 1.00000
+   H(exp) 0.644 | Huffman 1.161 -> 9.16 bits/weight (DFloat11) | H(exp|tensor) 0.644 | H(exp|row) 0.644 | H(sign+mant) 6.515 | H(16-bit) 6.545
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.0372     0.0372        11.262         11.262       0.9881         11.341
+   B32_k4          0.0000     0.0000        12.250         12.250       1.0000         12.281
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.0372     0.0372        11.137         11.137       0.9762         11.260
+   B64_k4          0.0000     0.0000        12.125         12.125       1.0000         12.141
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         0.0372     0.0372        11.074         11.074       0.9524         11.308
+   B128_k4         0.0000     0.0000        12.062         12.062       1.0000         12.070
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         0.0391     0.0391        11.044         11.044       0.9000         11.535
+   B256_k4         0.0000     0.0000        12.031         12.031       1.0000         12.035
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.transformer_layer.pre_mlp_layernorm.weight | 1 tensors, 0.000 G weights | exps used 4, top-8 cover 1.0000, top-16 1.00000
+   H(exp) 0.138 | Huffman 1.019 -> 9.02 bits/weight (DFloat11) | H(exp|tensor) 0.138 | H(exp|row) 0.138 | H(sign+mant) 5.626 | H(16-bit) 5.641
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.0000     0.0000        11.250         11.250       1.0000         11.281
+   B32_k4          0.0000     0.0000        12.250         12.250       1.0000         12.281
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.0000     0.0000        11.125         11.125       1.0000         11.141
+   B64_k4          0.0000     0.0000        12.125         12.125       1.0000         12.141
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         0.0000     0.0000        11.062         11.062       1.0000         11.070
+   B128_k4         0.0000     0.0000        12.062         12.062       1.0000         12.070
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         0.0000     0.0000        11.031         11.031       1.0000         11.035
+   B256_k4         0.0000     0.0000        12.031         12.031       1.0000         12.035
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.self_attention.kv_layernorm.weight | 6 tensors, 0.000 G weights | exps used 8, top-8 cover 1.0000, top-16 1.00000
+   H(exp) 2.265 | Huffman 2.318 -> 10.32 bits/weight (DFloat11) | H(exp|tensor) 0.416 | H(exp|row) 0.416 | H(sign+mant) 5.962 | H(16-bit) 7.059
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.0000     0.0000        11.250         11.250       1.0000         11.281
+   B32_k4          0.0000     0.0000        12.250         12.250       1.0000         12.281
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.0000     0.0000        11.125         11.125       1.0000         11.141
+   B64_k4          0.0000     0.0000        12.125         12.125       1.0000         12.141
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         0.0000     0.0000        11.062         11.062       1.0000         11.070
+   B128_k4         0.0000     0.0000        12.062         12.062       1.0000         12.070
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         0.0000     0.0000        11.031         11.031       1.0000         11.035
+   B256_k4         0.0000     0.0000        12.031         12.031       1.0000         12.035
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== model.decoder.layers.#.mixer.A_log | 23 tensors, 0.000 G weights | exps used 12, top-8 cover 0.9891, top-16 1.00000
+   H(exp) 2.398 | Huffman 2.434 -> 10.43 bits/weight (DFloat11) | H(exp|tensor) 2.163 | H(exp|row) 2.163 | H(sign+mant) 7.830 | H(16-bit) 9.428
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          1.2228     1.2228        11.641         11.641       0.8696         11.933
+   B32_k4          0.0000     0.0000        12.250         12.250       1.0000         12.281
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          1.3587     1.2908        11.560         11.538       0.6522         12.880
+   B64_k4          0.0000     0.0000        12.125         12.125       1.0000         12.141
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+
+== model.decoder.layers.#.mixer.D | 23 tensors, 0.000 G weights | exps used 20, top-8 cover 0.7969, top-16 0.99253
+   H(exp) 3.458 | Huffman 3.489 -> 11.49 bits/weight (DFloat11) | H(exp|tensor) 2.747 | H(exp|row) 2.747 | H(sign+mant) 7.435 | H(16-bit) 9.532
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3         17.7989    14.6060        16.946         15.924       0.4130         14.216
+   B32_k4          0.6114     0.5435        12.446         12.424       0.9565         12.455
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3         22.4185    16.4402        18.299         16.386       0.2609         14.836
+   B64_k4          0.7473     0.7473        12.364         12.364       0.9130         12.488
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+
+== model.decoder.layers.#.mixer.dt_bias | 23 tensors, 0.000 G weights | exps used 5, top-8 cover 1.0000, top-16 1.00000
+   H(exp) 1.129 | Huffman 1.432 -> 9.43 bits/weight (DFloat11) | H(exp|tensor) 1.056 | H(exp|row) 1.056 | H(sign+mant) 6.847 | H(16-bit) 7.660
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.0000     0.0000        11.250         11.250       1.0000         11.281
+   B32_k4          0.0000     0.0000        12.250         12.250       1.0000         12.281
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.0000     0.0000        11.125         11.125       1.0000         11.141
+   B64_k4          0.0000     0.0000        12.125         12.125       1.0000         12.141
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+
+== mtp.layers.#.transformer_layer.mlp.fc1_latent_norm.weight | 1 tensors, 0.000 G weights | exps used 1, top-8 cover 1.0000, top-16 1.00000
+   H(exp) -0.000 | Huffman 1.000 -> 9.00 bits/weight (DFloat11) | H(exp|tensor) 0.000 | H(exp|row) 0.000 | H(sign+mant) 4.098 | H(16-bit) 4.098
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.0000     0.0000        11.250         11.250       1.0000         11.281
+   B32_k4          0.0000     0.0000        12.250         12.250       1.0000         12.281
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.0000     0.0000        11.125         11.125       1.0000         11.141
+   B64_k4          0.0000     0.0000        12.125         12.125       1.0000         12.141
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         0.0000     0.0000        11.062         11.062       1.0000         11.070
+   B128_k4         0.0000     0.0000        12.062         12.062       1.0000         12.070
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         0.0000     0.0000        11.031         11.031       1.0000         11.035
+   B256_k4         0.0000     0.0000        12.031         12.031       1.0000         12.035
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.transformer_layer.mlp.fc2_latent_norm.weight | 1 tensors, 0.000 G weights | exps used 3, top-8 cover 1.0000, top-16 1.00000
+   H(exp) 0.212 | Huffman 1.029 -> 9.03 bits/weight (DFloat11) | H(exp|tensor) 0.212 | H(exp|row) 0.212 | H(sign+mant) 6.387 | H(16-bit) 6.479
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.0000     0.0000        11.250         11.250       1.0000         11.281
+   B32_k4          0.0000     0.0000        12.250         12.250       1.0000         12.281
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.0000     0.0000        11.125         11.125       1.0000         11.141
+   B64_k4          0.0000     0.0000        12.125         12.125       1.0000         12.141
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         0.0000     0.0000        11.062         11.062       1.0000         11.070
+   B128_k4         0.0000     0.0000        12.062         12.062       1.0000         12.070
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         0.0000     0.0000        11.031         11.031       1.0000         11.035
+   B256_k4         0.0000     0.0000        12.031         12.031       1.0000         12.035
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.transformer_layer.self_attention.q_layernorm.weight | 1 tensors, 0.000 G weights | exps used 5, top-8 cover 1.0000, top-16 1.00000
+   H(exp) 0.431 | Huffman 1.094 -> 9.09 bits/weight (DFloat11) | H(exp|tensor) 0.431 | H(exp|row) 0.431 | H(sign+mant) 6.168 | H(16-bit) 6.217
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.0000     0.0000        11.250         11.250       1.0000         11.281
+   B32_k4          0.0000     0.0000        12.250         12.250       1.0000         12.281
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.0000     0.0000        11.125         11.125       1.0000         11.141
+   B64_k4          0.0000     0.0000        12.125         12.125       1.0000         12.141
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         0.0000     0.0000        11.062         11.062       1.0000         11.070
+   B128_k4         0.0000     0.0000        12.062         12.062       1.0000         12.070
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         0.0000     0.0000        11.031         11.031       1.0000         11.035
+   B256_k4         0.0000     0.0000        12.031         12.031       1.0000         12.035
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== mtp.layers.#.transformer_layer.self_attention.kv_layernorm.weight | 1 tensors, 0.000 G weights | exps used 3, top-8 cover 1.0000, top-16 1.00000
+   H(exp) 0.834 | Huffman 1.246 -> 9.25 bits/weight (DFloat11) | H(exp|tensor) 0.834 | H(exp|row) 0.834 | H(sign+mant) 5.928 | H(16-bit) 5.956
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          0.0000     0.0000        11.250         11.250       1.0000         11.281
+   B32_k4          0.0000     0.0000        12.250         12.250       1.0000         12.281
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          0.0000     0.0000        11.125         11.125       1.0000         11.141
+   B64_k4          0.0000     0.0000        12.125         12.125       1.0000         12.141
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         0.0000     0.0000        11.062         11.062       1.0000         11.070
+   B128_k4         0.0000     0.0000        12.062         12.062       1.0000         12.070
+   B128_k5         0.0000     0.0000        13.062         13.062       1.0000         13.070
+   B256_k3         0.0000     0.0000        11.031         11.031       1.0000         11.035
+   B256_k4         0.0000     0.0000        12.031         12.031       1.0000         12.035
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== ALL ROUTED EXPERTS | 9216 tensors, 22.989 G weights | exps used 45, top-8 cover 0.9866, top-16 0.99936
+   H(exp) 2.560 | Huffman 2.608 -> 10.61 bits/weight (DFloat11) | H(exp|tensor) 2.552 | H(exp|row) 2.539 | H(sign+mant) 7.972 | H(16-bit) 10.480
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.0507     2.0009        11.906         11.890       0.7225         12.669
+   B32_k4          0.0272     0.0270        12.259         12.259       0.9970         12.293
+   B32_k5          0.0000     0.0000        13.250         13.250       1.0000         13.281
+   B64_k3          2.2215     2.1000        11.836         11.797       0.5015         13.633
+   B64_k4          0.0281     0.0278        12.134         12.134       0.9950         12.161
+   B64_k5          0.0000     0.0000        13.125         13.125       1.0000         13.141
+   B128_k3         2.4796     2.1699        11.856         11.757       0.2301         14.920
+   B128_k4         0.0309     0.0304        12.072         12.072       0.9909         12.107
+   B128_k5         0.0000     0.0000        13.063         13.063       1.0000         13.070
+   B256_k3         2.8452     2.2102        11.942         11.739       0.0454         15.808
+   B256_k4         0.0357     0.0335        12.043         12.042       0.9819         12.108
+   B256_k5         0.0000     0.0000        13.031         13.031       1.0000         13.035
+
+== ALL NON-EXPERT BF16 | 670 tensors, 3.312 G weights | exps used 75, top-8 cover 0.9465, top-16 0.98835
+   H(exp) 3.157 | Huffman 3.190 -> 11.19 bits/weight (DFloat11) | H(exp|tensor) 2.564 | H(exp|row) 2.416 | H(sign+mant) 7.973 | H(16-bit) 11.090
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.2549     2.1751        11.972         11.946       0.7034         12.764
+   B32_k4          0.2930     0.2910        12.344         12.343       0.9472         12.492
+   B32_k5          0.0004     0.0004        13.250         13.250       0.9999         13.281
+   B64_k3          2.4453     2.3044        11.908         11.862       0.5072         13.604
+   B64_k4          0.2994     0.2959        12.221         12.220       0.9204         12.459
+   B64_k5          0.0005     0.0005        13.125         13.125       0.9999         13.141
+   B128_k3         2.6466     2.3909        11.909         11.828       0.2894         14.623
+   B128_k4         0.3053     0.3001        12.160         12.159       0.8908         12.507
+   B128_k5         0.0005     0.0005        13.063         13.063       0.9997         13.071
+   B256_k3         2.9335     2.4934        11.970         11.829       0.1350         15.360
+   B256_k4         0.3449     0.3343        12.142         12.138       0.8662         12.570
+   B256_k5         0.0007     0.0007        13.031         13.031       0.9992         13.038
+
+== WHOLE MODEL | 9886 tensors, 26.300 G weights | exps used 75, top-8 cover 0.9815, top-16 0.99797
+   H(exp) 2.685 | Huffman 2.707 -> 10.71 bits/weight (DFloat11) | H(exp|tensor) 2.553 | H(exp|row) 2.523 | H(sign+mant) 7.972 | H(16-bit) 10.610
+   block scheme      esc%top   esc%best  bits(esc,top) bits(esc,best) fit(2^k win) bits(fallback)
+   B32_k3          2.0764     2.0228        11.914         11.897       0.7201         12.681
+   B32_k4          0.0607     0.0603        12.269         12.269       0.9907         12.318
+   B32_k5          0.0001     0.0001        13.250         13.250       1.0000         13.281
+   B64_k3          2.2497     2.1257        11.845         11.805       0.5022         13.630
+   B64_k4          0.0622     0.0616        12.145         12.145       0.9856         12.198
+   B64_k5          0.0001     0.0001        13.125         13.125       1.0000         13.141
+   B128_k3         2.5006     2.1978        11.863         11.766       0.2376         14.882
+   B128_k4         0.0654     0.0644        12.083         12.083       0.9783         12.157
+   B128_k5         0.0001     0.0001        13.063         13.063       1.0000         13.070
+   B256_k3         2.8563     2.2458        11.945         11.750       0.0567         15.752
+   B256_k4         0.0746     0.0713        12.055         12.054       0.9673         12.166
+   B256_k5         0.0001     0.0001        13.031         13.031       0.9999         13.035
+
+==== B. DECODE-IN-MATMUL BENCHMARK on layer 27 experts, projections ['linear_fc2']
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 987, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 266, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/eka_df11_analysis.py", line 238, in run
+    bench(names, files)
+  File "/root/eka_df11_analysis.py", line 344, in bench
+    w13 = torch.stack([torch.cat(load([projs[p][i] for p in sorted(up)]), 0) for i in range(E)])
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/eka_df11_analysis.py", line 344, in <listcomp>
+    w13 = torch.stack([torch.cat(load([projs[p][i] for p in sorted(up)]), 0) for i in range(E)])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: torch.cat(): expected a non-empty list of Tensors
+Stopping app - uncaught exception raised locally: ValueError('torch.cat(): expected a non-empty list of Tensors').
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ <repo>\scripts\eka_df11_analysis.p │
+│ y:403 in main                                                               │
+│                                                                             │
+│   402 def main():                                                           │
+│ > 403 │   run.remote()                                                      │
+│   404                                                                       │
+│                                                                             │
+│ <home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\mo │
+│ dal\_object.py:49 in wrapped                                                │
+│                                                                             │
+│    48 │   │   await self.hydrate()                                          │
+│ >  49 │   │   return await method(self, *args, **kwargs)                    │
+│    50                                                                       │
+│                                                                             │
+│ <home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\mo │
+│ dal\_functions.py:2115 in remote                                            │
+│                                                                             │
+│   2114 │   │                                                                │
+│ > 2115 │   │   return await self._call_function(args, kwargs)               │
+│   2116                                                                      │
+│                                                                             │
+│ <home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\mo │
+│ dal\_functions.py:2050 in _call_function                                    │
+│                                                                             │
+│   2049 │   │                                                                │
+│ > 2050 │   │   return await invocation.run_function()                       │
+│   2051                                                                      │
+│                                                                             │
+│ <home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\mo │
+│ dal\_functions.py:527 in run_function                                       │
+│                                                                             │
+│    526 │   │   │   # No more retries left.                                  │
+│ >  527 │   │   │   return await _process_result(                            │
+│    528 │   │   │   │   await_response.output.result, await_response.output. │
+│                                                                             │
+│ <home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\mo │
+│ dal\_utils\function_utils.py:572 in _process_result                         │
+│                                                                             │
+│   571 │   │   │                                                             │
+│ > 572 │   │   │   raise exc_with_hints(exc)                                 │
+│   573                                                                       │
+│                                                                             │
+│     ...Remote call to Modal Function (ta-01MA17PF7KB1ET3FMPT38P89XR)...     │
+│                                                                             │
+│ /root/eka_df11_analysis.py:238 in run                                       │
+│                                                                             │
+│ > 238 bench(names, files)                                                   │
+│                                                                             │
+│                                                                             │
+│ /root/eka_df11_analysis.py:344 in bench                                     │
+│                                                                             │
+│ > 344 w13 = torch.stack([torch.cat(load([projs[p][i] for p in sorted(up)]), │
+│                                                                             │
+│                                                                             │
+│ /root/eka_df11_analysis.py:344 in <listcomp>                                │
+│                                                                             │
+│ > 344 w13 = torch.stack([torch.cat(load([projs[p][i] for p in sorted(up)]), │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+ValueError: torch.cat(): expected a non-empty list of Tensors

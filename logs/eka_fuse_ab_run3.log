@@ -1,0 +1,154 @@
+﻿<home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+https://modal.com/apps/<redacted>
+✓ Created objects.
+├── ✓ Uploaded 
+│   <repo>\scripts\eka_fuse_ab.py
+├── ✓ Uploaded 
+│   <repo>\scripts\eka_fused\eka_df11_
+│   kernels.py
+├── ✓ Uploaded 
+│   <repo>\scripts\eka_fused\eka_v1.py
+├── ✓ Created Function _bake.
+└── ✓ Created Function run.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+vllm 0.31.0 at /usr/local/lib/python3.11/site-packages/vllm/__init__.py
+1. registry.py
+  PASS  EkaV1ForCausalLM is a supported architecture
+  PASS  vllm.model_executor.models.eka_v1 imports
+  PASS  EkaV1ForCausalLM is a hybrid (Mamba) model
+  PASS  EkaV1ForCausalLM supports pipeline parallel
+2. config.py
+  PASS  MODELS_CONFIG_MAP['EkaV1ForCausalLM'] is EkaV1ForCausalLMConfig
+  PASS  missing mamba_chunk_size defaults to 128
+  PASS  an explicit mamba_chunk_size is kept
+3. model_arch_config_convertor.py
+  PASS  eka_v1 has its own arch config convertor
+  PASS  eka_v1 with kv_lora_rank uses MLA
+  PASS  eka_v1 without kv_lora_rank does not
+  PASS  unrelated models are unchanged
+4. kernel fixes (vllm-v0.31.0-eka-kernels.patch)
+  PASS  FusedMoEConfig has apply_router_weight_on_activation
+  PASS  only the Triton experts claim router-weight-on-activation
+  PASS  causal_conv1d uses the Megatron fp32 FMA / fast-math SiLU
+  PASS  SSD chunk-cumsum autotune has no BLOCK_SIZE_H=2 (got [4, 8, 16, 32, 64])
+
+ALL PASSED
+name, memory.total [MiB]
+NVIDIA H100 80GB HBM3, 81559 MiB
+
+prompt token lengths: [1233, 1328, 1289, 1249, 1267, 1206, 1390, 1286]
+
+====================================================================================================
+V0_base  env={} args=[] file=stock
+  | (EngineCore pid=73) INFO 12-17 06:01:15 [cuda.py:526] Using FLASH_ATTN_MLA attention backend out of potential backends: ['FLASH_ATTN_MLA', 'FLASHMLA', 'TRITON_MLA'].
+  | (EngineCore pid=73) WARNING 12-17 06:03:09 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+  | (EngineCore pid=73) INFO 12-17 06:03:24 [gpu_worker.py:692] Available KV cache memory: 21.11 GiB
+  | (EngineCore pid=73) WARNING 12-17 06:03:24 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+  | (EngineCore pid=73) INFO 12-17 06:03:24 [kv_cache_utils.py:2464] GPU KV cache size: 2,698,444 tokens, Maximum concurrency for 12,288 tokens per request: 219.60x
+  server up in 190 s
+  greedy text vs V0: 32/32 identical, mean common prefix 100.0%
+  sample: 'Okay, so the user wants me to act as a book author and continue the book "Tacitus: The Histories" translated by W. Hamilton Fyfe. The previous content provided '
+  TEACHER-FORCED top-1 agreement with V0's tokens: 0.9786 over 6400 positions
+  output tok/s 4733.6 | mean TPOT 20.67 ms | mean TTFT 1308 ms
+        0-1024   TPOT 20.81 ms  aggregate 4500 tok/s
+     1024-2048   TPOT 20.53 ms  aggregate 4803 tok/s
+     2048-3072   TPOT 20.66 ms  aggregate 4783 tok/s
+
+====================================================================================================
+V4_fuse_df11_mt1  env={'EKA_FUSE_MOE': '1', 'EKA_DF11': '1', 'EKA_DF11_MT': '1'} args=[] file=fused
+  | (EngineCore pid=533) INFO 12-17 06:06:16 [cuda.py:526] Using FLASH_ATTN_MLA attention backend out of potential backends: ['FLASH_ATTN_MLA', 'FLASHMLA', 'TRITON_MLA'].
+  | (EngineCore pid=533) INFO 12-17 06:06:25 [eka_v1.py:1287] EKA fusions: 23 MoE blocks fused (bf16 router=False)
+  | (EngineCore pid=533) INFO 12-17 06:07:36 [eka_v1.py:1251] EKA DF11: 23 MoE layers packed (12.1 bits/weight), 4936221 escapes clamped, 10.8 GiB freed, ext build 69 s, packing 2 s, MT=1 warps=8
+  | (EngineCore pid=533) WARNING 12-17 06:09:02 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+  | (EngineCore pid=533) INFO 12-17 06:09:10 [gpu_worker.py:692] Available KV cache memory: 31.2 GiB
+  | (EngineCore pid=533) WARNING 12-17 06:09:10 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+  | (EngineCore pid=533) INFO 12-17 06:09:10 [kv_cache_utils.py:2464] GPU KV cache size: 3,987,046 tokens, Maximum concurrency for 12,288 tokens per request: 324.47x
+  server up in 235 s
+  greedy text vs V0: 1/32 identical, mean common prefix 28.8%
+  sample: 'Okay, so the user wants me to continue the book "Tacitus: The Histories" in the same style as the original. Let me start by understanding the existing content. '
+  TEACHER-FORCED top-1 agreement with V0's tokens: 0.9773 over 6400 positions
+  output tok/s 5414.5 | mean TPOT 17.57 ms | mean TTFT 2688 ms
+        0-1024   TPOT 18.43 ms  aggregate 4722 tok/s
+     1024-2048   TPOT 17.04 ms  aggregate 5780 tok/s
+     2048-3072   TPOT 17.22 ms  aggregate 5737 tok/s
+
+====================================================================================================
+V1_fuse  env={'EKA_FUSE_MOE': '1'} args=[] file=fused
+  | (EngineCore pid=968) INFO 12-17 06:11:52 [cuda.py:526] Using FLASH_ATTN_MLA attention backend out of potential backends: ['FLASH_ATTN_MLA', 'FLASHMLA', 'TRITON_MLA'].
+  | (EngineCore pid=968) INFO 12-17 06:12:13 [eka_v1.py:1287] EKA fusions: 23 MoE blocks fused (bf16 router=False)
+  | (EngineCore pid=968) WARNING 12-17 06:13:41 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+  | (EngineCore pid=968) INFO 12-17 06:13:54 [gpu_worker.py:692] Available KV cache memory: 21.2 GiB
+  | (EngineCore pid=968) WARNING 12-17 06:13:54 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+  | (EngineCore pid=968) INFO 12-17 06:13:54 [kv_cache_utils.py:2464] GPU KV cache size: 2,709,913 tokens, Maximum concurrency for 12,288 tokens per request: 220.53x
+  server up in 185 s
+  greedy text vs V0: 0/32 identical, mean common prefix 22.8%
+  sample: 'Okay, so the user wants me to act as a book author and continue the book "Tacitus: The Histories" translated by W. Hamilton Fyfe. Let me start by understanding '
+  TEACHER-FORCED top-1 agreement with V0's tokens: 0.9767 over 6400 positions
+  output tok/s 4990.2 | mean TPOT 19.64 ms | mean TTFT 1145 ms
+        0-1024   TPOT 19.68 ms  aggregate 4780 tok/s
+     1024-2048   TPOT 19.53 ms  aggregate 5048 tok/s
+     2048-3072   TPOT 19.70 ms  aggregate 5018 tok/s
+
+====================================================================================================
+V5_fuse_df11_mt2  env={'EKA_FUSE_MOE': '1', 'EKA_DF11': '1', 'EKA_DF11_MT': '2'} args=[] file=fused
+  | (EngineCore pid=1398) INFO 12-17 06:16:39 [cuda.py:526] Using FLASH_ATTN_MLA attention backend out of potential backends: ['FLASH_ATTN_MLA', 'FLASHMLA', 'TRITON_MLA'].
+  | (EngineCore pid=1398) INFO 12-17 06:16:50 [eka_v1.py:1287] EKA fusions: 23 MoE blocks fused (bf16 router=False)
+  | (EngineCore pid=1398) INFO 12-17 06:16:53 [eka_v1.py:1251] EKA DF11: 23 MoE layers packed (12.1 bits/weight), 4936221 escapes clamped, 10.8 GiB freed, ext build 0 s, packing 3 s, MT=2 warps=8
+  | (EngineCore pid=1398) WARNING 12-17 06:18:16 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+  | (EngineCore pid=1398) INFO 12-17 06:18:24 [gpu_worker.py:692] Available KV cache memory: 31.19 GiB
+  | (EngineCore pid=1398) WARNING 12-17 06:18:24 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+  | (EngineCore pid=1398) INFO 12-17 06:18:24 [kv_cache_utils.py:2464] GPU KV cache size: 3,986,227 tokens, Maximum concurrency for 12,288 tokens per request: 324.40x
+  server up in 165 s
+  greedy text vs V0: 0/32 identical, mean common prefix 21.9%
+  sample: 'Okay, so the user wants me to act as a book author and continue the book "Tacitus: The Histories" by W. Hamilton Fyfe. Let me start by understanding the existin'
+  TEACHER-FORCED top-1 agreement with V0's tokens: 0.9747 over 6400 positions
+  output tok/s 4784.1 | mean TPOT 20.04 ms | mean TTFT 2548 ms
+        0-1024   TPOT 20.68 ms  aggregate 4291 tok/s
+     1024-2048   TPOT 19.65 ms  aggregate 5014 tok/s
+     2048-3072   TPOT 19.80 ms  aggregate 4990 tok/s
+
+====================================================================================================
+V2_fuse_bf16router  env={'EKA_FUSE_MOE': '1', 'EKA_BF16_ROUTER': '1'} args=[] file=fused
+  | (EngineCore pid=1803) INFO 12-17 06:21:07 [cuda.py:526] Using FLASH_ATTN_MLA attention backend out of potential backends: ['FLASH_ATTN_MLA', 'FLASHMLA', 'TRITON_MLA'].
+  | (EngineCore pid=1803) INFO 12-17 06:21:26 [eka_v1.py:1287] EKA fusions: 23 MoE blocks fused (bf16 router=True)
+  | (EngineCore pid=1803) WARNING 12-17 06:22:47 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+  | (EngineCore pid=1803) INFO 12-17 06:22:59 [gpu_worker.py:692] Available KV cache memory: 21.2 GiB
+  | (EngineCore pid=1803) WARNING 12-17 06:22:59 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+  | (EngineCore pid=1803) INFO 12-17 06:22:59 [kv_cache_utils.py:2464] GPU KV cache size: 2,709,913 tokens, Maximum concurrency for 12,288 tokens per request: 220.53x
+  server up in 170 s
+  greedy text vs V0: 1/32 identical, mean common prefix 23.2%
+  sample: 'Okay, so the user wants me to act as a book author and continue the book "Tacitus: The Histories" translated by W. Hamilton Fyfe. The previous content provided '
+  TEACHER-FORCED top-1 agreement with V0's tokens: 0.9752 over 6400 positions
+  output tok/s 5052.9 | mean TPOT 19.40 ms | mean TTFT 1116 ms
+        0-1024   TPOT 19.49 ms  aggregate 4828 tok/s
+     1024-2048   TPOT 19.31 ms  aggregate 5102 tok/s
+     2048-3072   TPOT 19.39 ms  aggregate 5095 tok/s
+
+====================================================================================================
+SUMMARY (same container)
+  V0_base                 4733.6 tok/s | TPOT 20.67 ms (+0.0% vs V0) | teacher-forced top-1 0.9786 | greedy identical 32/32
+  V4_fuse_df11_mt1        5414.5 tok/s | TPOT 17.57 ms (+17.7% vs V0) | teacher-forced top-1 0.9773 | greedy identical 1/32
+  V1_fuse                 4990.2 tok/s | TPOT 19.64 ms (+5.3% vs V0) | teacher-forced top-1 0.9767 | greedy identical 0/32
+  V5_fuse_df11_mt2        4784.1 tok/s | TPOT 20.04 ms (+3.1% vs V0) | teacher-forced top-1 0.9747 | greedy identical 0/32
+  V2_fuse_bf16router      5052.9 tok/s | TPOT 19.40 ms (+6.6% vs V0) | teacher-forced top-1 0.9752 | greedy identical 1/32
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<redacted>

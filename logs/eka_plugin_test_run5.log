@@ -1,0 +1,129 @@
+﻿<home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+https://modal.com/apps/<redacted>
+✓ Created objects.
+├── ✓ Uploaded 
+│   <repo>\scripts\eka_plugin_test.py
+├── ✓ Created Function _bake.
+├── ✓ Uploaded <repo>\eka_vllm_fast
+├── ✓ Created Function run.
+└── ✓ Created Function unit.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+GEN 3072 variants ['P0_plugin_off', 'P1_plugin_eka_fast']
+vllm 0.31.0 at /usr/local/lib/python3.11/site-packages/vllm/__init__.py
+1. registry.py
+  PASS  EkaV1ForCausalLM is a supported architecture
+  PASS  vllm.model_executor.models.eka_v1 imports
+  PASS  EkaV1ForCausalLM is a hybrid (Mamba) model
+  PASS  EkaV1ForCausalLM supports pipeline parallel
+2. config.py
+  PASS  MODELS_CONFIG_MAP['EkaV1ForCausalLM'] is EkaV1ForCausalLMConfig
+  PASS  missing mamba_chunk_size defaults to 128
+  PASS  an explicit mamba_chunk_size is kept
+3. model_arch_config_convertor.py
+  PASS  eka_v1 has its own arch config convertor
+  PASS  eka_v1 with kv_lora_rank uses MLA
+  PASS  eka_v1 without kv_lora_rank does not
+  PASS  unrelated models are unchanged
+4. kernel fixes (vllm-v0.31.0-eka-kernels.patch)
+  PASS  FusedMoEConfig has apply_router_weight_on_activation
+  PASS  only the Triton experts claim router-weight-on-activation
+  PASS  causal_conv1d uses the Megatron fp32 FMA / fast-math SiLU
+  PASS  SSD chunk-cumsum autotune has no BLOCK_SIZE_H=2 (got [4, 8, 16, 32, 64])
+
+ALL PASSED
+name, memory.total [MiB]
+NVIDIA H100 80GB HBM3, 81559 MiB
+
+prompt token lengths: [1233, 1328, 1289, 1249, 1267, 1206, 1390, 1286]
+Name: eka-vllm-fast
+Version: 0.1.0
+Summary: vLLM plugin: faster BF16 batch decoding for Soket EKA-1 (fused latent-MoE block, lossless 12.1-bit expert weights)
+Home-page: 
+Author: 
+Author-email: 
+License: 
+Location: /usr/local/lib/python3.11/site-packages
+Requires: 
+Required-by: 
+
+additional_config in config hashing: /usr/local/lib/python3.11/site-packages/vllm/config/vllm.py:436:    additional_config: dict | SupportsHash = Field(default_factory=dict)
+/usr/local/lib/python3.11/site-packages/vllm/config/vllm.py:564:        if self.additional_config:
+/usr/local/lib/python3.11/site-packages/vllm/config/vllm.py:565:            if isinstance(additional_config := self.additional_config, dict):
+/usr/local/lib/python3.11/site-packages/vllm/config/vllm.py:566:                additional_config_hash = safe_hash(
+/usr/local/lib/python3.11/site-packages/vllm/config/vllm.py:567:                    json.dumps(additional_config, sort_keys=True).encode(),
+/usr/local/lib/python3.11/site-packages/vllm/config/vllm.py:571:                additional_config_hash = additional_config.compute_hash()
+/usr/local/lib/python3.11/site-packages/vllm/config/vllm.py:572:            vllm_factors.append(additional_config_hash)
+
+
+====================================================================================================
+P0_plugin_off  env={} args=[] file=stock
+  | se=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+  |  INFO 12-17 08:13:04 [model.py:1272] eka_vllm_fast settings: {'EKA_FUSE_MOE': False, 'EKA_BF16_ROUTER': False, 'EKA_DF11': False, 'EKA_DF11_MT': 1, 'EKA_DF11_WARPS': 8, 'EKA_DF11_PREFILL_M': 512, 'EKA_SMALL_FUSE': False}
+  | (EngineCore pid=76) INFO 12-17 08:13:06 [cuda.py:526] Using FLASH_ATTN_MLA attention backend out of potential backends: ['FLASH_ATTN_MLA', 'FLASHMLA', 'TRITON_MLA'].
+  | (EngineCore pid=76) INFO 12-17 08:13:40 [backends.py:1090] Using cache directory: /tmp/vcache_P0_plugin_off/torch_compile_cache/b5b45df9d8/rank_0_0/backbone for vLLM's torch.compile
+  | d=76) INFO 12-17 08:14:05 [decorators.py:717] saved AOT compiled function to /tmp/vcache_P0_plugin_off/torch_compile_cache/torch_aot_compile/903ee8938ef310f50ac4077d836b932c5791576257cf05525c171e3b1c31083b/rank_0_0/model
+  | (EngineCore pid=76) WARNING 12-17 08:14:56 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+  | (EngineCore pid=76) INFO 12-17 08:15:11 [gpu_worker.py:692] Available KV cache memory: 21.11 GiB
+  | (EngineCore pid=76) WARNING 12-17 08:15:11 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+  | (EngineCore pid=76) INFO 12-17 08:15:11 [kv_cache_utils.py:2464] GPU KV cache size: 2,698,444 tokens, Maximum concurrency for 12,288 tokens per request: 219.60x
+  | 5:11 [kernel_warmup.py:437] Using FlashInfer autotune cache file: /tmp/vcache_P0_plugin_off/flashinfer_autotune_cache/0.7.0.post1/90a/0778a22413f8df2158f364bfbfd327483318265e806576a99520004cc9c5fd32/autotune_configs.json
+  | : [Autotuner]: Saved 0 configs to /tmp/vcache_P0_plugin_off/flashinfer_autotune_cache/0.7.0.post1/90a/0778a22413f8df2158f364bfbfd327483318265e806576a99520004cc9c5fd32/autotune_configs.json (0 new, 0 from previous config)
+  server up in 190 s
+  greedy text vs V0: 32/32 identical, mean common prefix 100.0%
+  sample: 'Okay, so the user wants me to act as a book author and continue the book "Tacitus: The Histories" translated by W. Hamilton Fyfe. The previous content provided '
+  TEACHER-FORCED top-1 agreement with V0's tokens: 0.9778 over 6400 positions
+  output tok/s 4762.7 | mean TPOT 20.54 ms | mean TTFT 1301 ms
+        0-1024   TPOT 20.67 ms  aggregate 4529 tok/s
+     1024-2048   TPOT 20.40 ms  aggregate 4829 tok/s
+     2048-3072   TPOT 20.55 ms  aggregate 4808 tok/s
+
+====================================================================================================
+P1_plugin_eka_fast  env={} args=['--additional-config', '{"eka_fast": true}'] file=stock
+  | se=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+  | 39) INFO 12-17 08:18:04 [model.py:1272] eka_vllm_fast settings: {'EKA_FUSE_MOE': True, 'EKA_BF16_ROUTER': True, 'EKA_DF11': True, 'EKA_DF11_MT': 1, 'EKA_DF11_WARPS': 8, 'EKA_DF11_PREFILL_M': 512, 'EKA_SMALL_FUSE': False}
+  | (EngineCore pid=539) INFO 12-17 08:18:06 [cuda.py:526] Using FLASH_ATTN_MLA attention backend out of potential backends: ['FLASH_ATTN_MLA', 'FLASHMLA', 'TRITON_MLA'].
+  | (EngineCore pid=539) INFO 12-17 08:18:20 [model.py:1354] EKA fusions: 23 MoE blocks fused (bf16 router=True)
+  | (EngineCore pid=539) INFO 12-17 08:18:24 [model.py:1314] EKA DF11: 23 MoE layers packed (12.1 bits/weight), 4936221 escapes stored exactly, 10.7 GiB freed, ext build 0 s, packing 3 s, MT=1 warps=8 small_fuse=False
+  | (EngineCore pid=539) INFO 12-17 08:18:34 [backends.py:1090] Using cache directory: /tmp/vcache_P1_plugin_eka_fast/torch_compile_cache/b025950369/rank_0_0/backbone for vLLM's torch.compile
+  |  INFO 12-17 08:19:05 [decorators.py:717] saved AOT compiled function to /tmp/vcache_P1_plugin_eka_fast/torch_compile_cache/torch_aot_compile/845e1f88d78ca7688112e0d31b237cd216086dd0d9c65099533e93648e810ef0/rank_0_0/model
+  | (EngineCore pid=539) WARNING 12-17 08:19:54 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+  | (EngineCore pid=539) INFO 12-17 08:20:02 [gpu_worker.py:692] Available KV cache memory: 29.56 GiB
+  | (EngineCore pid=539) WARNING 12-17 08:20:02 [kv_cache_utils.py:1574] Add 1 padding layers, may waste at most 4.35% KV cache memory
+  | (EngineCore pid=539) INFO 12-17 08:20:02 [kv_cache_utils.py:2464] GPU KV cache size: 3,778,150 tokens, Maximum concurrency for 12,288 tokens per request: 307.47x
+  | [kernel_warmup.py:437] Using FlashInfer autotune cache file: /tmp/vcache_P1_plugin_eka_fast/flashinfer_autotune_cache/0.7.0.post1/90a/5a7e144bee8c81925b359eac47f750884fbe24a47e93dfb35a1d986077b93067/autotune_configs.json
+  | totuner]: Saved 0 configs to /tmp/vcache_P1_plugin_eka_fast/flashinfer_autotune_cache/0.7.0.post1/90a/5a7e144bee8c81925b359eac47f750884fbe24a47e93dfb35a1d986077b93067/autotune_configs.json (0 new, 0 from previous config)
+  server up in 175 s
+  greedy text vs V0: 0/32 identical, mean common prefix 24.2%
+  sample: 'Okay, so the user wants me to continue the book "Tacitus: The Histories" in the same style as the original. Let me start by understanding the existing content. '
+  TEACHER-FORCED top-1 agreement with V0's tokens: 0.9758 over 6400 positions
+  output tok/s 5607.1 | mean TPOT 17.35 ms | mean TTFT 1396 ms
+        0-1024   TPOT 17.59 ms  aggregate 5245 tok/s
+     1024-2048   TPOT 17.18 ms  aggregate 5738 tok/s
+     2048-3072   TPOT 17.28 ms  aggregate 5718 tok/s
+
+====================================================================================================
+SUMMARY (same container)
+  P0_plugin_off           4762.7 tok/s | TPOT 20.54 ms (-) | teacher-forced top-1 0.9778 | greedy identical 32/32
+  P1_plugin_eka_fast      5607.1 tok/s | TPOT 17.35 ms (-) | teacher-forced top-1 0.9758 | greedy identical 0/32
+Stopping app - local entrypoint completed.
+Runner terminated.
+✓ App completed. View run at 
+https://modal.com/apps/<redacted>

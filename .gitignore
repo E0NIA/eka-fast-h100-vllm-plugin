@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.so
+build/
+*.egg-info/
+.env
+.env.*
+*.nsys-rep
+*.sqlite
+*.cubin
+.modal.toml
+logs/plugin_test/bench_*.json
+logs/plugin_test/generations_*.jsonl

@@ -1,0 +1,98 @@
+﻿<home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.WindowsSelectorEventLoopPolicy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+<home>\AppData\Local\Python\pythoncore-3.14-64\Lib\site-packages\modal\_utils\async_utils.py:43: DeprecationWarning: 'asyncio.set_event_loop_policy' is deprecated and slated for removal in Python 3.16
+  asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+✓ Initialized. View run at 
+https://modal.com/apps/<redacted>
+Building image im-<redacted>
+
+=> Step 0: FROM base
+
+=> Step 1: COPY . /
+Saving image...
+Image saved, took 3.33s
+
+Built image im-<redacted> in 10.51s
+
+
+Building image im-<redacted>
+
+=> Step 0: FROM base
+
+=> Step 1: RUN cd /root/eka_vllm_fast && CC=gcc CXX=g++ TORCH_CUDA_ARCH_LIST=9.0 pip install --no-build-isolation . && cd / && python -c 'import torch, eka_vllm_fast._C as c; print("prebuilt ext:", c.__file__)'
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: eka-vllm-fast
+  Building wheel for eka-vllm-fast (pyproject.toml): started
+  Building wheel for eka-vllm-fast (pyproject.toml): still running...
+  Building wheel for eka-vllm-fast (pyproject.toml): finished with status 'done'
+  Created wheel for eka-vllm-fast: filename=eka_vllm_fast-0.1.0-cp311-cp311-linux_x86_64.whl size=157675 sha256=11eb48028d767a303a18a2109fea496691ea3989f3aea57ad0e9f3ec7c999d99
+  Stored in directory: /tmp/pip-ephem-wheel-cache-xb_98y24/wheels/55/35/36/5d694fa5511e69511134e90f42f2a7c431b00d9d7e171818dd
+Successfully built eka-vllm-fast
+Installing collected packages: eka-vllm-fast
+Successfully installed eka-vllm-fast-0.1.0
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+prebuilt ext: /usr/local/lib/python3.11/site-packages/eka_vllm_fast/_C.cpython-311-x86_64-linux-gnu.so
+Saving image...
+Image saved, took 2.45s
+
+Built image im-<redacted> in 124.47s
+
+
+✓ Created objects.
+├── ✓ Uploaded 
+│   <repo>\scripts\eka_plugin_test.py
+├── ✓ Created Function _bake.
+├── ✓ Uploaded <repo>\eka_vllm_fast
+├── ✓ Created Function run.
+└── ✓ Created Function unit.
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+extension: /usr/local/lib/python3.11/site-packages/eka_vllm_fast/_C.cpython-311-x86_64-linux-gnu.so
+layer  1 w13              escapes   27768 (0.0043%) | unpack == original bit-exact: True | without escape list: 27768 weights differ
+    exact       max |C - fp32 ref| 4.831e-02 | identical to cuBLAS bf16: 99.9998%
+    no_escapes  max |C - fp32 ref| 4.831e-02 | identical to cuBLAS bf16: 99.9904%
+    cuBLAS     max |C - fp32 ref| 4.831e-02
+layer  1 w2               escapes  401025 (0.1256%) | unpack == original bit-exact: True | without escape list: 401025 weights differ
+    exact       max |C - fp32 ref| 3.127e-02 | identical to cuBLAS bf16: 99.9997%
+    no_escapes  max |C - fp32 ref| 3.127e-02 | identical to cuBLAS bf16: 99.9578%
+    cuBLAS     max |C - fp32 ref| 3.127e-02
+layer  1 w13-interleaved  escapes   27768 (0.0043%) | unpack == original bit-exact: True | without escape list: 27768 weights differ
+layer 27 w13              escapes   27370 (0.0043%) | unpack == original bit-exact: True | without escape list: 27370 weights differ
+    exact       max |C - fp32 ref| 3.126e-02 | identical to cuBLAS bf16: 99.9998%
+    no_escapes  max |C - fp32 ref| 3.126e-02 | identical to cuBLAS bf16: 99.9906%
+    cuBLAS     max |C - fp32 ref| 3.126e-02
+layer 27 w2               escapes   13552 (0.0042%) | unpack == original bit-exact: True | without escape list: 13552 weights differ
+    exact       max |C - fp32 ref| 5.583e-02 | identical to cuBLAS bf16: 99.9995%
+    no_escapes  max |C - fp32 ref| 5.583e-02 | identical to cuBLAS bf16: 99.9891%
+    cuBLAS     max |C - fp32 ref| 5.583e-02
+layer 27 w13-interleaved  escapes   27370 (0.0043%) | unpack == original bit-exact: True | without escape list: 27370 weights differ
+layer 51 w13              escapes   27815 (0.0044%) | unpack == original bit-exact: True | without escape list: 27815 weights differ
+    exact       max |C - fp32 ref| 6.181e-02 | identical to cuBLAS bf16: 99.9998%
+    no_escapes  max |C - fp32 ref| 6.181e-02 | identical to cuBLAS bf16: 99.9897%
+    cuBLAS     max |C - fp32 ref| 6.181e-02
+layer 51 w2               escapes  167727 (0.0525%) | unpack == original bit-exact: True | without escape list: 167727 weights differ
+    exact       max |C - fp32 ref| 6.075e-02 | identical to cuBLAS bf16: 99.9999%
+    no_escapes  max |C - fp32 ref| 6.075e-02 | identical to cuBLAS bf16: 99.9751%
+    cuBLAS     max |C - fp32 ref| 6.075e-02
+layer 51 w13-interleaved  escapes   27815 (0.0044%) | unpack == original bit-exact: True | without escape list: 27815 weights differ
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/<redacted>
