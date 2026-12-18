@@ -246,4 +246,4 @@ Byte floor at 1K for the current design: ≈ (33.4 GB experts + 5.1 GB dense + 4
 | `scripts/eka_fuse_ab.py` | multi-variant A/B (`--names`, `--gen`) |
 | `scripts/eka_plugin_test.py` | plugin build + serving A/B (`::main`) + losslessness unit test (`::unit_main`) |
 | `eka_vllm_fast/` | the plugin |
-| `logs/` | all run logs named above (contain the Modal workspace name in URLs: scrub before sharing) |
+| `logs/` | all run logs named above (Modal workspace/app IDs and local paths scrubbed) |
